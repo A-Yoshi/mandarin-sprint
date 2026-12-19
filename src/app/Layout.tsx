@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, NavLink, Outlet } from 'react-router-dom';
 import { StorageBanner } from './StorageBanner';
+import { UpdateBanner } from './UpdateBanner';
 import { MotionConfig } from 'motion/react';
 import { sfx } from '../audio/sfx';
 import { useSettings } from '../state/settings';
@@ -90,6 +91,7 @@ export function Layout() {
         </nav>
         <main id="main" tabIndex={-1} className={styles.main}>
           <StorageBanner />
+          <UpdateBanner />
           <Outlet />
         </main>
       </div>

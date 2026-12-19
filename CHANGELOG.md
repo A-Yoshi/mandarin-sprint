@@ -6,6 +6,9 @@
 
 - **"Content updated" date** at the bottom of Settings, so you can tell
   whether you have the latest version.
+- **Update check:** when the app opens or comes back to the front, it asks the
+  site (skipping the browser cache) whether a newer version exists, and shows a
+  "Reload" bar if so. Settings also has a "Check for updates" button.
 
 ### Fixes
 

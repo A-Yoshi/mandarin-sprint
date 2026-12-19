@@ -313,3 +313,13 @@ the remaining ones are cases where the app is right in context (只 zhī after a
 number, 得 děi "must", 谁 shéi, 长 cháng) or neutral-tone conventions. Example
 sentences are also checked against each word's meanings, so a sentence that
 uses a sense the card doesn't teach either gets that sense added or is dropped.
+
+## Updates are checked, not cached by a service worker
+
+A home-screen app has no address bar or pull-to-refresh, and GitHub Pages lets
+browsers reuse the page for 10 minutes. Each build writes `version.json` with
+its commit time; the app fetches it with `cache: 'no-store'` on open and when it
+returns to the front (at most once a minute), and offers a Reload when it is
+newer. Reload re-fetches the page with the cache bypassed and opens it at a new
+`?v=` URL so the old copy can't come back. A service worker would add offline
+use but also the risk of a stale app that never updates, so it waits for later.

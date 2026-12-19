@@ -3,6 +3,7 @@ import { sfx } from '../../audio/sfx';
 import { tts } from '../../audio/tts';
 import { useMandarinVoices, voiceInstallHelp } from '../../audio/useVoices';
 import { formatUpdated } from '../../lib/formatUpdated';
+import { reloadToLatest, useUpdates } from '../../app/updates';
 import { useSettings, type Settings } from '../../state/settings';
 import { Button } from '../../ui/Button';
 import { Card } from '../../ui/Card';
@@ -94,6 +95,12 @@ export function SettingsPage() {
   const voiceSelectId = useId();
   const sample = '我有一个问题。';
   const updated = formatUpdated(import.meta.env.VITE_UPDATED_AT);
+  const updateAvailable = useUpdates((u) => u.available);
+  const checking = useUpdates((u) => u.checking);
+  const checkForUpdates = async () => {
+    const newer = await useUpdates.getState().check();
+    if (!newer) toast('You have the latest version');
+  };
 
   return (
     <div className={`${styles.page} anim-fade-in`}>
@@ -260,7 +267,16 @@ export function SettingsPage() {
         </Button>
       </div>
 
-      {updated && <p className={styles.updated}>Content updated {updated}</p>}
+      <div className={styles.updates}>
+        {updated && <p className={styles.updated}>Content updated {updated}</p>}
+        {updateAvailable ? (
+          <Button onClick={() => void reloadToLatest(updateAvailable)}>Reload to update</Button>
+        ) : (
+          <Button variant="secondary" disabled={checking} onClick={() => void checkForUpdates()}>
+            {checking ? 'Checking…' : 'Check for updates'}
+          </Button>
+        )}
+      </div>
     </div>
   );
 }
