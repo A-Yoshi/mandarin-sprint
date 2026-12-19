@@ -125,16 +125,20 @@ The reading chosen for each (from scripts/config/readings.ts, part of speech, or
 - 好处 **hǎo chu** (also: hǎo chǔ)
 - 精神 **jīng shén** (also: jīng shen)
 
-## Hand-ordered meanings (161)
+## Hand-ordered meanings (242)
 
 The dictionary lists these with an old or literal sense first, so scripts/config/glosses.ts puts the everyday meaning first. Worth a check.
 
 - 在 zài: to be at; in; (before a verb) in the middle of doing; to exist
 - 很 hěn: very; quite; (often just links a subject to an adjective)
 - 个 gè: (general measure word); individual
+- 做 zuò: to do; to make; to write; to compose
 - 给 gěi: to give; for; to (someone); (passive marker) by
+- 过 guò: to pass; to cross; to spend (time); to celebrate; (after a verb, guo) have done before: 去过 have been
+- 没有 méi yǒu: not have; there isn't; did not; have not (before a verb); not as ... as
 - 看 kàn: to look at; to see; to watch; to read; to visit
 - 着 zhe: (ongoing action or state) -ing
+- 事 shì: thing; matter; job; business
 - 点 diǎn: o'clock; a little; a bit; to order (food); to tap
 - 呢 ne: (question particle: "and ...?", "what about ...?"); (still going on); (softens a statement)
 - 别 bié: don't ...!; other; another; to leave; to part
@@ -142,6 +146,7 @@ The dictionary lists these with an old or literal sense first, so scripts/config
 - 里 lǐ: inside; in; lining; interior
 - 跟 gēn: with; and; to follow; heel
 - 先生 xiān sheng: Mr.; sir; husband; teacher (old-fashioned)
+- 找 zhǎo: to look for; to try to find; to call on someone; to give change
 - 次 cì: time (occurrence); next in order; second
 - 干 gàn: to do; to work; main part; trunk
 - 话 huà: words; speech; language; dialect
@@ -149,27 +154,46 @@ The dictionary lists these with an old or literal sense first, so scripts/config
 - 叫 jiào: to be called (named); to call; to shout; to order
 - 东西 dōng xi: thing; stuff
 - 中 zhōng: middle; center; within; among; while; during
-- 打 dǎ: to hit; to strike; to play (ball games); to make (a call); to fight
+- 拿 ná: to take; to hold; to get
+- 打 dǎ: to hit; to play (ball); to make (a call); to fight
+- 请 qǐng: please (do something); to invite; to treat (pay for someone); to ask
 - 回 huí: to go back; to return; to reply; time (occurrence)
 - 钱 qián: money; coin
 - 行 xíng: OK; all right; capable; to walk; to go
+- 妈妈 mā ma: mom; mother
+- 明白 míng bai: to understand; to realize; clear; obvious
+- 准备 zhǔn bèi: to prepare; to get ready; preparation; to intend
+- 比 bǐ: than (in comparisons); to compare; ratio; score
 - 住 zhù: to live; to stay; (after a verb) firmly; to a stop; to stop
+- 课 kè: class; lesson; course; subject
 - 正 zhèng: just (now); exactly; straight; upright; proper
+- 妈 mā: mom; mother
 - 老 lǎo: old; (friendly, before a surname) 老王 "old Wang"; always
+- 像 xiàng: to be like; to resemble; to look as if
 - 把 bǎ: (moves the object before the verb); to hold; to grasp; handle
+- 这么 zhè me: so; this (much); this way; like this
 - 穿 chuān: to wear; to put on; to pass through; to pierce
+- 月 yuè: month; moon
 - 号 hào: number; day of the month; size
+- 所以 suǒ yǐ: so; therefore
 - 才 cái: only then; not until; just now; only (a small amount)
 - 岁 suì: years old; year (of age)
 - 菜 cài: dish (of food); vegetable; (coll.) bad at; weak
 - 本 běn: (measure word for books); root; origin; this; one’s own
 - 站 zhàn: to stand; station; stop; to stop
 - 带 dài: to bring; to take along; to wear; to carry; belt; band
-- 当 dāng: to act as; to serve as; when; during; ought to
+- 当 dāng: when; during (当…的时候); to act as; to be (当老师 be a teacher); ought to
 - 花 huā: flower; to spend (money, time); pattern; fancy
 - 小姐 xiǎo jie: Miss; Ms.; young lady
+- 女 nǚ: female; woman
 - 被 bèi: (passive marker) by; quilt; blanket; to cover
+- 回去 huí qu: to go back; to return
+- 晚 wǎn: late; evening; night
+- 一直 yī zhí: always; all along; continuously; straight (ahead)
+- 不过 bù guò: but; however; only; merely
+- 试 shì: to try; to test
 - 热 rè: hot; to heat up; craze; fever
+- 发现 fā xiàn: to discover; to find; to notice; a discovery
 - 意思 yì si: meaning; idea; opinion; fun; interest
 - 关 guān: to close; to shut; to turn off; mountain pass
 - 不错 bù cuò: not bad; pretty good; correct; right
@@ -180,9 +204,12 @@ The dictionary lists these with an old or literal sense first, so scripts/config
 - 分 fēn: minute; to divide; to share; point; cent
 - 真的 zhēn de: really; truly; real; true
 - 位 wèi: (polite measure word for people); position; place; digit
+- 掉 diào: to fall; to drop; (after a verb) away; off: 忘掉 forget completely; to lose
 - 二 èr: two; 2
+- 读 dú: to read; to read aloud; to study (at a school)
 - 口 kǒu: mouth; (measure word for family members); mouthful
 - 日 rì: day; sun; day of the month
+- 外 wài: outside; foreign; in addition
 - 左 zuǒ: left; (politics) the Left
 - 右 yòu: right; right-hand side
 - 子 zǐ: child; son; seed; (noun suffix in words like 桌子)
@@ -191,15 +218,23 @@ The dictionary lists these with an old or literal sense first, so scripts/config
 - 星期 xīng qī: week; day of the week
 - 包 bāo: bag; package; to wrap; to include
 - 楼 lóu: building (several floors); floor (of a building)
+- 就是 jiù shì: is exactly; just; only; simply; even if
 - 场 chǎng: (measure word for games, films, shows); field; large place; scene
 - 刚 gāng: just; only a moment ago; barely; exactly
+- 病人 bìng rén: patient; sick person
+- 一会儿 yī huì r: a little while; a moment; in a moment
 - 当然 dāng rán: of course; certainly; only natural
 - 妹妹 mèi mei: younger sister
 - 份 fèn: (measure word for portions, copies, jobs); share; portion
+- 帮助 bāng zhù: to help; to assist; help; assistance
+- 认真 rèn zhēn: serious; conscientious; earnest
 - 卖 mài: to sell
 - 差 chà: bad; poor (quality); to lack; to fall short; wrong
+- 时 shí: time; when (…的时候); hour; o'clock
 - 周 zhōu: week; circle; cycle; all around
+- 愿意 yuàn yì: to be willing to; to want; to wish
 - 队 duì: team; line (queue); squadron
+- 一边 yī biān: one side; (一边…一边…) while; at the same time
 - 字 zì: character (written); word; letter; symbol
 - 所 suǒ: place; (measure word for houses, schools); that which (formal)
 - 并 bìng: and; also; (before a negative) actually not; to combine
@@ -209,59 +244,92 @@ The dictionary lists these with an old or literal sense first, so scripts/config
 - 山 shān: mountain; hill
 - 或 huò: or; maybe; perhaps
 - 树 shù: tree
+- 吃饭 chī fàn: to eat; to have a meal; to make a living
+- 换 huàn: to change (clothes etc); to swap; to exchange
 - 毛 máo: hair; fur; feather; 10 cents (of a yuan)
 - 咱们 zán men: we; us (including you)
 - 常 cháng: often; always; ever
-- 酒 jiǔ: alcohol; liquor; wine
+- 段 duàn: (measure word for periods, passages, stretches); section; segment
+- 行动 xíng dòng: action; to act; to move
+- 酒 jiǔ: alcohol; wine; liquor
 - 发 fā: to send; to issue; to give out; to develop; to become
 - 种 zhǒng: kind; type; species; seed
+- 通过 tōng guò: to pass (a test, a law); through; by means of; to pass through
+- 开心 kāi xīn: happy; glad; to have a great time
 - 元 yuán: yuan (Chinese currency unit); first; original
 - 倒 dào: to pour; to turn upside down; contrary to expectations
 - 奶奶 nǎi nai: grandma (father’s mother)
 - 开车 kāi chē: to drive (a car)
+- 生 shēng: to give birth; to be born; raw; uncooked; life; to grow
 - 风 fēng: wind; style; custom; news
 - 饭 fàn: meal; cooked rice
+- 可爱 kě ài: cute; lovely; adorable
+- 能够 néng gòu: can; to be able to
 - 机场 jī chǎng: airport
+- 女生 nǚ shēng: girl; female student
+- 晚饭 wǎn fàn: dinner; supper
 - 下来 xià lai: to come down; (after a verb) down; to continue; (completed action marker)
 - 装 zhuāng: to install; to load; to pretend; to pack; to dress up
 - 电 diàn: electricity; electric; lightning
+- 不好意思 bù hǎo yì si: sorry; excuse me; to feel embarrassed
+- 不对 bù duì: wrong; incorrect; not right; amiss
+- 谈 tán: to talk; to discuss; to speak
 - 越 yuè: the more ... (越…越…); to exceed; to climb over
 - 张 zhāng: (measure word for flat things: paper, tables); to open up; to spread; sheet
 - 太太 tài tai: wife; Mrs.; married woman
 - 加油 jiā yóu: come on!; you can do it!; to refuel; to make an extra effort
 - 店 diàn: shop; store; inn
+- 比赛 bǐ sài: match; competition; to compete
 - 些 xiē: some; a few
 - 感冒 gǎn mào: (common) cold; to catch a cold
 - 发烧 fā shāo: to have a fever
 - 遍 biàn: time (from start to finish); everywhere; all over
 - 克 kè: gram; to overcome; to be able to
 - 好看 hǎo kàn: good-looking; nice-looking; interesting (book, film)
+- 到底 dào dǐ: (in questions) on earth; after all; finally; in the end
+- 随便 suí biàn: as you like; whatever; casual; careless
+- 总 zǒng: always; total; overall; to sum up
 - 面 miàn: face; side; surface; noodles
+- 气 qì: anger (生…的气 be angry with); air; gas; breath; smell
 - 套 tào: set; suit (measure word); to cover; cover
 - 画 huà: to draw; to paint; picture; painting
 - 道 dào: road; path; way; (measure word for dishes, questions); to say (in stories)
 - 一个 yī ge: one; a; an; the whole
 - 组 zǔ: group; to form; to organize
+- 交 jiāo: to hand in; to hand over; to make (friends); to pay (fees)
 - 猫 māo: cat
 - 卡 kǎ: card; to get stuck; to block; (coll.) slow; laggy
+- 管 guǎn: to manage; to be in charge of; to care about; to mind; tube; pipe
 - 边 biān: side; edge; (边…边…) while; at the same time
+- 考试 kǎo shì: exam; test; to take an exam
+- 作业 zuò yè: homework; assignment; work; task
 - 词 cí: word; lyrics; statement
 - 赢 yíng: to win; to beat; to profit
 - 笔 bǐ: pen; writing tool; stroke (of a character); sum (of money)
+- 男生 nán shēng: boy; male student
 - 没事儿 méi shì r: it's nothing; never mind; to be free; to have nothing to do
+- 答应 dā ying: to agree; to promise; to answer; to respond
 - 同学 tóng xué: classmate; fellow student; to study at the same school
 - 北 běi: north
+- 钱包 qián bāo: wallet; purse
 - 座 zuò: (measure word for buildings, mountains); seat; stand
 - 连 lián: even (连…都); to link; to connect; in a row
 - 米 mǐ: rice (uncooked); meter
 - 楼上 lóu shàng: upstairs
+- 方面 fāng miàn: aspect; side; respect; field
 - 鸡 jī: chicken; fowl
+- 养 yǎng: to keep (pets); to raise; to bring up (children)
 - 在家 zài jiā: to be at home; (at work) to be in
 - 活动 huó dòng: activity; event; to exercise; to move about; movable
+- 意见 yì jiàn: opinion; view; suggestion; complaint
 - 马 mǎ: horse
+- 担心 dān xīn: to worry; worried; anxious
 - 一般 yī bān: ordinary; general; so-so; same
+- 考 kǎo: to take an exam; to test; to check
 - 封 fēng: (measure word for letters); to seal; to confer
 - 奶 nǎi: milk; breast; to breastfeed
+- 主意 zhǔ yi: idea; plan; decision
+- 联系 lián xì: to contact; to get in touch; connection; relation
 - 宝贝 bǎo bèi: baby; darling; treasure
 - 广告 guǎng gào: advertisement; commercial; to advertise
 - 闻 wén: to smell; to hear; news
@@ -277,16 +345,29 @@ The dictionary lists these with an old or literal sense first, so scripts/config
 - 节 jié: festival; holiday; section; joint
 - 瓶 píng: bottle; (measure word for bottles)
 - 运动 yùn dòng: sports; exercise; to exercise; movement (political etc.)
+- 爬 pá: to climb; to crawl
 - 血 xuè: blood
+- 想起 xiǎng qǐ: to remember; to think of; to recall
+- 白天 bái tiān: daytime; during the day
 - 俩 liǎ: two (people); both
 - 心里 xīn li: in one’s heart; in one’s mind; chest
 - 海 hǎi: sea; ocean
+- 定 dìng: to decide; to fix (a time); to book (tickets etc); calm; stable
+- 作用 zuò yòng: effect; function; to act on; to affect
+- 车站 chē zhàn: station; stop (bus, train)
 - 兄弟 xiōng dì: brothers; younger brother; buddy; bro
 - 层 céng: floor (of a building); story; layer; to pile up
 - 墙 qiáng: wall
 - 付 fù: to pay; to hand over; (measure word for pairs or sets)
 - 祝 zhù: to wish (someone well); to pray for
+- 能力 néng lì: ability; capability
+- 目标 mù biāo: goal; target; objective
+- 哪些 nǎ xiē: which (ones)?; what?
 - 蓝 lán: blue
+- 停车 tíng chē: to park; to stop (a vehicle)
+- 选择 xuǎn zé: choice; option; to choose; to select
+- 报告 bào gào: report; to report; to inform
+- 支持 zhī chí: to support; to back
 - 表 biǎo: watch (timepiece); table; form; to show
 - 光 guāng: light; bright; shiny; only; just
 - 按 àn: to press; to push; according to

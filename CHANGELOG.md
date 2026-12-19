@@ -4,6 +4,13 @@
 
 ### Fixes
 
+- **Meanings checked against real sentences:** a new audit
+  (`npm run data:audit`) compares each word's meanings with how ~35,000
+  translated Tatoeba sentences render it. 85 words now lead with the meaning
+  people actually use (一直 "always", not "straight"; 考 "to take an exam";
+  不过 "but; however"; 请 "please"), and key grammar uses were added (过 after
+  a verb: 去过 "have been"; 掉 after a verb: "away, off"). Every word reading
+  was also checked against the HSK list: all 993 HSK words agree.
 - **Quick check:** a wrong option can no longer share a meaning with the
   right answer (能 "can" next to 会 "can"), so there's only ever one right
   answer.

@@ -294,3 +294,12 @@ Pinyin is shown with dictionary tones (一个 yī ge, 不是 bù shì), as in mo
 dictionaries; the tone-change lessons teach the spoken forms and the audio
 speaks them. Many textbooks print the changed tones for 一 and 不 instead:
 this could become a setting.
+
+## Meanings are checked against translated sentences
+
+The HSK list takes its meanings from CC-CEDICT, so it can't check them.
+Tatoeba's human translations are an independent signal: if a word's first
+meaning almost never appears in the English of sentences that use it while a
+later meaning often does, the order is wrong for a learner. scripts/audit.ts
+reports these; it's a guide, not a rule (外 keeps "outside" first although
+"foreign" scores higher, because that comes mostly from 外国).
