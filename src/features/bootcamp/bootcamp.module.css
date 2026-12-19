@@ -1,0 +1,169 @@
+.page {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.eyebrow {
+  color: var(--brand);
+  font-weight: 600;
+  font-size: var(--text-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.dim {
+  color: var(--text-dim);
+  margin: 0;
+}
+
+.note {
+  color: var(--text-faint);
+  font-size: var(--text-sm);
+  margin: 0;
+}
+
+.days {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--border-strong);
+}
+
+.dayLink {
+  color: inherit;
+  text-decoration: none;
+  display: block;
+  border-radius: var(--radius-card);
+}
+
+.dayLink:hover .day {
+  background: var(--surface-2);
+}
+
+.days .day {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  padding: var(--space-4) var(--space-2);
+}
+
+.day {
+  display: flex;
+  gap: var(--space-4);
+  align-items: flex-start;
+  transition: background-color 150ms ease;
+}
+
+.locked {
+  opacity: 0.6;
+}
+
+.passed {
+  border-color: var(--border);
+}
+
+.dayNum {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid var(--border-strong);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 500;
+}
+
+.passed .dayNum {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.dayText {
+  display: grid;
+  gap: 2px;
+}
+
+.dayTitle {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--text-xl);
+  line-height: 1.15;
+}
+
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.stepHead {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  background: none;
+  border: none;
+  color: var(--text);
+  font: inherit;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--text-xl);
+  text-align: left;
+  cursor: pointer;
+  min-height: var(--touch-min);
+  padding: 0;
+}
+
+.stepMark {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-strong);
+  display: grid;
+  place-items: center;
+  font-size: var(--text-sm);
+}
+
+.stepDone {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+
+.stepBody {
+  margin-top: var(--space-4);
+  display: grid;
+  gap: var(--space-4);
+}
+
+.words {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: var(--space-2);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.words li {
+  display: grid;
+  gap: 2px;
+  padding: var(--space-2) var(--space-3);
+  border-top: 1px solid var(--border);
+}

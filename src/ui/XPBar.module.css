@@ -1,0 +1,30 @@
+.wrap {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--text-sm);
+  color: var(--text-dim);
+}
+
+.level {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.track {
+  height: 6px;
+  border-radius: 0;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--primary);
+  transition: width 600ms var(--ease-out);
+}

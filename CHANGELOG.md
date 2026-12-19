@@ -1,0 +1,139 @@
+# Changelog
+
+## Unreleased
+
+### Phase 5: learn flow, reviews and the daily session
+
+- **Start today:** builds a balanced session from what is due, sized to 15,
+  30 or 45 minutes. The mix is ~45% reviews, ~25% new words, ~15% listening
+  cards and ~15% tone drill (or the bootcamp lesson in week 1), interleaved.
+  It shows the parts left and about how long they take, and any part can be
+  skipped. Quick modes: just reviews, just listening.
+- **Learn screen:** the word with tone-colored hanzi and pinyin, its senses,
+  and its characters with parts and hints. Then a real Tatoeba sentence with
+  the word underlined and pinyin over each word, then a quick meaning check.
+  The word's cards start once the check is answered.
+- **Reviews:** recognition, listening, production, sentence and writing cards.
+  - Ratings 1–4 show when the card comes back.
+  - Undo (Z), bury until tomorrow, suspend.
+  - A leech notice after 8 lapses.
+  - A combo sound for runs of correct answers.
+  - Rating buttons stay pinned in reach on phones.
+- **Sentences only once readable:** a sentence card waits until every word
+  in it is learned. Words without a sentence of their own get a real sentence
+  that contains them, once it becomes readable.
+- **Today page:** cards due, new words left (with the throttle reason), daily
+  goal ring, streak, words learned, level, and a 7-day forecast.
+- Tatoeba attribution is shown under every sentence (CC BY 2.0 FR).
+- New setting: session length. Saved progress needs no migration.
+- Sound comparisons cover more languages. Notes for languages written in
+  non-Latin scripts use everyday words in Latin letters, with the script in
+  brackets.
+
+### Visual redesign: "Ink & Seal"
+
+- New look after reviewing four directions on a design canvas. Paper background,
+  ink text, hairline rules and no glows or gradients. Headings are set in
+  Newsreader and Chinese in Noto Serif SC.
+- **Paper (light) is now the default theme.** The dark theme becomes "Night",
+  in warm charcoal with gold. A theme you already chose is kept.
+- Buttons sit on a hard 3px ledge and press down onto it (the tactile idea
+  from the game-like direction).
+- Fonts are self-hosted (Inter, Newsreader, Noto Serif SC; SIL OFL). Chinese
+  glyphs download in small subsets, only as needed.
+- Emoji icons replaced with line icons (speaker, slow, lock).
+- No data or storage changes: saved progress is untouched.
+
+### Phase 4: pinyin & tones bootcamp and tone trainer
+
+- **Bootcamp (week 1):** 7 days, each with sound lessons, tone topics,
+  minimal-pair listening, speaking practice and a test. Passing a test (80%)
+  unlocks the next day, and you can take a test early. The day's words are
+  listed with audio.
+- **Sound explanations:** IPA, English, and optional comparisons for 12
+  languages, chosen in Settings → Languages I speak.
+- **Tone trainer:** single tones, all 20 tone pairs, and tone changes (3+3, 不,
+  一). Two modes: identify (hear → pick) and speak (see → say). Rounds favour
+  your weakest tones and pairs.
+- **Live pitch contour:** pitch detection (YIN) from the microphone, drawn over
+  the target tone shape in tone colours. Gives a per-syllable tone guess,
+  labelled approximate.
+  - Two-note voice-range calibration.
+  - Playback of mine, or the model then mine.
+  - Self-grading. Works without a microphone.
+- **Pinyin chart:** every syllable with audio for each tone. A real character
+  read only that way is played, because speech engines can't read bare pinyin.
+- **Tracking:** accuracy per tone and per tone pair, ready for the stats page.
+- **Data:** the pinyin chart now has a sample character per syllable and tone
+  (from CC-CEDICT readings and SUBTLEX-CH frequency). The word list is
+  unchanged.
+
+### Phase 3: spaced repetition and saving
+
+- SRS core in `src/srs` (pure TypeScript, no UI): FSRS via ts-fsrs, target
+  retention 0.9 (Settings slider 80–95%).
+- Five card types per word, each with its own FSRS state: recognition (learn
+  day), sentence and listening (+1 day), production (+3), writing (+4, top 300
+  characters, one card per character), second sentence (+6).
+- Sibling burying: at most one card of a word per study day.
+- Review queue: learning steps first, then due reviews, then unlocked new cards.
+  Leeches flagged and suspended at 8 lapses. Suspend, bury, and undo for any action.
+- New-word limit: 13 a day in week 1, then the setting (33). Halved above 200 due
+  reviews, paused above 300. 7-day review forecast.
+- XP, levels, daily goal (50 XP) and streaks. A freeze is earned every 7 streak
+  days (hold up to 2) and covers a missed day automatically.
+- Study days roll over at 4 am local time, so late-night sessions count for the
+  day before.
+- Progress is an append-only event log in IndexedDB. Each action is saved as it
+  happens. Both the database and the event format are versioned, and migrations
+  take a backup first.
+- Export/import as JSON in Settings → Your progress:
+  - Import validates the file, shows a preview, and backs up current progress
+    before replacing it.
+  - The last 5 automatic backups can be restored.
+- Weekly export reminder on Today. A banner appears if progress can't be loaded
+  or saved.
+
+### Phase 2: word database
+
+- Reproducible pipeline: `data:fetch` (8 sources, commit pins, SHA-256 checksums),
+  `data:build`, `data:check` (zod schemas + integrity rules, runs in CI).
+- 1,000 words chosen from SUBTLEX-CH frequency with an HSK 3.0 level 1–4 bonus,
+  noise/names excluded; 810 are HSK level 1–2. Teaching order keeps frequency
+  order but schedules mission words before each mission unlocks.
+- 667 characters plus 286 component-only parts, with components always
+  introduced no later than the characters that use them; stroke counts from
+  Hanzi Writer data.
+- 1,591 real Tatoeba sentences (simplified only, with English). Each teaches
+  one new word; words also borrow sentences made only of same-day words.
+  88% of the 30-day plan's words (74% in week 1) have one.
+- Pinyin chart (422 syllables, 36 finals) and 8 hard-sound groups.
+- Tone sandhi (3-3, 不, 一) in `src/lib/sandhi.ts`.
+- Review docs: `docs/WORD_LIST.md` (by part of speech) and `docs/DATA_REPORT.md`
+  (coverage, polyphonic words, words without a sentence).
+
+### Phase 1: design system
+
+- Full dark/light design tokens with a WCAG AA contrast test (64 checks); feedback
+  colors (gold ✓ / neutral ✕) kept apart from tone colors.
+- Synthesized sound effects (Web Audio): correct, wrong, combo (rising pitch),
+  level-up, tap, reveal, complete; volume, mute and ducking under speech.
+- Mandarin TTS wrapper: best zh-CN voice ranking (Cantonese excluded), chosen
+  voice, slow speed, long-text splitting, cancel-before-speak.
+- Pinyin utilities: tone numbers <-> tone marks.
+- Components: Button, ButtonLink, Card, Pinyin (tone colors + optional numbers),
+  Hanzi, ProgressRing, XPBar, Kbd, toasts, Modal, SpeakButton, AnswerFeedback,
+  FlipCard (3D, reduced-motion fallback), confetti.
+- App shell: hash router with lazy pages, bottom nav (mobile) / side nav
+  (desktop), skip link, shortcut sheet (?), mute (M).
+- Pages: Today (preview), Settings (theme, pinyin, volumes, voice, slow speed,
+  words/day), Component lab; placeholders for Journey, Practice, Stats.
+- Playwright tests with axe accessibility checks on desktop and mobile.
+
+### Phase 0: scaffold
+
+- Vite + React 18 + TypeScript (strict) app with a dark hello page.
+- ESLint 9 (typescript-eslint, react-hooks, jsx-a11y), Prettier.
+- Vitest + Testing Library unit tests; Playwright smoke test (desktop + mobile).
+- GitHub Actions: CI (lint, format, typecheck, test, build, e2e) and GitHub Pages deploy.
+- README, MIT license, data license notes, decision log.

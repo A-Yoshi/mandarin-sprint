@@ -1,0 +1,43 @@
+.chart {
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  display: block;
+  background: var(--surface-2);
+  border-radius: var(--radius-sm);
+}
+
+.grid {
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.axis {
+  fill: var(--text-faint);
+  font-size: 10px;
+}
+
+.toneNum {
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.target {
+  fill: none;
+  stroke-width: 12;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.45;
+}
+
+.user {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.dot {
+  fill: var(--text);
+}

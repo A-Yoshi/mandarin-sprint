@@ -1,0 +1,14 @@
+.pinyin {
+  letter-spacing: 0.02em;
+}
+
+.syl + .syl {
+  margin-left: 0.3em;
+}
+
+.num {
+  font-size: 0.65em;
+  vertical-align: super;
+  margin-left: 1px;
+  opacity: 0.85;
+}

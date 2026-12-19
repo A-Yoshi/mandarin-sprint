@@ -1,0 +1,30 @@
+.dialog {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  color: var(--text);
+  padding: 0;
+  width: min(92vw, 520px);
+  box-shadow: var(--shadow-2);
+}
+
+.dialog::backdrop {
+  background: rgb(20 19 17 / 0.55);
+}
+
+.dialog[open] {
+  animation: global(fade-in) var(--dur-base) var(--ease-out) both;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--border);
+}
+
+.body {
+  padding: var(--space-5);
+}

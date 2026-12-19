@@ -1,0 +1,88 @@
+import { createHashRouter } from 'react-router-dom';
+import { Layout } from './Layout';
+import { RouteError } from './RouteError';
+
+/**
+ * Hash routing: GitHub Pages has no server rewrites, so /#/settings is the
+ * only kind of deep link that never 404s. Feature pages load lazily.
+ */
+export const routes = [
+  {
+    path: '/',
+    element: <Layout />,
+    errorElement: <RouteError />,
+    children: [
+      {
+        index: true,
+        lazy: () => import('../features/today/TodayPage').then((m) => ({ Component: m.TodayPage })),
+      },
+      {
+        path: 'session',
+        lazy: () =>
+          import('../features/study/SessionPage').then((m) => ({ Component: m.SessionPage })),
+      },
+      {
+        path: 'journey',
+        lazy: () =>
+          import('../features/placeholder/ComingSoon').then((m) => ({
+            Component: () => (
+              <m.ComingSoon title="Journey" phase={9} what="Your 30-day map, missions and stars." />
+            ),
+          })),
+      },
+      {
+        path: 'practice',
+        lazy: () =>
+          import('../features/practice/PracticeHub').then((m) => ({ Component: m.PracticeHub })),
+      },
+      {
+        path: 'practice/tones',
+        lazy: () =>
+          import('../features/practice/ToneTrainer').then((m) => ({ Component: m.ToneTrainer })),
+      },
+      {
+        path: 'practice/chart',
+        lazy: () =>
+          import('../features/practice/PinyinChartPage').then((m) => ({
+            Component: m.PinyinChartPage,
+          })),
+      },
+      {
+        path: 'bootcamp',
+        lazy: () =>
+          import('../features/bootcamp/BootcampHome').then((m) => ({ Component: m.BootcampHome })),
+      },
+      {
+        path: 'bootcamp/:day',
+        lazy: () =>
+          import('../features/bootcamp/BootcampDayPage').then((m) => ({
+            Component: m.BootcampDayPage,
+          })),
+      },
+      {
+        path: 'stats',
+        lazy: () =>
+          import('../features/placeholder/ComingSoon').then((m) => ({
+            Component: () => (
+              <m.ComingSoon
+                title="Stats"
+                phase={9}
+                what="Words learned, retention, weakest tones, time studied."
+              />
+            ),
+          })),
+      },
+      {
+        path: 'settings',
+        lazy: () =>
+          import('../features/settings/SettingsPage').then((m) => ({ Component: m.SettingsPage })),
+      },
+      {
+        path: 'lab',
+        lazy: () => import('../features/lab/LabPage').then((m) => ({ Component: m.LabPage })),
+      },
+    ],
+  },
+];
+
+export const createRouter = () => createHashRouter(routes);

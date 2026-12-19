@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "builtAt": "2026-12-18T22:57:00.294Z",
+  "counts": {
+    "words": 1000,
+    "characters": 669,
+    "components": 285,
+    "sentences": 1591,
+    "wordsWithSentence": 869,
+    "missions": 11,
+    "syllables": 422
+  },
+  "sources": [
+    {
+      "id": "cedict",
+      "url": "https://www.mdbg.net/chinese/export/cedict/cedict_1_0_ts_utf-8_mdbg.txt.gz",
+      "license": "CC BY-SA 4.0",
+      "sha256": "820c3572af885355920c52600a320750a3d5cd90c4c4e786ec8eb5c38ad8fe6f",
+      "fetchedAt": "2026-12-16T03:54:32.348Z"
+    },
+    {
+      "id": "subtlex-words",
+      "url": "https://www.ugent.be/pp/experimentele-psychologie/en/research/documents/subtlexch/subtlexch131210.zip",
+      "license": "No license stated; cite Cai & Brysbaert (2010). Ranks only, not redistributed.",
+      "sha256": "dc8e0ae4a386e18f2dff18878657ea190377e56e7a0e56fdbd605f9d30250310",
+      "fetchedAt": "2026-12-16T03:54:33.564Z"
+    },
+    {
+      "id": "subtlex-chars",
+      "url": "https://www.ugent.be/pp/experimentele-psychologie/en/research/documents/subtlexch/subtlexchchr.zip",
+      "license": "No license stated; cite Cai & Brysbaert (2010). Ranks only, not redistributed.",
+      "sha256": "ac5f26c497bf3975bec52895cef039cdb72b667dc3c95f05e4ee35ca8cb97a1f",
+      "fetchedAt": "2026-12-16T03:54:34.566Z"
+    },
+    {
+      "id": "hsk",
+      "url": "https://raw.githubusercontent.com/drkameleon/complete-hsk-vocabulary/7ac65bf1a6387d35f1ade478906172a19311c7f9/complete.min.json",
+      "license": "MIT",
+      "commit": "7ac65bf1a6387d35f1ade478906172a19311c7f9",
+      "sha256": "52d8e64ba65a6db4a38ea34302c6de5df53cdb5145254b25edcbf93b80676434",
+      "fetchedAt": "2026-12-16T03:54:35.191Z"
+    },
+    {
+      "id": "makemeahanzi",
+      "url": "https://raw.githubusercontent.com/skishore/makemeahanzi/bddc96d41bef78427ed0e034e9f7e31d71fd1b92/dictionary.txt",
+      "license": "LGPL-3.0-or-later (+ Unicode notice)",
+      "commit": "bddc96d41bef78427ed0e034e9f7e31d71fd1b92",
+      "sha256": "744bb05d5b0742e9ee35c37791f94d56a173349b3367569e7ca11e510364d203",
+      "fetchedAt": "2026-12-16T03:54:35.621Z"
+    },
+    {
+      "id": "tatoeba-cmn",
+      "url": "https://downloads.tatoeba.org/exports/per_language/cmn/cmn_sentences_detailed.tsv.bz2",
+      "license": "CC BY 2.0 FR (some CC0 1.0)",
+      "sha256": "aa78ac9fe4686e3a2b366251d5d1d4a84caa0b05b3a8a96aa4d833893b6171ed",
+      "fetchedAt": "2026-12-16T03:54:36.825Z"
+    },
+    {
+      "id": "tatoeba-cmn-eng-links",
+      "url": "https://downloads.tatoeba.org/exports/per_language/cmn/cmn-eng_links.tsv.bz2",
+      "license": "CC BY 2.0 FR",
+      "sha256": "c8be84d99f774558a63abd2199cc1aee036ce53376f4b99cfec26d213a81c60f",
+      "fetchedAt": "2026-12-16T03:54:37.819Z"
+    },
+    {
+      "id": "tatoeba-eng",
+      "url": "https://downloads.tatoeba.org/exports/per_language/eng/eng_sentences_detailed.tsv.bz2",
+      "license": "CC BY 2.0 FR (some CC0 1.0)",
+      "sha256": "e6e5569bfd078aed816ad7670333e4241b59373014a39783a347d232e7b4d7f3",
+      "fetchedAt": "2026-12-16T03:54:39.896Z"
+    }
+  ]
+}

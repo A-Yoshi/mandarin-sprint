@@ -1,0 +1,218 @@
+/**
+ * Mandarin text-to-speech via the Web Speech API (speechSynthesis).
+ *
+ * Handles the usual browser quirks: voices load asynchronously, Chrome cuts
+ * off long utterances (so text is split at punctuation), and speaking while
+ * something is already playing needs a cancel first.
+ */
+
+export const NORMAL_RATE = 1;
+export const SLOW_RATE = 0.65;
+
+/** Mandarin (Mainland) language tags. zh-HK is Cantonese and is excluded. */
+const MANDARIN_LANG = /^(zh[-_](CN|Hans|SG)|cmn)/i;
+const TAIWAN_LANG = /^zh[-_]TW/i;
+
+/** Name hints for good voices, best first. */
+const PREFERRED_NAMES = [
+  /xiaoxiao/i,
+  /xiaoyi|yunxi|yunjian|xiaohan|xiaomo/i,
+  /google.*(普通话|mandarin|中国|chinese)/i,
+  /tingting|ting-ting/i,
+  /microsoft/i,
+  /google/i,
+];
+
+export interface VoiceLike {
+  name: string;
+  lang: string;
+  voiceURI: string;
+  localService: boolean;
+  default: boolean;
+}
+
+/** Score a voice: higher is better; -1 means "not Mandarin". */
+export function scoreVoice(v: VoiceLike): number {
+  let base: number;
+  if (MANDARIN_LANG.test(v.lang)) base = 100;
+  else if (TAIWAN_LANG.test(v.lang))
+    base = 20; // Mandarin, but Taiwan accent
+  else return -1;
+  const hint = PREFERRED_NAMES.findIndex((re) => re.test(v.name));
+  const nameBonus = hint >= 0 ? (PREFERRED_NAMES.length - hint) * 10 : 0;
+  return base + nameBonus;
+}
+
+/** All usable Mandarin voices, best first. */
+export function mandarinVoices<V extends VoiceLike>(voices: readonly V[]): V[] {
+  return voices
+    .map((v) => [v, scoreVoice(v)] as const)
+    .filter(([, s]) => s >= 0)
+    .sort((a, b) => b[1] - a[1])
+    .map(([v]) => v);
+}
+
+/** The user's chosen voice if still available, else the best Mandarin voice. */
+export function pickVoice<V extends VoiceLike>(
+  voices: readonly V[],
+  preferredURI?: string | null,
+): V | null {
+  const usable = mandarinVoices(voices);
+  if (preferredURI) {
+    const chosen = usable.find((v) => v.voiceURI === preferredURI);
+    if (chosen) return chosen;
+  }
+  return usable[0] ?? null;
+}
+
+/**
+ * Split text into chunks short enough for Chrome, breaking after Chinese or
+ * Latin punctuation. Punctuation stays attached so prosody is kept.
+ */
+export function splitForSpeech(text: string, maxLen = 40): string[] {
+  const parts = text.match(/[^。！？；，、,.!?;]+[。！？；，、,.!?;]*/g) ?? [];
+  const chunks: string[] = [];
+  let current = '';
+  for (const part of parts) {
+    if (current && (current + part).length > maxLen) {
+      chunks.push(current.trim());
+      current = '';
+    }
+    current += part;
+  }
+  if (current.trim()) chunks.push(current.trim());
+  return chunks.flatMap((c) => hardSplit(c, maxLen));
+}
+
+function hardSplit(s: string, maxLen: number): string[] {
+  if (s.length <= maxLen) return [s];
+  const out: string[] = [];
+  for (let i = 0; i < s.length; i += maxLen) out.push(s.slice(i, i + maxLen));
+  return out;
+}
+
+export type SpeakResult = 'done' | 'cancelled' | 'error' | 'unsupported';
+
+export interface SpeakOptions {
+  rate?: number;
+}
+
+type Listener = (speaking: boolean) => void;
+
+export class TtsEngine {
+  private voices: SpeechSynthesisVoice[] = [];
+  private voicesReady: Promise<SpeechSynthesisVoice[]> | null = null;
+  private generation = 0;
+  private listeners = new Set<Listener>();
+  private speaking = false;
+  volume = 1;
+  preferredVoiceURI: string | null = null;
+
+  constructor(private readonly synth: SpeechSynthesis | null = defaultSynth()) {}
+
+  get supported(): boolean {
+    return this.synth !== null && typeof SpeechSynthesisUtterance !== 'undefined';
+  }
+
+  /** Resolves with all voices once the browser has loaded them (or after a timeout). */
+  loadVoices(timeoutMs = 2500): Promise<SpeechSynthesisVoice[]> {
+    const synth = this.synth;
+    if (!synth) return Promise.resolve([]);
+    if (this.voicesReady) return this.voicesReady;
+    this.voicesReady = new Promise((resolve) => {
+      const done = () => {
+        this.voices = synth.getVoices();
+        resolve(this.voices);
+      };
+      if (synth.getVoices().length > 0) return done();
+      const timer = setTimeout(done, timeoutMs);
+      synth.addEventListener?.('voiceschanged', () => {
+        clearTimeout(timer);
+        done();
+      });
+    });
+    return this.voicesReady;
+  }
+
+  /** The voice that will be used, or null if no Mandarin voice is installed. */
+  async currentVoice(): Promise<SpeechSynthesisVoice | null> {
+    const voices = await this.loadVoices();
+    return pickVoice(voices, this.preferredVoiceURI);
+  }
+
+  /** Subscribe to speaking start/stop (used to duck sound effects). */
+  onSpeakingChange(fn: Listener): () => void {
+    this.listeners.add(fn);
+    return () => this.listeners.delete(fn);
+  }
+
+  get isSpeaking(): boolean {
+    return this.speaking;
+  }
+
+  /** Stop anything playing. Pending speak() calls resolve with "cancelled". */
+  cancel(): void {
+    this.generation++;
+    this.synth?.cancel();
+    this.setSpeaking(false);
+  }
+
+  /** Speak Mandarin text. Cancels whatever is playing first. */
+  async speak(text: string, opts: SpeakOptions = {}): Promise<SpeakResult> {
+    if (!this.supported || !this.synth) return 'unsupported';
+    this.cancel();
+    const gen = this.generation;
+    const voice = await this.currentVoice();
+    if (gen !== this.generation) return 'cancelled';
+
+    const chunks = splitForSpeech(text);
+    this.setSpeaking(true);
+    try {
+      for (const chunk of chunks) {
+        const result = await this.speakOne(chunk, voice, opts.rate ?? NORMAL_RATE, gen);
+        if (result !== 'done') return result;
+      }
+      return 'done';
+    } finally {
+      if (gen === this.generation) this.setSpeaking(false);
+    }
+  }
+
+  private speakOne(
+    text: string,
+    voice: SpeechSynthesisVoice | null,
+    rate: number,
+    gen: number,
+  ): Promise<SpeakResult> {
+    const synth = this.synth!;
+    return new Promise((resolve) => {
+      if (gen !== this.generation) return resolve('cancelled');
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = voice?.lang ?? 'zh-CN';
+      if (voice) u.voice = voice;
+      u.rate = rate;
+      u.volume = this.volume;
+      u.onend = () => resolve(gen === this.generation ? 'done' : 'cancelled');
+      u.onerror = (e) => {
+        const reason = (e as SpeechSynthesisErrorEvent).error;
+        resolve(reason === 'interrupted' || reason === 'canceled' ? 'cancelled' : 'error');
+      };
+      synth.speak(u);
+    });
+  }
+
+  private setSpeaking(speaking: boolean): void {
+    if (speaking === this.speaking) return;
+    this.speaking = speaking;
+    for (const fn of this.listeners) fn(speaking);
+  }
+}
+
+function defaultSynth(): SpeechSynthesis | null {
+  return typeof window !== 'undefined' && 'speechSynthesis' in window
+    ? window.speechSynthesis
+    : null;
+}
+
+/** App-wide instance. */
+export const tts = new TtsEngine();

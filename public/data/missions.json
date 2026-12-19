@@ -1,0 +1,199 @@
+[
+  {
+    "id": "m01-introductions",
+    "title": "Introduce yourself",
+    "unlockDay": 8,
+    "wordIds": [
+      "w0090",
+      "w0001",
+      "w0002",
+      "w0083",
+      "w0016",
+      "w0086",
+      "w0003",
+      "w0088",
+      "w0087",
+      "w0085",
+      "w0084",
+      "w0089",
+      "w0023"
+    ]
+  },
+  {
+    "id": "m02-classes",
+    "title": "Talk about your classes",
+    "unlockDay": 10,
+    "wordIds": [
+      "w0152",
+      "w0150",
+      "w0153",
+      "w0155",
+      "w0074",
+      "w0151",
+      "w0156",
+      "w0148",
+      "w0154",
+      "w0127",
+      "w0149"
+    ]
+  },
+  {
+    "id": "m03-ordering-food",
+    "title": "Order food",
+    "unlockDay": 12,
+    "wordIds": [
+      "w0015",
+      "w0115",
+      "w0188",
+      "w0219",
+      "w0222",
+      "w0218",
+      "w0220",
+      "w0216",
+      "w0113",
+      "w0217",
+      "w0109",
+      "w0067",
+      "w0221"
+    ]
+  },
+  {
+    "id": "m04-bubble-tea",
+    "title": "Buy bubble tea",
+    "unlockDay": 14,
+    "wordIds": [
+      "w0288",
+      "w0285",
+      "w0258",
+      "w0075",
+      "w0098",
+      "w0287",
+      "w0284",
+      "w0286",
+      "w0283",
+      "w0281"
+    ]
+  },
+  {
+    "id": "m05-directions",
+    "title": "Ask for directions",
+    "unlockDay": 16,
+    "wordIds": [
+      "w0006",
+      "w0183",
+      "w0048",
+      "w0053",
+      "w0348",
+      "w0349",
+      "w0352",
+      "w0351",
+      "w0280",
+      "w0350",
+      "w0354",
+      "w0227",
+      "w0353"
+    ]
+  },
+  {
+    "id": "m06-shopping",
+    "title": "Go shopping",
+    "unlockDay": 18,
+    "wordIds": [
+      "w0176",
+      "w0416",
+      "w0417",
+      "w0420",
+      "w0418",
+      "w0419",
+      "w0250",
+      "w0297",
+      "w0125",
+      "w0263",
+      "w0054"
+    ]
+  },
+  {
+    "id": "m07-plans",
+    "title": "Make plans with a friend",
+    "unlockDay": 20,
+    "wordIds": [
+      "w0065",
+      "w0486",
+      "w0484",
+      "w0102",
+      "w0044",
+      "w0262",
+      "w0485",
+      "w0112",
+      "w0229",
+      "w0107"
+    ]
+  },
+  {
+    "id": "m08-travel",
+    "title": "Take a taxi or train",
+    "unlockDay": 22,
+    "wordIds": [
+      "w0030",
+      "w0186",
+      "w0552",
+      "w0551",
+      "w0374",
+      "w0550",
+      "w0034",
+      "w0364",
+      "w0389",
+      "w0200"
+    ]
+  },
+  {
+    "id": "m09-doctor",
+    "title": "At the doctor",
+    "unlockDay": 24,
+    "wordIds": [
+      "w0177",
+      "w0314",
+      "w0369",
+      "w0615",
+      "w0375",
+      "w0616",
+      "w0618",
+      "w0579",
+      "w0617",
+      "w0344"
+    ]
+  },
+  {
+    "id": "m10-classmate",
+    "title": "Chat with a classmate",
+    "unlockDay": 26,
+    "wordIds": [
+      "w0122",
+      "w0117",
+      "w0147",
+      "w0684",
+      "w0682",
+      "w0683",
+      "w0246",
+      "w0471",
+      "w0068",
+      "w0277"
+    ]
+  },
+  {
+    "id": "m11-keep-in-touch",
+    "title": "Swap contacts",
+    "unlockDay": 28,
+    "wordIds": [
+      "w0377",
+      "w0749",
+      "w0750",
+      "w0566",
+      "w0515",
+      "w0209",
+      "w0100",
+      "w0748",
+      "w0110"
+    ]
+  }
+]

@@ -1,0 +1,486 @@
+/**
+ * Build public/data from data-raw. Run "npm run data:fetch" first.
+ * Writes: words.json, characters.json, sentences.json, missions.json,
+ * pinyin.json, meta.json, ATTRIBUTION.md, plus review docs in docs/.
+ */
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { numberedToMarked, parseNumbered, type Tone } from '../src/lib/pinyin';
+import { suggestedDay } from '../src/data/plan';
+import type { Character, Mission, PinyinChart, Sentence, Word } from '../src/data/schema';
+import { EXCLUDE, EXCLUDE_POS } from './config/exclude';
+import { MISSIONS } from './config/missions';
+import { READINGS } from './config/readings';
+import { cleanGlosses, isProperNoun, measureWordsOf, parseCedict, pickEntry } from './lib/cedict';
+import { directComponents, parseHanziDictionary } from './lib/hanzi';
+import { parseHsk } from './lib/hsk';
+import {
+  OUT,
+  RAW,
+  ROOT,
+  bunzipText,
+  gunzipText,
+  raw,
+  strokeFile,
+  unzipFile,
+  writeJson,
+  writeJsonLines,
+  writeText,
+} from './lib/io';
+import { characterDays, orderWithMissions } from './lib/order';
+import { isHan, isSimplified, traditionalOnlyChars } from './lib/script';
+import { segment } from './lib/segment';
+import {
+  exampleSentences,
+  matchSentences,
+  type MatchedSentence,
+  type SentenceCandidate,
+} from './lib/sentences';
+import { selectWords } from './lib/select';
+import { parseCharFreq, parseWordFreq } from './lib/subtlex';
+import {
+  HARD_SOUNDS,
+  INITIALS,
+  collectSyllables,
+  splitSyllable,
+  toneExamples,
+} from './lib/syllables';
+import { parseLinks, parseSentences } from './lib/tatoeba';
+import { buildAttribution } from './lib/attribution';
+import type { ManifestEntry } from './fetch';
+
+const TARGET_WORDS = 1000;
+const POOL_SIZE = 4000;
+
+const log = (msg: string) => process.stdout.write(msg + '\n');
+
+// ---------------------------------------------------------------- load
+log('Loading sources…');
+const cedict = parseCedict(gunzipText(raw('cedict.txt.gz')));
+const wordFreq = parseWordFreq(
+  new TextDecoder('utf-8').decode(unzipFile(raw('subtlex-ch-wf-pos.zip'), /\.utf8$/i)),
+);
+const charRanks = parseCharFreq(
+  new TextDecoder('gbk').decode(unzipFile(raw('subtlex-ch-chr.zip'), /CHR$/)),
+);
+const hsk = parseHsk(JSON.parse(raw('hsk-complete.min.json').toString('utf8')));
+const hanzi = parseHanziDictionary(raw('makemeahanzi-dictionary.txt').toString('utf8'));
+const tradOnly = traditionalOnlyChars(cedict.values());
+log(
+  `  CC-CEDICT ${cedict.size} headwords, SUBTLEX-CH ${wordFreq.size} words, HSK ${hsk.size}, Make Me a Hanzi ${hanzi.size}`,
+);
+
+// ---------------------------------------------------------------- select
+const missionWordSet = new Set(MISSIONS.flatMap((m) => m.words));
+
+function entryFor(word: string) {
+  const entries = cedict.get(word);
+  if (!entries) return null;
+  const level = hsk.get(word)?.level ?? null;
+  // Proper nouns (中国, 中文, 微信) only for core HSK words and mission words.
+  const allowNames = (level !== null && level <= 4) || missionWordSet.has(word);
+  const pos = wordFreq.get(word)?.pos ?? '';
+  const entry = pickEntry(entries, {
+    reading: READINGS[word],
+    hskReadings: hsk.get(word)?.pinyin ?? [],
+    allowProperNouns: allowNames,
+    particle: ['u', 'y'].includes(pos),
+  });
+  if (!entry) return null;
+  const sylCount = entry.pinyin.split(/\s+/).length;
+  if (sylCount !== [...word].length) return null; // skip odd entries (punctuation, letters)
+  return entry;
+}
+
+const usable = (word: string) =>
+  [...word].every(isHan) && isSimplified(word, tradOnly) && entryFor(word) !== null;
+
+const missionWords = MISSIONS.flatMap((m) => m.words);
+const missing = missionWords.filter((w) => !usable(w));
+if (missing.length) log(`  ⚠ Mission words not in CC-CEDICT (skipped): ${missing.join(' ')}`);
+
+const chosen = selectWords({
+  freq: wordFreq,
+  hsk,
+  usable,
+  exclude: EXCLUDE,
+  excludePos: EXCLUDE_POS,
+  forced: missionWords,
+  poolSize: POOL_SIZE,
+  target: TARGET_WORDS,
+});
+const scoreOf = new Map(chosen.map((c) => [c.word, c]));
+const order = orderWithMissions(
+  chosen.map((c) => c.word),
+  MISSIONS.map((m) => ({ id: m.id, unlockDay: m.unlockDay, words: m.words.filter(usable) })),
+);
+log(`Selected ${order.length} words`);
+
+// ---------------------------------------------------------------- sentences
+log('Matching Tatoeba sentences…');
+const cmn = parseSentences(bunzipText(raw('tatoeba-cmn-sentences-detailed.tsv.bz2')));
+const links = parseLinks(bunzipText(raw('tatoeba-cmn-eng-links.tsv.bz2')));
+const neededEng = new Set<number>();
+for (const ids of links.values()) for (const id of ids) neededEng.add(id);
+const eng = new Map<number, { text: string; author: string }>();
+for (const line of bunzipText(raw('tatoeba-eng-sentences-detailed.tsv.bz2')).split('\n')) {
+  const tab = line.indexOf('\t');
+  const id = Number(line.slice(0, tab));
+  if (!neededEng.has(id)) continue;
+  const [, , text, author] = line.split('\t');
+  if (text)
+    eng.set(id, { text: text.trim(), author: author && author !== '\\N' ? author : 'unknown' });
+}
+
+const dict = new Set(cedict.keys());
+const wordSet = new Set(order);
+const candidates: SentenceCandidate[] = [];
+for (const s of cmn.values()) {
+  if (!isSimplified(s.text, tradOnly)) continue;
+  if (/[A-Za-z0-9０-９]/.test(s.text)) continue; // skip Latin letters and digits
+  const engIds = (links.get(s.id) ?? []).filter((id) => eng.has(id));
+  if (!engIds.length) continue;
+  const best = engIds
+    .map((id) => ({ id, ...eng.get(id)! }))
+    .sort((a, b) => a.text.length - b.text.length)[0]!;
+  candidates.push({
+    id: s.id,
+    text: s.text,
+    author: s.author,
+    english: best,
+    tokens: segment(s.text, dict, { preferred: wordSet }),
+  });
+}
+const matchOpts = { minLength: 3, maxLength: 14, perWord: 2 };
+const matched = matchSentences(order, candidates, matchOpts);
+const orderIndex = new Map(order.map((w, i) => [w, i]));
+const examples = exampleSentences(
+  order,
+  (w) => suggestedDay(orderIndex.get(w)!),
+  candidates,
+  matchOpts,
+);
+// Sentences for each word: the ones it introduces first, then same-day examples, up to 2.
+const sentencesFor = new Map<string, MatchedSentence[]>();
+for (const w of order) {
+  const list = [...(matched.get(w) ?? [])];
+  for (const e of examples.get(w) ?? []) {
+    if (list.length >= 2) break;
+    if (!list.some((s) => s.id === e.id)) list.push(e);
+  }
+  sentencesFor.set(w, list);
+}
+log(
+  `  ${candidates.length} simplified sentences with English; ${new Set([...sentencesFor.values()].flat().map((s) => s.id)).size} used`,
+);
+
+// ---------------------------------------------------------------- words
+const wordId = (i: number) => `w${String(i).padStart(4, '0')}`;
+const idOf = new Map(order.map((w, i) => [w, wordId(i)]));
+const missionsOf = new Map<string, string[]>();
+for (const m of MISSIONS)
+  for (const w of m.words) missionsOf.set(w, [...(missionsOf.get(w) ?? []), m.id]);
+
+const words: Word[] = order.map((w, i) => {
+  const entry = entryFor(w)!;
+  const numbered = entry.pinyin.replace(/u:/g, 'ü');
+  const syls = numbered.split(/\s+/).map((p) => parseNumbered(p.toLowerCase()));
+  const c = scoreOf.get(w)!;
+  return {
+    id: wordId(i),
+    simplified: w,
+    pinyin: numberedToMarked(numbered.toLowerCase()),
+    pinyinNumbered: syls.map((s) => `${s.base}${s.tone}`).join(' '),
+    tones: syls.map((s) => s.tone as Tone),
+    glosses: cleanGlosses(entry.defs).glosses,
+    measureWords: measureWordsOf(cedict.get(w)!.filter((e) => !isProperNoun(e))),
+    pos: c.freq?.pos ?? hsk.get(w)?.pos[0] ?? null,
+    frequencyRank: c.freq?.rank ?? null,
+    hskLevel: c.hskLevel,
+    characters: [...w],
+    sentenceIds: (sentencesFor.get(w) ?? []).map((s) => `t${s.id}`),
+    learnOrder: i,
+    day: suggestedDay(i),
+    missions: missionsOf.get(w) ?? [],
+  };
+});
+const wordByText = new Map(words.map((w) => [w.simplified, w]));
+
+const sentences: Sentence[] = [];
+const emitted = new Set<number>();
+for (const s of [...sentencesFor.values()].flat()) {
+  if (emitted.has(s.id)) continue;
+  emitted.add(s.id);
+  const target = wordByText.get(s.target)!;
+  const ids: string[] = [];
+  const pinyinParts: string[] = [];
+  for (const t of s.tokens) {
+    const tw = wordByText.get(t);
+    if (tw) {
+      if (!ids.includes(tw.id)) ids.push(tw.id);
+      pinyinParts.push(tw.pinyin);
+    } else pinyinParts.push(t);
+  }
+  sentences.push({
+    id: `t${s.id}`,
+    hanzi: s.text,
+    pinyin: pinyinParts.join(' | '),
+    english: s.english.text,
+    tokens: s.tokens,
+    wordIds: ids,
+    targetWordId: target.id,
+    length: s.length,
+    knownFrom: target.learnOrder,
+    source: 'tatoeba',
+    reviewed: true,
+    tatoeba: {
+      id: s.id,
+      author: s.author,
+      englishId: s.english.id,
+      englishAuthor: s.english.author,
+    },
+  });
+}
+sentences.sort((a, b) => a.knownFrom - b.knownFrom || a.id.localeCompare(b.id));
+
+// ---------------------------------------------------------------- characters
+const componentsOf = (ch: string) =>
+  directComponents(hanzi.get(ch)?.decomposition ?? '', ch).filter((c) => hanzi.has(c));
+const days = characterDays(
+  words.map((w) => ({ word: w.simplified, day: w.day })),
+  componentsOf,
+);
+const strokeCount = (ch: string): number | null => {
+  const f = strokeFile(ch);
+  if (!existsSync(f)) return null;
+  return (JSON.parse(readFileSync(f, 'utf8')) as { strokes: unknown[] }).strokes.length;
+};
+const characters: Character[] = [...days.entries()]
+  .sort(
+    (a, b) => a[1].day - b[1].day || (charRanks.get(a[0]) ?? 1e9) - (charRanks.get(b[0]) ?? 1e9),
+  )
+  .map(([ch, info]) => {
+    const h = hanzi.get(ch);
+    const single = cedict.get(ch);
+    const entry = single ? pickEntry(single, { reading: READINGS[ch] }) : null;
+    return {
+      char: ch,
+      pinyin: h?.pinyin.length
+        ? h.pinyin
+        : entry
+          ? [numberedToMarked(entry.pinyin.toLowerCase())]
+          : [],
+      gloss: (h?.definition || (entry ? cleanGlosses(entry.defs, 1).glosses[0] : '') || '').slice(
+        0,
+        80,
+      ),
+      components: componentsOf(ch),
+      radical: h?.radical ?? null,
+      decompositionType: h?.etymology?.type ?? null,
+      hint: h?.etymology?.hint ?? null,
+      phonetic: h?.etymology?.phonetic ?? null,
+      semantic: h?.etymology?.semantic ?? null,
+      strokeCount: strokeCount(ch),
+      frequencyRank: charRanks.get(ch) ?? null,
+      firstDay: info.day,
+      componentOnly: info.componentOnly,
+    };
+  });
+
+// ---------------------------------------------------------------- missions
+const missions: Mission[] = MISSIONS.map((m) => ({
+  id: m.id,
+  title: m.title,
+  unlockDay: m.unlockDay,
+  wordIds: m.words.map((w) => idOf.get(w)).filter((x): x is string => !!x),
+}));
+
+// ---------------------------------------------------------------- pinyin chart
+const FINALS = [
+  'a',
+  'o',
+  'e',
+  'ai',
+  'ei',
+  'ao',
+  'ou',
+  'an',
+  'en',
+  'ang',
+  'eng',
+  'ong',
+  'er',
+  'i',
+  'ia',
+  'ie',
+  'iao',
+  'iou',
+  'ian',
+  'in',
+  'iang',
+  'ing',
+  'iong',
+  'u',
+  'ua',
+  'uo',
+  'uai',
+  'uei',
+  'uan',
+  'uen',
+  'uang',
+  'ueng',
+  'ü',
+  'üe',
+  'üan',
+  'ün',
+];
+const normFinal = (f: string) => ({ iu: 'iou', ui: 'uei', un: 'uen' })[f] ?? f;
+const allPinyin: string[] = [];
+for (const list of cedict.values())
+  for (const e of list) if (!isProperNoun(e)) allPinyin.push(e.pinyin);
+const syllableRows = [...collectSyllables(allPinyin)]
+  .map((syllable) => {
+    const { initial, final } = splitSyllable(syllable);
+    return { syllable, initial, final: normFinal(final) };
+  })
+  .filter((s) => FINALS.includes(s.final))
+  .sort(
+    (a, b) =>
+      FINALS.indexOf(a.final) - FINALS.indexOf(b.final) || a.syllable.localeCompare(b.syllable),
+  );
+const toneChars = toneExamples(
+  [...cedict.entries()].filter(([w]) => [...w].length === 1),
+  charRanks,
+  (ch) => isSimplified(ch, tradOnly),
+);
+const pinyinChart: PinyinChart = {
+  initials: ['', ...INITIALS],
+  finals: FINALS,
+  syllables: syllableRows.map((s) => ({ ...s, tones: toneChars.get(s.syllable) ?? {} })),
+  hardSounds: HARD_SOUNDS.map((h) => ({
+    id: h.id,
+    title: h.title,
+    contrast: [...h.contrast],
+    examples: h.examples.map((e) => [...e]),
+  })),
+};
+
+// ---------------------------------------------------------------- write
+const manifest = JSON.parse(readFileSync(join(RAW, 'manifest.json'), 'utf8')) as ManifestEntry[];
+writeJsonLines(join(OUT, 'words.json'), words);
+writeJsonLines(join(OUT, 'characters.json'), characters);
+writeJsonLines(join(OUT, 'sentences.json'), sentences);
+writeJson(join(OUT, 'missions.json'), missions);
+writeJson(join(OUT, 'pinyin.json'), pinyinChart);
+writeJson(join(OUT, 'meta.json'), {
+  schemaVersion: 1,
+  builtAt: new Date().toISOString(),
+  counts: {
+    words: words.length,
+    characters: characters.filter((c) => !c.componentOnly).length,
+    components: characters.filter((c) => c.componentOnly).length,
+    sentences: sentences.length,
+    wordsWithSentence: words.filter((w) => w.sentenceIds.length).length,
+    missions: missions.length,
+    syllables: syllableRows.length,
+  },
+  sources: manifest.map(({ id, url, license, commit, sha256, fetchedAt }) => ({
+    id,
+    url,
+    license,
+    ...(commit ? { commit } : {}),
+    sha256,
+    fetchedAt,
+  })),
+});
+writeText(join(OUT, 'ATTRIBUTION.md'), buildAttribution(manifest));
+
+// ---------------------------------------------------------------- review docs
+const POS_NAMES: Record<string, string> = {
+  n: 'Nouns',
+  v: 'Verbs',
+  a: 'Adjectives',
+  d: 'Adverbs',
+  r: 'Pronouns',
+  m: 'Numerals',
+  q: 'Measure words',
+  p: 'Prepositions',
+  c: 'Conjunctions',
+  u: 'Particles',
+  y: 'Modal particles',
+  t: 'Time words',
+  f: 'Locations',
+  s: 'Places',
+  vn: 'Verbal nouns',
+  ad: 'Adverbial adjectives',
+  an: 'Nominal adjectives',
+  l: 'Set phrases',
+  i: 'Idioms',
+  z: 'Descriptive words',
+  b: 'Non-predicate adjectives',
+  vd: 'Verbs',
+  nr: 'Names',
+  ns: 'Place names',
+};
+const groups = new Map<string, Word[]>();
+for (const w of words) {
+  const key = POS_NAMES[w.pos ?? ''] ?? 'Other';
+  groups.set(key, [...(groups.get(key) ?? []), w]);
+}
+let list = `# Word list for review (${words.length} words)\n\nGenerated by \`npm run data:build\`. Grouped by part of speech (SUBTLEX-CH dominant PoS), then teaching order.\n"Day" is the suggested day in the default plan (13/day in week 1, then 33/day; words after day 30 are bonus).\nMark anything to drop in \`scripts/config/exclude.ts\`.\n\n`;
+for (const [name, ws] of [...groups.entries()].sort((a, b) => b[1].length - a[1].length)) {
+  list += `## ${name} (${ws.length})\n\n| Day | Word | Pinyin | Meaning | HSK |\n|---|---|---|---|---|\n`;
+  for (const w of ws)
+    list += `| ${w.day} | ${w.simplified} | ${w.pinyin} | ${w.glosses.join('; ').replace(/\|/g, '/')} | ${w.hskLevel ?? '–'} |\n`;
+  list += '\n';
+}
+writeText(join(ROOT, 'docs/WORD_LIST.md'), list);
+
+const noSentence = words.filter((w) => w.sentenceIds.length === 0);
+const polyphones = words.filter((w) => {
+  const readings = new Set(
+    (cedict.get(w.simplified) ?? [])
+      .filter((e) => !isProperNoun(e))
+      .map((e) => e.pinyin.toLowerCase()),
+  );
+  return readings.size > 1;
+});
+const within = (n: number) => words.slice(0, n);
+const pct = (ws: Word[]) =>
+  `${Math.round((100 * ws.filter((w) => w.sentenceIds.length).length) / ws.length)}%`;
+writeText(
+  join(ROOT, 'docs/DATA_REPORT.md'),
+  `# Data build report\n\nBuilt ${new Date().toISOString().slice(0, 10)}.\n\n` +
+    `- Words: ${words.length} (${words.filter((w) => w.hskLevel !== null && w.hskLevel <= 2).length} are HSK 3.0 level 1–2)\n` +
+    `- Characters: ${characters.filter((c) => !c.componentOnly).length}, plus ${characters.filter((c) => c.componentOnly).length} component-only parts\n` +
+    `- Tatoeba sentences: ${sentences.length}\n` +
+    `- Words with at least one real sentence: ${pct(words)} overall, ${pct(within(91))} in week 1, ${pct(within(850))} in the 30-day plan\n` +
+    `- Pinyin syllables in the chart: ${syllableRows.length}\n\n` +
+    `## Words with several readings (${polyphones.length})\n\nThe reading chosen for each (from scripts/config/readings.ts, part of speech, or the most dictionary senses). Worth a check.\n\n` +
+    polyphones
+      .map((w) => {
+        const others = [
+          ...new Set(
+            (cedict.get(w.simplified) ?? [])
+              .filter((e) => !isProperNoun(e))
+              .map((e) => numberedToMarked(e.pinyin.toLowerCase())),
+          ),
+        ].filter((p) => p !== w.pinyin);
+        return `- ${w.simplified} **${w.pinyin}** (also: ${others.join(', ')})`;
+      })
+      .join('\n') +
+    '\n\n' +
+    `## Words without a sentence (${noSentence.length})\n\nThese need a generated sentence (marked unreviewed) or will be taught on their own.\n\n` +
+    noSentence.map((w) => `${w.simplified}`).join(' ') +
+    '\n',
+);
+if (!existsSync(join(ROOT, 'docs/REVIEW_GENERATED.md')))
+  writeText(
+    join(ROOT, 'docs/REVIEW_GENERATED.md'),
+    '# Generated Chinese text for review\n\nNo generated sentences yet. Every generated sentence, dialogue line and passage will be listed here with hanzi, pinyin and English until a native speaker approves it.\n',
+  );
+
+log(
+  `Wrote ${words.length} words, ${characters.length} characters, ${sentences.length} sentences to public/data`,
+);
+log(`Sentence coverage: ${pct(words)} of all words, ${pct(within(850))} of the 30-day plan`);

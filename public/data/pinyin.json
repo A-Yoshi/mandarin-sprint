@@ -1,0 +1,4295 @@
+{
+  "initials": [
+    "",
+    "b",
+    "p",
+    "m",
+    "f",
+    "d",
+    "t",
+    "n",
+    "l",
+    "g",
+    "k",
+    "h",
+    "j",
+    "q",
+    "x",
+    "zh",
+    "ch",
+    "sh",
+    "r",
+    "z",
+    "c",
+    "s"
+  ],
+  "finals": [
+    "a",
+    "o",
+    "e",
+    "ai",
+    "ei",
+    "ao",
+    "ou",
+    "an",
+    "en",
+    "ang",
+    "eng",
+    "ong",
+    "er",
+    "i",
+    "ia",
+    "ie",
+    "iao",
+    "iou",
+    "ian",
+    "in",
+    "iang",
+    "ing",
+    "iong",
+    "u",
+    "ua",
+    "uo",
+    "uai",
+    "uei",
+    "uan",
+    "uen",
+    "uang",
+    "ueng",
+    "ü",
+    "üe",
+    "üan",
+    "ün"
+  ],
+  "syllables": [
+    {
+      "syllable": "a",
+      "initial": "",
+      "final": "a",
+      "tones": {
+        "1": "锕"
+      }
+    },
+    {
+      "syllable": "ba",
+      "initial": "b",
+      "final": "a",
+      "tones": {
+        "1": "巴",
+        "2": "拔",
+        "3": "靶",
+        "4": "爸"
+      }
+    },
+    {
+      "syllable": "ca",
+      "initial": "c",
+      "final": "a",
+      "tones": {
+        "1": "擦"
+      }
+    },
+    {
+      "syllable": "cha",
+      "initial": "ch",
+      "final": "a",
+      "tones": {
+        "1": "插",
+        "2": "查",
+        "4": "岔"
+      }
+    },
+    {
+      "syllable": "da",
+      "initial": "d",
+      "final": "a",
+      "tones": {
+        "1": "搭",
+        "2": "达",
+        "4": "大"
+      }
+    },
+    {
+      "syllable": "fa",
+      "initial": "f",
+      "final": "a",
+      "tones": {
+        "1": "沷",
+        "2": "罚",
+        "3": "法"
+      }
+    },
+    {
+      "syllable": "ga",
+      "initial": "g",
+      "final": "a",
+      "tones": {
+        "2": "噶",
+        "3": "尕",
+        "4": "尬"
+      }
+    },
+    {
+      "syllable": "ha",
+      "initial": "h",
+      "final": "a",
+      "tones": {
+        "1": "铪"
+      }
+    },
+    {
+      "syllable": "ka",
+      "initial": "k",
+      "final": "a",
+      "tones": {
+        "1": "咖",
+        "3": "卡"
+      }
+    },
+    {
+      "syllable": "la",
+      "initial": "l",
+      "final": "a",
+      "tones": {
+        "1": "垃",
+        "4": "辣"
+      }
+    },
+    {
+      "syllable": "ma",
+      "initial": "m",
+      "final": "a",
+      "tones": {
+        "1": "妈",
+        "2": "麻",
+        "3": "马",
+        "4": "骂"
+      }
+    },
+    {
+      "syllable": "na",
+      "initial": "n",
+      "final": "a",
+      "tones": {
+        "1": "南",
+        "2": "拿",
+        "3": "哪",
+        "4": "纳"
+      }
+    },
+    {
+      "syllable": "pa",
+      "initial": "p",
+      "final": "a",
+      "tones": {
+        "1": "趴",
+        "2": "爬",
+        "4": "怕"
+      }
+    },
+    {
+      "syllable": "sa",
+      "initial": "s",
+      "final": "a",
+      "tones": {
+        "1": "仨",
+        "3": "洒",
+        "4": "卅"
+      }
+    },
+    {
+      "syllable": "sha",
+      "initial": "sh",
+      "final": "a",
+      "tones": {
+        "1": "杀",
+        "2": "啥",
+        "3": "傻",
+        "4": "厦"
+      }
+    },
+    {
+      "syllable": "ta",
+      "initial": "t",
+      "final": "a",
+      "tones": {
+        "1": "他",
+        "3": "塔",
+        "4": "踏"
+      }
+    },
+    {
+      "syllable": "za",
+      "initial": "z",
+      "final": "a",
+      "tones": {
+        "1": "咂",
+        "2": "杂"
+      }
+    },
+    {
+      "syllable": "zha",
+      "initial": "zh",
+      "final": "a",
+      "tones": {
+        "1": "渣",
+        "2": "闸",
+        "3": "眨",
+        "4": "诈"
+      }
+    },
+    {
+      "syllable": "bo",
+      "initial": "b",
+      "final": "o",
+      "tones": {
+        "1": "波",
+        "2": "博",
+        "3": "簸",
+        "4": "擘"
+      }
+    },
+    {
+      "syllable": "fo",
+      "initial": "f",
+      "final": "o",
+      "tones": {}
+    },
+    {
+      "syllable": "lo",
+      "initial": "l",
+      "final": "o",
+      "tones": {}
+    },
+    {
+      "syllable": "mo",
+      "initial": "m",
+      "final": "o",
+      "tones": {
+        "1": "摸",
+        "2": "魔",
+        "4": "莫"
+      }
+    },
+    {
+      "syllable": "o",
+      "initial": "",
+      "final": "o",
+      "tones": {
+        "1": "噢"
+      }
+    },
+    {
+      "syllable": "po",
+      "initial": "p",
+      "final": "o",
+      "tones": {
+        "1": "泼",
+        "2": "婆",
+        "3": "叵",
+        "4": "破"
+      }
+    },
+    {
+      "syllable": "ce",
+      "initial": "c",
+      "final": "e",
+      "tones": {
+        "4": "测"
+      }
+    },
+    {
+      "syllable": "che",
+      "initial": "ch",
+      "final": "e",
+      "tones": {
+        "1": "车",
+        "3": "扯",
+        "4": "彻"
+      }
+    },
+    {
+      "syllable": "de",
+      "initial": "d",
+      "final": "e",
+      "tones": {
+        "1": "嘚",
+        "2": "德"
+      }
+    },
+    {
+      "syllable": "e",
+      "initial": "",
+      "final": "e",
+      "tones": {
+        "1": "婀",
+        "2": "俄",
+        "4": "呃"
+      }
+    },
+    {
+      "syllable": "ge",
+      "initial": "g",
+      "final": "e",
+      "tones": {
+        "1": "哥",
+        "2": "格",
+        "3": "合",
+        "4": "个"
+      }
+    },
+    {
+      "syllable": "he",
+      "initial": "h",
+      "final": "e",
+      "tones": {
+        "1": "呵",
+        "2": "何",
+        "4": "贺"
+      }
+    },
+    {
+      "syllable": "ke",
+      "initial": "k",
+      "final": "e",
+      "tones": {
+        "1": "科",
+        "3": "可",
+        "4": "克"
+      }
+    },
+    {
+      "syllable": "le",
+      "initial": "l",
+      "final": "e",
+      "tones": {
+        "4": "乐"
+      }
+    },
+    {
+      "syllable": "me",
+      "initial": "m",
+      "final": "e",
+      "tones": {}
+    },
+    {
+      "syllable": "ne",
+      "initial": "n",
+      "final": "e",
+      "tones": {
+        "4": "讷"
+      }
+    },
+    {
+      "syllable": "re",
+      "initial": "r",
+      "final": "e",
+      "tones": {
+        "3": "惹",
+        "4": "热"
+      }
+    },
+    {
+      "syllable": "se",
+      "initial": "s",
+      "final": "e",
+      "tones": {
+        "4": "瑟"
+      }
+    },
+    {
+      "syllable": "she",
+      "initial": "sh",
+      "final": "e",
+      "tones": {
+        "1": "奢",
+        "2": "蛇",
+        "4": "设"
+      }
+    },
+    {
+      "syllable": "te",
+      "initial": "t",
+      "final": "e",
+      "tones": {
+        "4": "特"
+      }
+    },
+    {
+      "syllable": "ze",
+      "initial": "z",
+      "final": "e",
+      "tones": {
+        "2": "责",
+        "4": "仄"
+      }
+    },
+    {
+      "syllable": "zhe",
+      "initial": "zh",
+      "final": "e",
+      "tones": {
+        "1": "遮",
+        "2": "哲",
+        "3": "者",
+        "4": "蔗"
+      }
+    },
+    {
+      "syllable": "ai",
+      "initial": "",
+      "final": "ai",
+      "tones": {
+        "1": "埃",
+        "2": "癌",
+        "3": "矮",
+        "4": "爱"
+      }
+    },
+    {
+      "syllable": "bai",
+      "initial": "b",
+      "final": "ai",
+      "tones": {
+        "1": "掰",
+        "2": "白",
+        "3": "百",
+        "4": "拜"
+      }
+    },
+    {
+      "syllable": "cai",
+      "initial": "c",
+      "final": "ai",
+      "tones": {
+        "1": "猜",
+        "2": "才",
+        "3": "彩",
+        "4": "菜"
+      }
+    },
+    {
+      "syllable": "chai",
+      "initial": "ch",
+      "final": "ai",
+      "tones": {
+        "1": "拆",
+        "2": "柴"
+      }
+    },
+    {
+      "syllable": "dai",
+      "initial": "d",
+      "final": "ai",
+      "tones": {
+        "1": "呆",
+        "3": "歹",
+        "4": "带"
+      }
+    },
+    {
+      "syllable": "gai",
+      "initial": "g",
+      "final": "ai",
+      "tones": {
+        "1": "该",
+        "3": "改",
+        "4": "概"
+      }
+    },
+    {
+      "syllable": "hai",
+      "initial": "h",
+      "final": "ai",
+      "tones": {
+        "1": "嗨",
+        "2": "孩",
+        "3": "海",
+        "4": "害"
+      }
+    },
+    {
+      "syllable": "kai",
+      "initial": "k",
+      "final": "ai",
+      "tones": {
+        "1": "开",
+        "3": "凯",
+        "4": "忾"
+      }
+    },
+    {
+      "syllable": "lai",
+      "initial": "l",
+      "final": "ai",
+      "tones": {
+        "2": "来",
+        "4": "赖"
+      }
+    },
+    {
+      "syllable": "mai",
+      "initial": "m",
+      "final": "ai",
+      "tones": {
+        "2": "埋",
+        "3": "买",
+        "4": "卖"
+      }
+    },
+    {
+      "syllable": "nai",
+      "initial": "n",
+      "final": "ai",
+      "tones": {
+        "3": "奶",
+        "4": "耐"
+      }
+    },
+    {
+      "syllable": "pai",
+      "initial": "p",
+      "final": "ai",
+      "tones": {
+        "1": "拍",
+        "2": "排",
+        "4": "派"
+      }
+    },
+    {
+      "syllable": "sai",
+      "initial": "s",
+      "final": "ai",
+      "tones": {
+        "1": "腮",
+        "4": "赛"
+      }
+    },
+    {
+      "syllable": "shai",
+      "initial": "sh",
+      "final": "ai",
+      "tones": {
+        "1": "筛",
+        "4": "晒"
+      }
+    },
+    {
+      "syllable": "tai",
+      "initial": "t",
+      "final": "ai",
+      "tones": {
+        "1": "胎",
+        "2": "台",
+        "4": "太"
+      }
+    },
+    {
+      "syllable": "zai",
+      "initial": "z",
+      "final": "ai",
+      "tones": {
+        "1": "灾",
+        "3": "宰",
+        "4": "在"
+      }
+    },
+    {
+      "syllable": "zhai",
+      "initial": "zh",
+      "final": "ai",
+      "tones": {
+        "1": "摘",
+        "2": "宅",
+        "3": "窄",
+        "4": "债"
+      }
+    },
+    {
+      "syllable": "bei",
+      "initial": "b",
+      "final": "ei",
+      "tones": {
+        "1": "杯",
+        "3": "北",
+        "4": "被"
+      }
+    },
+    {
+      "syllable": "dei",
+      "initial": "d",
+      "final": "ei",
+      "tones": {}
+    },
+    {
+      "syllable": "ei",
+      "initial": "",
+      "final": "ei",
+      "tones": {}
+    },
+    {
+      "syllable": "fei",
+      "initial": "f",
+      "final": "ei",
+      "tones": {
+        "1": "非",
+        "2": "肥",
+        "3": "匪",
+        "4": "费"
+      }
+    },
+    {
+      "syllable": "gei",
+      "initial": "g",
+      "final": "ei",
+      "tones": {
+        "3": "给"
+      }
+    },
+    {
+      "syllable": "hei",
+      "initial": "h",
+      "final": "ei",
+      "tones": {
+        "1": "嘿"
+      }
+    },
+    {
+      "syllable": "kei",
+      "initial": "k",
+      "final": "ei",
+      "tones": {
+        "1": "剋"
+      }
+    },
+    {
+      "syllable": "lei",
+      "initial": "l",
+      "final": "ei",
+      "tones": {
+        "2": "雷",
+        "3": "蕾",
+        "4": "类"
+      }
+    },
+    {
+      "syllable": "mei",
+      "initial": "m",
+      "final": "ei",
+      "tones": {
+        "2": "梅",
+        "3": "美",
+        "4": "妹"
+      }
+    },
+    {
+      "syllable": "nei",
+      "initial": "n",
+      "final": "ei",
+      "tones": {
+        "3": "馁",
+        "4": "内"
+      }
+    },
+    {
+      "syllable": "pei",
+      "initial": "p",
+      "final": "ei",
+      "tones": {
+        "1": "胚",
+        "2": "陪",
+        "4": "配"
+      }
+    },
+    {
+      "syllable": "sei",
+      "initial": "s",
+      "final": "ei",
+      "tones": {}
+    },
+    {
+      "syllable": "shei",
+      "initial": "sh",
+      "final": "ei",
+      "tones": {
+        "2": "谁"
+      }
+    },
+    {
+      "syllable": "tei",
+      "initial": "t",
+      "final": "ei",
+      "tones": {}
+    },
+    {
+      "syllable": "zei",
+      "initial": "z",
+      "final": "ei",
+      "tones": {
+        "2": "贼"
+      }
+    },
+    {
+      "syllable": "zhei",
+      "initial": "zh",
+      "final": "ei",
+      "tones": {}
+    },
+    {
+      "syllable": "ao",
+      "initial": "",
+      "final": "ao",
+      "tones": {
+        "2": "嗷",
+        "3": "袄",
+        "4": "奥"
+      }
+    },
+    {
+      "syllable": "bao",
+      "initial": "b",
+      "final": "ao",
+      "tones": {
+        "1": "包",
+        "2": "雹",
+        "3": "保",
+        "4": "抱"
+      }
+    },
+    {
+      "syllable": "cao",
+      "initial": "c",
+      "final": "ao",
+      "tones": {
+        "1": "操",
+        "2": "槽",
+        "3": "草",
+        "4": "肏"
+      }
+    },
+    {
+      "syllable": "chao",
+      "initial": "ch",
+      "final": "ao",
+      "tones": {
+        "1": "超",
+        "2": "潮",
+        "3": "炒"
+      }
+    },
+    {
+      "syllable": "dao",
+      "initial": "d",
+      "final": "ao",
+      "tones": {
+        "1": "刀",
+        "2": "捯",
+        "3": "导",
+        "4": "到"
+      }
+    },
+    {
+      "syllable": "gao",
+      "initial": "g",
+      "final": "ao",
+      "tones": {
+        "1": "高",
+        "3": "搞",
+        "4": "告"
+      }
+    },
+    {
+      "syllable": "hao",
+      "initial": "h",
+      "final": "ao",
+      "tones": {
+        "1": "蒿",
+        "2": "毫",
+        "3": "好",
+        "4": "耗"
+      }
+    },
+    {
+      "syllable": "kao",
+      "initial": "k",
+      "final": "ao",
+      "tones": {
+        "1": "尻",
+        "3": "考",
+        "4": "靠"
+      }
+    },
+    {
+      "syllable": "lao",
+      "initial": "l",
+      "final": "ao",
+      "tones": {
+        "1": "捞",
+        "2": "劳",
+        "3": "老",
+        "4": "酪"
+      }
+    },
+    {
+      "syllable": "mao",
+      "initial": "m",
+      "final": "ao",
+      "tones": {
+        "1": "猫",
+        "2": "毛",
+        "3": "卯",
+        "4": "冒"
+      }
+    },
+    {
+      "syllable": "nao",
+      "initial": "n",
+      "final": "ao",
+      "tones": {
+        "1": "孬",
+        "2": "挠",
+        "3": "脑",
+        "4": "闹"
+      }
+    },
+    {
+      "syllable": "pao",
+      "initial": "p",
+      "final": "ao",
+      "tones": {
+        "1": "抛",
+        "2": "袍",
+        "4": "疱"
+      }
+    },
+    {
+      "syllable": "rao",
+      "initial": "r",
+      "final": "ao",
+      "tones": {
+        "2": "饶",
+        "3": "扰",
+        "4": "绕"
+      }
+    },
+    {
+      "syllable": "sao",
+      "initial": "s",
+      "final": "ao",
+      "tones": {
+        "1": "骚",
+        "3": "嫂",
+        "4": "瘙"
+      }
+    },
+    {
+      "syllable": "shao",
+      "initial": "sh",
+      "final": "ao",
+      "tones": {
+        "1": "烧",
+        "2": "勺",
+        "3": "少",
+        "4": "绍"
+      }
+    },
+    {
+      "syllable": "tao",
+      "initial": "t",
+      "final": "ao",
+      "tones": {
+        "1": "掏",
+        "2": "逃",
+        "3": "讨",
+        "4": "套"
+      }
+    },
+    {
+      "syllable": "zao",
+      "initial": "z",
+      "final": "ao",
+      "tones": {
+        "1": "糟",
+        "2": "凿",
+        "3": "早",
+        "4": "造"
+      }
+    },
+    {
+      "syllable": "zhao",
+      "initial": "zh",
+      "final": "ao",
+      "tones": {
+        "1": "招",
+        "3": "找",
+        "4": "照"
+      }
+    },
+    {
+      "syllable": "chou",
+      "initial": "ch",
+      "final": "ou",
+      "tones": {
+        "1": "抽",
+        "2": "仇",
+        "3": "丑",
+        "4": "臭"
+      }
+    },
+    {
+      "syllable": "cou",
+      "initial": "c",
+      "final": "ou",
+      "tones": {
+        "4": "凑"
+      }
+    },
+    {
+      "syllable": "dou",
+      "initial": "d",
+      "final": "ou",
+      "tones": {
+        "1": "兜",
+        "3": "抖",
+        "4": "豆"
+      }
+    },
+    {
+      "syllable": "fou",
+      "initial": "f",
+      "final": "ou",
+      "tones": {
+        "3": "缶"
+      }
+    },
+    {
+      "syllable": "gou",
+      "initial": "g",
+      "final": "ou",
+      "tones": {
+        "1": "勾",
+        "3": "狗",
+        "4": "够"
+      }
+    },
+    {
+      "syllable": "hou",
+      "initial": "h",
+      "final": "ou",
+      "tones": {
+        "2": "猴",
+        "3": "吼",
+        "4": "后"
+      }
+    },
+    {
+      "syllable": "kou",
+      "initial": "k",
+      "final": "ou",
+      "tones": {
+        "1": "抠",
+        "3": "口",
+        "4": "扣"
+      }
+    },
+    {
+      "syllable": "lou",
+      "initial": "l",
+      "final": "ou",
+      "tones": {
+        "2": "楼",
+        "3": "篓",
+        "4": "漏"
+      }
+    },
+    {
+      "syllable": "mou",
+      "initial": "m",
+      "final": "ou",
+      "tones": {
+        "1": "哞",
+        "2": "谋",
+        "3": "某"
+      }
+    },
+    {
+      "syllable": "nou",
+      "initial": "n",
+      "final": "ou",
+      "tones": {
+        "4": "耨"
+      }
+    },
+    {
+      "syllable": "ou",
+      "initial": "",
+      "final": "ou",
+      "tones": {
+        "1": "欧",
+        "3": "偶",
+        "4": "怄"
+      }
+    },
+    {
+      "syllable": "pou",
+      "initial": "p",
+      "final": "ou",
+      "tones": {
+        "1": "剖"
+      }
+    },
+    {
+      "syllable": "rou",
+      "initial": "r",
+      "final": "ou",
+      "tones": {
+        "2": "柔",
+        "4": "肉"
+      }
+    },
+    {
+      "syllable": "shou",
+      "initial": "sh",
+      "final": "ou",
+      "tones": {
+        "1": "收",
+        "3": "手",
+        "4": "受"
+      }
+    },
+    {
+      "syllable": "sou",
+      "initial": "s",
+      "final": "ou",
+      "tones": {
+        "1": "搜",
+        "3": "叟",
+        "4": "嗽"
+      }
+    },
+    {
+      "syllable": "tou",
+      "initial": "t",
+      "final": "ou",
+      "tones": {
+        "1": "偷",
+        "2": "投",
+        "4": "透"
+      }
+    },
+    {
+      "syllable": "zhou",
+      "initial": "zh",
+      "final": "ou",
+      "tones": {
+        "1": "周",
+        "3": "肘",
+        "4": "咒"
+      }
+    },
+    {
+      "syllable": "zou",
+      "initial": "z",
+      "final": "ou",
+      "tones": {
+        "1": "诹",
+        "3": "走",
+        "4": "奏"
+      }
+    },
+    {
+      "syllable": "an",
+      "initial": "",
+      "final": "an",
+      "tones": {
+        "1": "安",
+        "3": "俺",
+        "4": "案"
+      }
+    },
+    {
+      "syllable": "ban",
+      "initial": "b",
+      "final": "an",
+      "tones": {
+        "1": "班",
+        "3": "版",
+        "4": "办"
+      }
+    },
+    {
+      "syllable": "can",
+      "initial": "c",
+      "final": "an",
+      "tones": {
+        "1": "餐",
+        "2": "残",
+        "3": "惨",
+        "4": "灿"
+      }
+    },
+    {
+      "syllable": "chan",
+      "initial": "ch",
+      "final": "an",
+      "tones": {
+        "1": "搀",
+        "2": "缠",
+        "3": "产",
+        "4": "忏"
+      }
+    },
+    {
+      "syllable": "dan",
+      "initial": "d",
+      "final": "an",
+      "tones": {
+        "1": "单",
+        "3": "胆",
+        "4": "但"
+      }
+    },
+    {
+      "syllable": "fan",
+      "initial": "f",
+      "final": "an",
+      "tones": {
+        "1": "翻",
+        "2": "烦",
+        "3": "反",
+        "4": "犯"
+      }
+    },
+    {
+      "syllable": "gan",
+      "initial": "g",
+      "final": "an",
+      "tones": {
+        "1": "甘",
+        "3": "感",
+        "4": "绀"
+      }
+    },
+    {
+      "syllable": "han",
+      "initial": "h",
+      "final": "an",
+      "tones": {
+        "1": "鼾",
+        "2": "含",
+        "3": "喊",
+        "4": "汉"
+      }
+    },
+    {
+      "syllable": "kan",
+      "initial": "k",
+      "final": "an",
+      "tones": {
+        "1": "堪",
+        "3": "砍",
+        "4": "瞰"
+      }
+    },
+    {
+      "syllable": "lan",
+      "initial": "l",
+      "final": "an",
+      "tones": {
+        "2": "兰",
+        "3": "榄",
+        "4": "烂"
+      }
+    },
+    {
+      "syllable": "man",
+      "initial": "m",
+      "final": "an",
+      "tones": {
+        "2": "瞒",
+        "3": "满",
+        "4": "慢"
+      }
+    },
+    {
+      "syllable": "nan",
+      "initial": "n",
+      "final": "an",
+      "tones": {
+        "1": "囡",
+        "2": "男",
+        "3": "蝻"
+      }
+    },
+    {
+      "syllable": "pan",
+      "initial": "p",
+      "final": "an",
+      "tones": {
+        "1": "潘",
+        "2": "盘",
+        "4": "判"
+      }
+    },
+    {
+      "syllable": "ran",
+      "initial": "r",
+      "final": "an",
+      "tones": {
+        "2": "然",
+        "3": "染"
+      }
+    },
+    {
+      "syllable": "san",
+      "initial": "s",
+      "final": "an",
+      "tones": {
+        "1": "三",
+        "3": "伞",
+        "4": "潵"
+      }
+    },
+    {
+      "syllable": "shan",
+      "initial": "sh",
+      "final": "an",
+      "tones": {
+        "1": "山",
+        "3": "闪",
+        "4": "善"
+      }
+    },
+    {
+      "syllable": "tan",
+      "initial": "t",
+      "final": "an",
+      "tones": {
+        "1": "滩",
+        "2": "谈",
+        "3": "坦",
+        "4": "探"
+      }
+    },
+    {
+      "syllable": "zan",
+      "initial": "z",
+      "final": "an",
+      "tones": {
+        "1": "簪",
+        "2": "咱",
+        "4": "赞"
+      }
+    },
+    {
+      "syllable": "zhan",
+      "initial": "zh",
+      "final": "an",
+      "tones": {
+        "1": "詹",
+        "3": "展",
+        "4": "战"
+      }
+    },
+    {
+      "syllable": "ben",
+      "initial": "b",
+      "final": "en",
+      "tones": {
+        "1": "锛",
+        "3": "本",
+        "4": "笨"
+      }
+    },
+    {
+      "syllable": "cen",
+      "initial": "c",
+      "final": "en",
+      "tones": {
+        "2": "岑"
+      }
+    },
+    {
+      "syllable": "chen",
+      "initial": "ch",
+      "final": "en",
+      "tones": {
+        "1": "琛",
+        "2": "沉",
+        "3": "碜",
+        "4": "衬"
+      }
+    },
+    {
+      "syllable": "den",
+      "initial": "d",
+      "final": "en",
+      "tones": {
+        "4": "扽"
+      }
+    },
+    {
+      "syllable": "en",
+      "initial": "",
+      "final": "en",
+      "tones": {
+        "1": "恩",
+        "4": "摁"
+      }
+    },
+    {
+      "syllable": "fen",
+      "initial": "f",
+      "final": "en",
+      "tones": {
+        "1": "芬",
+        "2": "坟",
+        "3": "粉",
+        "4": "份"
+      }
+    },
+    {
+      "syllable": "gen",
+      "initial": "g",
+      "final": "en",
+      "tones": {
+        "1": "跟",
+        "4": "亘"
+      }
+    },
+    {
+      "syllable": "hen",
+      "initial": "h",
+      "final": "en",
+      "tones": {
+        "2": "痕",
+        "3": "很",
+        "4": "恨"
+      }
+    },
+    {
+      "syllable": "ken",
+      "initial": "k",
+      "final": "en",
+      "tones": {
+        "3": "肯"
+      }
+    },
+    {
+      "syllable": "men",
+      "initial": "m",
+      "final": "en",
+      "tones": {
+        "2": "门",
+        "4": "焖"
+      }
+    },
+    {
+      "syllable": "nen",
+      "initial": "n",
+      "final": "en",
+      "tones": {
+        "4": "嫩"
+      }
+    },
+    {
+      "syllable": "pen",
+      "initial": "p",
+      "final": "en",
+      "tones": {
+        "2": "盆"
+      }
+    },
+    {
+      "syllable": "ren",
+      "initial": "r",
+      "final": "en",
+      "tones": {
+        "2": "人",
+        "3": "忍",
+        "4": "认"
+      }
+    },
+    {
+      "syllable": "sen",
+      "initial": "s",
+      "final": "en",
+      "tones": {
+        "1": "森"
+      }
+    },
+    {
+      "syllable": "shen",
+      "initial": "sh",
+      "final": "en",
+      "tones": {
+        "1": "身",
+        "2": "神",
+        "3": "审",
+        "4": "甚"
+      }
+    },
+    {
+      "syllable": "zen",
+      "initial": "z",
+      "final": "en",
+      "tones": {
+        "3": "怎"
+      }
+    },
+    {
+      "syllable": "zhen",
+      "initial": "zh",
+      "final": "en",
+      "tones": {
+        "1": "真",
+        "3": "诊",
+        "4": "镇"
+      }
+    },
+    {
+      "syllable": "ang",
+      "initial": "",
+      "final": "ang",
+      "tones": {
+        "2": "昂",
+        "4": "盎"
+      }
+    },
+    {
+      "syllable": "bang",
+      "initial": "b",
+      "final": "ang",
+      "tones": {
+        "1": "帮",
+        "3": "绑",
+        "4": "棒"
+      }
+    },
+    {
+      "syllable": "cang",
+      "initial": "c",
+      "final": "ang",
+      "tones": {
+        "1": "仓",
+        "2": "藏"
+      }
+    },
+    {
+      "syllable": "chang",
+      "initial": "ch",
+      "final": "ang",
+      "tones": {
+        "1": "昌",
+        "2": "常",
+        "3": "敞",
+        "4": "唱"
+      }
+    },
+    {
+      "syllable": "dang",
+      "initial": "d",
+      "final": "ang",
+      "tones": {
+        "1": "裆",
+        "3": "党",
+        "4": "荡"
+      }
+    },
+    {
+      "syllable": "fang",
+      "initial": "f",
+      "final": "ang",
+      "tones": {
+        "1": "方",
+        "2": "房",
+        "3": "访",
+        "4": "放"
+      }
+    },
+    {
+      "syllable": "gang",
+      "initial": "g",
+      "final": "ang",
+      "tones": {
+        "1": "刚",
+        "3": "港"
+      }
+    },
+    {
+      "syllable": "hang",
+      "initial": "h",
+      "final": "ang",
+      "tones": {
+        "1": "夯",
+        "2": "航",
+        "4": "沆"
+      }
+    },
+    {
+      "syllable": "kang",
+      "initial": "k",
+      "final": "ang",
+      "tones": {
+        "1": "康",
+        "4": "抗"
+      }
+    },
+    {
+      "syllable": "lang",
+      "initial": "l",
+      "final": "ang",
+      "tones": {
+        "2": "郎",
+        "3": "朗",
+        "4": "浪"
+      }
+    },
+    {
+      "syllable": "mang",
+      "initial": "m",
+      "final": "ang",
+      "tones": {
+        "2": "忙",
+        "3": "莽"
+      }
+    },
+    {
+      "syllable": "nang",
+      "initial": "n",
+      "final": "ang",
+      "tones": {
+        "1": "囔",
+        "2": "囊"
+      }
+    },
+    {
+      "syllable": "pang",
+      "initial": "p",
+      "final": "ang",
+      "tones": {
+        "1": "乓",
+        "2": "旁",
+        "3": "嗙"
+      }
+    },
+    {
+      "syllable": "rang",
+      "initial": "r",
+      "final": "ang",
+      "tones": {
+        "2": "瓤",
+        "3": "嚷",
+        "4": "让"
+      }
+    },
+    {
+      "syllable": "sang",
+      "initial": "s",
+      "final": "ang",
+      "tones": {
+        "1": "桑",
+        "3": "嗓"
+      }
+    },
+    {
+      "syllable": "shang",
+      "initial": "sh",
+      "final": "ang",
+      "tones": {
+        "1": "伤",
+        "3": "赏",
+        "4": "上"
+      }
+    },
+    {
+      "syllable": "tang",
+      "initial": "t",
+      "final": "ang",
+      "tones": {
+        "1": "蹚",
+        "2": "堂",
+        "3": "躺",
+        "4": "烫"
+      }
+    },
+    {
+      "syllable": "zang",
+      "initial": "z",
+      "final": "ang",
+      "tones": {
+        "1": "赃",
+        "4": "葬"
+      }
+    },
+    {
+      "syllable": "zhang",
+      "initial": "zh",
+      "final": "ang",
+      "tones": {
+        "1": "张",
+        "3": "掌",
+        "4": "丈"
+      }
+    },
+    {
+      "syllable": "beng",
+      "initial": "b",
+      "final": "eng",
+      "tones": {
+        "1": "崩",
+        "4": "蹦"
+      }
+    },
+    {
+      "syllable": "ceng",
+      "initial": "c",
+      "final": "eng",
+      "tones": {
+        "2": "层",
+        "4": "蹭"
+      }
+    },
+    {
+      "syllable": "cheng",
+      "initial": "ch",
+      "final": "eng",
+      "tones": {
+        "1": "撑",
+        "2": "成",
+        "3": "逞"
+      }
+    },
+    {
+      "syllable": "deng",
+      "initial": "d",
+      "final": "eng",
+      "tones": {
+        "1": "登",
+        "3": "等",
+        "4": "凳"
+      }
+    },
+    {
+      "syllable": "eng",
+      "initial": "",
+      "final": "eng",
+      "tones": {}
+    },
+    {
+      "syllable": "feng",
+      "initial": "f",
+      "final": "eng",
+      "tones": {
+        "1": "疯",
+        "2": "逢",
+        "3": "讽",
+        "4": "奉"
+      }
+    },
+    {
+      "syllable": "geng",
+      "initial": "g",
+      "final": "eng",
+      "tones": {
+        "1": "耕",
+        "3": "耿"
+      }
+    },
+    {
+      "syllable": "heng",
+      "initial": "h",
+      "final": "eng",
+      "tones": {
+        "1": "亨",
+        "2": "衡"
+      }
+    },
+    {
+      "syllable": "keng",
+      "initial": "k",
+      "final": "eng",
+      "tones": {
+        "1": "坑"
+      }
+    },
+    {
+      "syllable": "leng",
+      "initial": "l",
+      "final": "eng",
+      "tones": {
+        "2": "棱",
+        "3": "冷",
+        "4": "愣"
+      }
+    },
+    {
+      "syllable": "meng",
+      "initial": "m",
+      "final": "eng",
+      "tones": {
+        "2": "盟",
+        "3": "猛",
+        "4": "梦"
+      }
+    },
+    {
+      "syllable": "neng",
+      "initial": "n",
+      "final": "eng",
+      "tones": {
+        "2": "能"
+      }
+    },
+    {
+      "syllable": "peng",
+      "initial": "p",
+      "final": "eng",
+      "tones": {
+        "1": "砰",
+        "2": "朋",
+        "3": "捧",
+        "4": "碰"
+      }
+    },
+    {
+      "syllable": "reng",
+      "initial": "r",
+      "final": "eng",
+      "tones": {
+        "1": "扔",
+        "2": "仍"
+      }
+    },
+    {
+      "syllable": "seng",
+      "initial": "s",
+      "final": "eng",
+      "tones": {
+        "1": "僧"
+      }
+    },
+    {
+      "syllable": "sheng",
+      "initial": "sh",
+      "final": "eng",
+      "tones": {
+        "1": "生",
+        "2": "绳",
+        "3": "省",
+        "4": "胜"
+      }
+    },
+    {
+      "syllable": "teng",
+      "initial": "t",
+      "final": "eng",
+      "tones": {
+        "2": "疼"
+      }
+    },
+    {
+      "syllable": "zeng",
+      "initial": "z",
+      "final": "eng",
+      "tones": {
+        "1": "增",
+        "4": "赠"
+      }
+    },
+    {
+      "syllable": "zheng",
+      "initial": "zh",
+      "final": "eng",
+      "tones": {
+        "1": "争",
+        "3": "整",
+        "4": "证"
+      }
+    },
+    {
+      "syllable": "chong",
+      "initial": "ch",
+      "final": "ong",
+      "tones": {
+        "1": "充",
+        "2": "虫",
+        "3": "宠",
+        "4": "铳"
+      }
+    },
+    {
+      "syllable": "cong",
+      "initial": "c",
+      "final": "ong",
+      "tones": {
+        "1": "聪",
+        "2": "从"
+      }
+    },
+    {
+      "syllable": "dong",
+      "initial": "d",
+      "final": "ong",
+      "tones": {
+        "1": "东",
+        "3": "懂",
+        "4": "动"
+      }
+    },
+    {
+      "syllable": "gong",
+      "initial": "g",
+      "final": "ong",
+      "tones": {
+        "1": "工",
+        "3": "拱",
+        "4": "共"
+      }
+    },
+    {
+      "syllable": "hong",
+      "initial": "h",
+      "final": "ong",
+      "tones": {
+        "1": "轰",
+        "2": "红",
+        "4": "讧"
+      }
+    },
+    {
+      "syllable": "kong",
+      "initial": "k",
+      "final": "ong",
+      "tones": {
+        "1": "空",
+        "3": "恐",
+        "4": "控"
+      }
+    },
+    {
+      "syllable": "long",
+      "initial": "l",
+      "final": "ong",
+      "tones": {
+        "2": "龙",
+        "3": "拢",
+        "4": "弄"
+      }
+    },
+    {
+      "syllable": "nong",
+      "initial": "n",
+      "final": "ong",
+      "tones": {
+        "2": "农"
+      }
+    },
+    {
+      "syllable": "rong",
+      "initial": "r",
+      "final": "ong",
+      "tones": {
+        "2": "容",
+        "3": "冗"
+      }
+    },
+    {
+      "syllable": "song",
+      "initial": "s",
+      "final": "ong",
+      "tones": {
+        "1": "松",
+        "3": "悚",
+        "4": "送"
+      }
+    },
+    {
+      "syllable": "tong",
+      "initial": "t",
+      "final": "ong",
+      "tones": {
+        "1": "嗵",
+        "2": "同",
+        "3": "统",
+        "4": "痛"
+      }
+    },
+    {
+      "syllable": "zhong",
+      "initial": "zh",
+      "final": "ong",
+      "tones": {
+        "1": "钟",
+        "3": "肿",
+        "4": "众"
+      }
+    },
+    {
+      "syllable": "zong",
+      "initial": "z",
+      "final": "ong",
+      "tones": {
+        "1": "踪",
+        "3": "总",
+        "4": "纵"
+      }
+    },
+    {
+      "syllable": "er",
+      "initial": "",
+      "final": "er",
+      "tones": {
+        "2": "而",
+        "3": "尔",
+        "4": "二"
+      }
+    },
+    {
+      "syllable": "bi",
+      "initial": "b",
+      "final": "i",
+      "tones": {
+        "1": "逼",
+        "2": "鼻",
+        "3": "笔",
+        "4": "必"
+      }
+    },
+    {
+      "syllable": "chi",
+      "initial": "ch",
+      "final": "i",
+      "tones": {
+        "1": "吃",
+        "2": "持",
+        "3": "齿",
+        "4": "赤"
+      }
+    },
+    {
+      "syllable": "ci",
+      "initial": "c",
+      "final": "i",
+      "tones": {
+        "1": "疵",
+        "2": "词",
+        "3": "此",
+        "4": "次"
+      }
+    },
+    {
+      "syllable": "di",
+      "initial": "d",
+      "final": "i",
+      "tones": {
+        "1": "低",
+        "2": "迪",
+        "3": "抵",
+        "4": "第"
+      }
+    },
+    {
+      "syllable": "i",
+      "initial": "",
+      "final": "i",
+      "tones": {}
+    },
+    {
+      "syllable": "ji",
+      "initial": "j",
+      "final": "i",
+      "tones": {
+        "1": "机",
+        "2": "集",
+        "3": "己",
+        "4": "记"
+      }
+    },
+    {
+      "syllable": "li",
+      "initial": "l",
+      "final": "i",
+      "tones": {
+        "2": "黎",
+        "3": "里",
+        "4": "力"
+      }
+    },
+    {
+      "syllable": "mi",
+      "initial": "m",
+      "final": "i",
+      "tones": {
+        "1": "咪",
+        "2": "迷",
+        "3": "米",
+        "4": "密"
+      }
+    },
+    {
+      "syllable": "ni",
+      "initial": "n",
+      "final": "i",
+      "tones": {
+        "1": "妮",
+        "2": "尼",
+        "3": "你",
+        "4": "匿"
+      }
+    },
+    {
+      "syllable": "pi",
+      "initial": "p",
+      "final": "i",
+      "tones": {
+        "1": "批",
+        "2": "皮",
+        "3": "匹",
+        "4": "屁"
+      }
+    },
+    {
+      "syllable": "qi",
+      "initial": "q",
+      "final": "i",
+      "tones": {
+        "1": "期",
+        "2": "其",
+        "3": "起",
+        "4": "气"
+      }
+    },
+    {
+      "syllable": "ri",
+      "initial": "r",
+      "final": "i",
+      "tones": {
+        "4": "日"
+      }
+    },
+    {
+      "syllable": "shi",
+      "initial": "sh",
+      "final": "i",
+      "tones": {
+        "1": "失",
+        "2": "时",
+        "3": "始",
+        "4": "是"
+      }
+    },
+    {
+      "syllable": "si",
+      "initial": "s",
+      "final": "i",
+      "tones": {
+        "1": "斯",
+        "3": "死",
+        "4": "四"
+      }
+    },
+    {
+      "syllable": "ti",
+      "initial": "t",
+      "final": "i",
+      "tones": {
+        "1": "踢",
+        "2": "题",
+        "4": "替"
+      }
+    },
+    {
+      "syllable": "xi",
+      "initial": "x",
+      "final": "i",
+      "tones": {
+        "1": "西",
+        "2": "习",
+        "3": "喜",
+        "4": "戏"
+      }
+    },
+    {
+      "syllable": "y",
+      "initial": "",
+      "final": "i",
+      "tones": {}
+    },
+    {
+      "syllable": "yi",
+      "initial": "",
+      "final": "i",
+      "tones": {
+        "1": "一",
+        "2": "疑",
+        "3": "以",
+        "4": "意"
+      }
+    },
+    {
+      "syllable": "zhi",
+      "initial": "zh",
+      "final": "i",
+      "tones": {
+        "1": "知",
+        "2": "直",
+        "3": "指",
+        "4": "至"
+      }
+    },
+    {
+      "syllable": "zi",
+      "initial": "z",
+      "final": "i",
+      "tones": {
+        "1": "资",
+        "3": "紫",
+        "4": "自"
+      }
+    },
+    {
+      "syllable": "bia",
+      "initial": "b",
+      "final": "ia",
+      "tones": {}
+    },
+    {
+      "syllable": "dia",
+      "initial": "d",
+      "final": "ia",
+      "tones": {
+        "3": "嗲"
+      }
+    },
+    {
+      "syllable": "jia",
+      "initial": "j",
+      "final": "ia",
+      "tones": {
+        "1": "家",
+        "2": "颊",
+        "3": "甲",
+        "4": "架"
+      }
+    },
+    {
+      "syllable": "lia",
+      "initial": "l",
+      "final": "ia",
+      "tones": {
+        "3": "俩"
+      }
+    },
+    {
+      "syllable": "qia",
+      "initial": "q",
+      "final": "ia",
+      "tones": {
+        "1": "掐",
+        "4": "恰"
+      }
+    },
+    {
+      "syllable": "xia",
+      "initial": "x",
+      "final": "ia",
+      "tones": {
+        "1": "瞎",
+        "2": "侠",
+        "4": "下"
+      }
+    },
+    {
+      "syllable": "ya",
+      "initial": "",
+      "final": "ia",
+      "tones": {
+        "1": "压",
+        "2": "牙",
+        "3": "雅",
+        "4": "亚"
+      }
+    },
+    {
+      "syllable": "bie",
+      "initial": "b",
+      "final": "ie",
+      "tones": {
+        "1": "憋",
+        "2": "蹩",
+        "3": "瘪"
+      }
+    },
+    {
+      "syllable": "die",
+      "initial": "d",
+      "final": "ie",
+      "tones": {
+        "1": "爹",
+        "2": "谍"
+      }
+    },
+    {
+      "syllable": "jie",
+      "initial": "j",
+      "final": "ie",
+      "tones": {
+        "1": "接",
+        "2": "节",
+        "3": "姐",
+        "4": "界"
+      }
+    },
+    {
+      "syllable": "lie",
+      "initial": "l",
+      "final": "ie",
+      "tones": {
+        "4": "列"
+      }
+    },
+    {
+      "syllable": "mie",
+      "initial": "m",
+      "final": "ie",
+      "tones": {
+        "1": "咩",
+        "4": "灭"
+      }
+    },
+    {
+      "syllable": "nie",
+      "initial": "n",
+      "final": "ie",
+      "tones": {
+        "1": "捏",
+        "4": "涅"
+      }
+    },
+    {
+      "syllable": "pie",
+      "initial": "p",
+      "final": "ie",
+      "tones": {
+        "1": "瞥"
+      }
+    },
+    {
+      "syllable": "qie",
+      "initial": "q",
+      "final": "ie",
+      "tones": {
+        "1": "切",
+        "3": "且",
+        "4": "窃"
+      }
+    },
+    {
+      "syllable": "tie",
+      "initial": "t",
+      "final": "ie",
+      "tones": {
+        "1": "贴",
+        "3": "铁",
+        "4": "餮"
+      }
+    },
+    {
+      "syllable": "xie",
+      "initial": "x",
+      "final": "ie",
+      "tones": {
+        "1": "些",
+        "2": "鞋",
+        "3": "写",
+        "4": "谢"
+      }
+    },
+    {
+      "syllable": "ye",
+      "initial": "",
+      "final": "ie",
+      "tones": {
+        "1": "椰",
+        "2": "爷",
+        "3": "也",
+        "4": "业"
+      }
+    },
+    {
+      "syllable": "biao",
+      "initial": "b",
+      "final": "iao",
+      "tones": {
+        "1": "标",
+        "3": "表",
+        "4": "俵"
+      }
+    },
+    {
+      "syllable": "diao",
+      "initial": "d",
+      "final": "iao",
+      "tones": {
+        "1": "雕",
+        "3": "屌",
+        "4": "掉"
+      }
+    },
+    {
+      "syllable": "fiao",
+      "initial": "f",
+      "final": "iao",
+      "tones": {}
+    },
+    {
+      "syllable": "jiao",
+      "initial": "j",
+      "final": "iao",
+      "tones": {
+        "1": "交",
+        "2": "嚼",
+        "3": "搅",
+        "4": "叫"
+      }
+    },
+    {
+      "syllable": "liao",
+      "initial": "l",
+      "final": "iao",
+      "tones": {
+        "2": "聊",
+        "4": "料"
+      }
+    },
+    {
+      "syllable": "miao",
+      "initial": "m",
+      "final": "iao",
+      "tones": {
+        "1": "喵",
+        "2": "描",
+        "3": "秒",
+        "4": "妙"
+      }
+    },
+    {
+      "syllable": "niao",
+      "initial": "n",
+      "final": "iao",
+      "tones": {
+        "3": "袅",
+        "4": "脲"
+      }
+    },
+    {
+      "syllable": "piao",
+      "initial": "p",
+      "final": "iao",
+      "tones": {
+        "1": "飘",
+        "2": "嫖",
+        "3": "瞟",
+        "4": "票"
+      }
+    },
+    {
+      "syllable": "qiao",
+      "initial": "q",
+      "final": "iao",
+      "tones": {
+        "1": "敲",
+        "2": "瞧",
+        "3": "巧",
+        "4": "窍"
+      }
+    },
+    {
+      "syllable": "tiao",
+      "initial": "t",
+      "final": "iao",
+      "tones": {
+        "1": "佻",
+        "2": "条",
+        "3": "窕",
+        "4": "跳"
+      }
+    },
+    {
+      "syllable": "xiao",
+      "initial": "x",
+      "final": "iao",
+      "tones": {
+        "1": "消",
+        "2": "淆",
+        "3": "小",
+        "4": "笑"
+      }
+    },
+    {
+      "syllable": "yao",
+      "initial": "",
+      "final": "iao",
+      "tones": {
+        "1": "邀",
+        "2": "摇",
+        "3": "咬",
+        "4": "药"
+      }
+    },
+    {
+      "syllable": "biu",
+      "initial": "b",
+      "final": "iou",
+      "tones": {}
+    },
+    {
+      "syllable": "diu",
+      "initial": "d",
+      "final": "iou",
+      "tones": {
+        "1": "丢"
+      }
+    },
+    {
+      "syllable": "jiu",
+      "initial": "j",
+      "final": "iou",
+      "tones": {
+        "1": "究",
+        "3": "酒",
+        "4": "就"
+      }
+    },
+    {
+      "syllable": "liu",
+      "initial": "l",
+      "final": "iou",
+      "tones": {
+        "2": "留",
+        "3": "柳",
+        "4": "六"
+      }
+    },
+    {
+      "syllable": "miu",
+      "initial": "m",
+      "final": "iou",
+      "tones": {
+        "4": "谬"
+      }
+    },
+    {
+      "syllable": "niu",
+      "initial": "n",
+      "final": "iou",
+      "tones": {
+        "1": "妞",
+        "2": "牛",
+        "3": "纽"
+      }
+    },
+    {
+      "syllable": "qiu",
+      "initial": "q",
+      "final": "iou",
+      "tones": {
+        "1": "秋",
+        "2": "球",
+        "3": "糗"
+      }
+    },
+    {
+      "syllable": "xiu",
+      "initial": "x",
+      "final": "iou",
+      "tones": {
+        "1": "休",
+        "3": "朽",
+        "4": "秀"
+      }
+    },
+    {
+      "syllable": "you",
+      "initial": "",
+      "final": "iou",
+      "tones": {
+        "1": "优",
+        "2": "由",
+        "3": "有",
+        "4": "又"
+      }
+    },
+    {
+      "syllable": "bian",
+      "initial": "b",
+      "final": "ian",
+      "tones": {
+        "1": "编",
+        "3": "贬",
+        "4": "变"
+      }
+    },
+    {
+      "syllable": "dian",
+      "initial": "d",
+      "final": "ian",
+      "tones": {
+        "1": "颠",
+        "3": "点",
+        "4": "电"
+      }
+    },
+    {
+      "syllable": "jian",
+      "initial": "j",
+      "final": "ian",
+      "tones": {
+        "1": "坚",
+        "3": "简",
+        "4": "件"
+      }
+    },
+    {
+      "syllable": "lian",
+      "initial": "l",
+      "final": "ian",
+      "tones": {
+        "2": "联",
+        "3": "脸",
+        "4": "练"
+      }
+    },
+    {
+      "syllable": "mian",
+      "initial": "m",
+      "final": "ian",
+      "tones": {
+        "2": "眠",
+        "3": "免",
+        "4": "面"
+      }
+    },
+    {
+      "syllable": "nian",
+      "initial": "n",
+      "final": "ian",
+      "tones": {
+        "1": "拈",
+        "2": "年",
+        "3": "碾",
+        "4": "念"
+      }
+    },
+    {
+      "syllable": "pian",
+      "initial": "p",
+      "final": "ian",
+      "tones": {
+        "1": "偏",
+        "4": "骗"
+      }
+    },
+    {
+      "syllable": "qian",
+      "initial": "q",
+      "final": "ian",
+      "tones": {
+        "1": "千",
+        "2": "前",
+        "3": "遣",
+        "4": "歉"
+      }
+    },
+    {
+      "syllable": "tian",
+      "initial": "t",
+      "final": "ian",
+      "tones": {
+        "1": "天",
+        "2": "甜",
+        "3": "舔"
+      }
+    },
+    {
+      "syllable": "xian",
+      "initial": "x",
+      "final": "ian",
+      "tones": {
+        "1": "先",
+        "2": "嫌",
+        "3": "险",
+        "4": "现"
+      }
+    },
+    {
+      "syllable": "yan",
+      "initial": "",
+      "final": "ian",
+      "tones": {
+        "1": "烟",
+        "2": "言",
+        "3": "演",
+        "4": "验"
+      }
+    },
+    {
+      "syllable": "bin",
+      "initial": "b",
+      "final": "in",
+      "tones": {
+        "1": "宾",
+        "4": "殡"
+      }
+    },
+    {
+      "syllable": "jin",
+      "initial": "j",
+      "final": "in",
+      "tones": {
+        "1": "今",
+        "3": "紧",
+        "4": "进"
+      }
+    },
+    {
+      "syllable": "lin",
+      "initial": "l",
+      "final": "in",
+      "tones": {
+        "1": "拎",
+        "2": "林",
+        "3": "凛",
+        "4": "吝"
+      }
+    },
+    {
+      "syllable": "min",
+      "initial": "m",
+      "final": "in",
+      "tones": {
+        "2": "民",
+        "3": "敏"
+      }
+    },
+    {
+      "syllable": "nin",
+      "initial": "n",
+      "final": "in",
+      "tones": {
+        "2": "您"
+      }
+    },
+    {
+      "syllable": "pin",
+      "initial": "p",
+      "final": "in",
+      "tones": {
+        "1": "拼",
+        "2": "频",
+        "3": "品",
+        "4": "聘"
+      }
+    },
+    {
+      "syllable": "qin",
+      "initial": "q",
+      "final": "in",
+      "tones": {
+        "1": "侵",
+        "2": "琴",
+        "3": "寝",
+        "4": "沁"
+      }
+    },
+    {
+      "syllable": "xin",
+      "initial": "x",
+      "final": "in",
+      "tones": {
+        "1": "心",
+        "4": "信"
+      }
+    },
+    {
+      "syllable": "yin",
+      "initial": "",
+      "final": "in",
+      "tones": {
+        "1": "因",
+        "2": "银",
+        "3": "引",
+        "4": "印"
+      }
+    },
+    {
+      "syllable": "biang",
+      "initial": "b",
+      "final": "iang",
+      "tones": {}
+    },
+    {
+      "syllable": "jiang",
+      "initial": "j",
+      "final": "iang",
+      "tones": {
+        "1": "僵",
+        "3": "讲",
+        "4": "酱"
+      }
+    },
+    {
+      "syllable": "liang",
+      "initial": "l",
+      "final": "iang",
+      "tones": {
+        "2": "良",
+        "3": "两",
+        "4": "亮"
+      }
+    },
+    {
+      "syllable": "niang",
+      "initial": "n",
+      "final": "iang",
+      "tones": {
+        "2": "娘",
+        "4": "酿"
+      }
+    },
+    {
+      "syllable": "qiang",
+      "initial": "q",
+      "final": "iang",
+      "tones": {
+        "1": "枪",
+        "2": "墙",
+        "3": "羟"
+      }
+    },
+    {
+      "syllable": "xiang",
+      "initial": "x",
+      "final": "iang",
+      "tones": {
+        "1": "箱",
+        "2": "详",
+        "3": "想",
+        "4": "像"
+      }
+    },
+    {
+      "syllable": "yang",
+      "initial": "",
+      "final": "iang",
+      "tones": {
+        "1": "央",
+        "2": "阳",
+        "3": "养",
+        "4": "样"
+      }
+    },
+    {
+      "syllable": "bing",
+      "initial": "b",
+      "final": "ing",
+      "tones": {
+        "1": "冰",
+        "3": "饼",
+        "4": "并"
+      }
+    },
+    {
+      "syllable": "ding",
+      "initial": "d",
+      "final": "ing",
+      "tones": {
+        "1": "丁",
+        "3": "顶",
+        "4": "定"
+      }
+    },
+    {
+      "syllable": "ging",
+      "initial": "g",
+      "final": "ing",
+      "tones": {}
+    },
+    {
+      "syllable": "jing",
+      "initial": "j",
+      "final": "ing",
+      "tones": {
+        "1": "经",
+        "3": "警",
+        "4": "静"
+      }
+    },
+    {
+      "syllable": "ling",
+      "initial": "l",
+      "final": "ing",
+      "tones": {
+        "2": "灵",
+        "3": "领",
+        "4": "另"
+      }
+    },
+    {
+      "syllable": "ming",
+      "initial": "m",
+      "final": "ing",
+      "tones": {
+        "2": "明",
+        "4": "命"
+      }
+    },
+    {
+      "syllable": "ning",
+      "initial": "n",
+      "final": "ing",
+      "tones": {
+        "2": "凝",
+        "4": "泞"
+      }
+    },
+    {
+      "syllable": "ping",
+      "initial": "p",
+      "final": "ing",
+      "tones": {
+        "1": "乒",
+        "2": "平"
+      }
+    },
+    {
+      "syllable": "qing",
+      "initial": "q",
+      "final": "ing",
+      "tones": {
+        "1": "清",
+        "2": "情",
+        "3": "请",
+        "4": "庆"
+      }
+    },
+    {
+      "syllable": "ting",
+      "initial": "t",
+      "final": "ing",
+      "tones": {
+        "1": "厅",
+        "2": "停",
+        "3": "挺"
+      }
+    },
+    {
+      "syllable": "xing",
+      "initial": "x",
+      "final": "ing",
+      "tones": {
+        "1": "星",
+        "2": "型",
+        "3": "醒",
+        "4": "性"
+      }
+    },
+    {
+      "syllable": "ying",
+      "initial": "",
+      "final": "ing",
+      "tones": {
+        "1": "英",
+        "2": "赢",
+        "3": "影",
+        "4": "硬"
+      }
+    },
+    {
+      "syllable": "jiong",
+      "initial": "j",
+      "final": "iong",
+      "tones": {
+        "3": "窘"
+      }
+    },
+    {
+      "syllable": "qiong",
+      "initial": "q",
+      "final": "iong",
+      "tones": {
+        "2": "穷"
+      }
+    },
+    {
+      "syllable": "xiong",
+      "initial": "x",
+      "final": "iong",
+      "tones": {
+        "1": "兄",
+        "2": "雄"
+      }
+    },
+    {
+      "syllable": "yong",
+      "initial": "",
+      "final": "iong",
+      "tones": {
+        "1": "拥",
+        "3": "永",
+        "4": "用"
+      }
+    },
+    {
+      "syllable": "bu",
+      "initial": "b",
+      "final": "u",
+      "tones": {
+        "1": "晡",
+        "3": "捕",
+        "4": "不"
+      }
+    },
+    {
+      "syllable": "chu",
+      "initial": "ch",
+      "final": "u",
+      "tones": {
+        "1": "出",
+        "2": "除",
+        "3": "楚",
+        "4": "触"
+      }
+    },
+    {
+      "syllable": "cu",
+      "initial": "c",
+      "final": "u",
+      "tones": {
+        "1": "粗",
+        "2": "殂",
+        "4": "促"
+      }
+    },
+    {
+      "syllable": "du",
+      "initial": "d",
+      "final": "u",
+      "tones": {
+        "1": "督",
+        "2": "毒",
+        "3": "赌",
+        "4": "杜"
+      }
+    },
+    {
+      "syllable": "fu",
+      "initial": "f",
+      "final": "u",
+      "tones": {
+        "1": "肤",
+        "2": "福",
+        "3": "府",
+        "4": "父"
+      }
+    },
+    {
+      "syllable": "gu",
+      "initial": "g",
+      "final": "u",
+      "tones": {
+        "1": "姑",
+        "3": "古",
+        "4": "故"
+      }
+    },
+    {
+      "syllable": "hu",
+      "initial": "h",
+      "final": "u",
+      "tones": {
+        "1": "乎",
+        "2": "胡",
+        "3": "虎",
+        "4": "护"
+      }
+    },
+    {
+      "syllable": "ku",
+      "initial": "k",
+      "final": "u",
+      "tones": {
+        "1": "哭",
+        "3": "苦",
+        "4": "酷"
+      }
+    },
+    {
+      "syllable": "lu",
+      "initial": "l",
+      "final": "u",
+      "tones": {
+        "1": "噜",
+        "2": "卢",
+        "3": "鲁",
+        "4": "路"
+      }
+    },
+    {
+      "syllable": "mu",
+      "initial": "m",
+      "final": "u",
+      "tones": {
+        "3": "母",
+        "4": "目"
+      }
+    },
+    {
+      "syllable": "nu",
+      "initial": "n",
+      "final": "u",
+      "tones": {
+        "2": "奴",
+        "3": "努",
+        "4": "怒"
+      }
+    },
+    {
+      "syllable": "pu",
+      "initial": "p",
+      "final": "u",
+      "tones": {
+        "1": "扑",
+        "2": "蒲",
+        "3": "普"
+      }
+    },
+    {
+      "syllable": "ru",
+      "initial": "r",
+      "final": "u",
+      "tones": {
+        "2": "如",
+        "3": "辱",
+        "4": "入"
+      }
+    },
+    {
+      "syllable": "shu",
+      "initial": "sh",
+      "final": "u",
+      "tones": {
+        "1": "书",
+        "2": "熟",
+        "3": "鼠",
+        "4": "束"
+      }
+    },
+    {
+      "syllable": "su",
+      "initial": "s",
+      "final": "u",
+      "tones": {
+        "1": "苏",
+        "2": "俗",
+        "4": "诉"
+      }
+    },
+    {
+      "syllable": "tu",
+      "initial": "t",
+      "final": "u",
+      "tones": {
+        "1": "突",
+        "2": "图",
+        "3": "土",
+        "4": "兔"
+      }
+    },
+    {
+      "syllable": "u",
+      "initial": "",
+      "final": "u",
+      "tones": {}
+    },
+    {
+      "syllable": "w",
+      "initial": "",
+      "final": "u",
+      "tones": {}
+    },
+    {
+      "syllable": "wu",
+      "initial": "",
+      "final": "u",
+      "tones": {
+        "1": "屋",
+        "2": "无",
+        "3": "舞",
+        "4": "物"
+      }
+    },
+    {
+      "syllable": "zhu",
+      "initial": "zh",
+      "final": "u",
+      "tones": {
+        "1": "猪",
+        "2": "逐",
+        "3": "主",
+        "4": "住"
+      }
+    },
+    {
+      "syllable": "zu",
+      "initial": "z",
+      "final": "u",
+      "tones": {
+        "1": "租",
+        "2": "族",
+        "3": "组"
+      }
+    },
+    {
+      "syllable": "chua",
+      "initial": "ch",
+      "final": "ua",
+      "tones": {}
+    },
+    {
+      "syllable": "gua",
+      "initial": "g",
+      "final": "ua",
+      "tones": {
+        "1": "瓜",
+        "3": "寡",
+        "4": "挂"
+      }
+    },
+    {
+      "syllable": "hua",
+      "initial": "h",
+      "final": "ua",
+      "tones": {
+        "1": "花",
+        "2": "滑",
+        "4": "话"
+      }
+    },
+    {
+      "syllable": "kua",
+      "initial": "k",
+      "final": "ua",
+      "tones": {
+        "1": "夸",
+        "3": "垮",
+        "4": "跨"
+      }
+    },
+    {
+      "syllable": "rua",
+      "initial": "r",
+      "final": "ua",
+      "tones": {}
+    },
+    {
+      "syllable": "shua",
+      "initial": "sh",
+      "final": "ua",
+      "tones": {
+        "1": "唰",
+        "3": "耍"
+      }
+    },
+    {
+      "syllable": "wa",
+      "initial": "",
+      "final": "ua",
+      "tones": {
+        "1": "挖",
+        "2": "娃",
+        "3": "瓦",
+        "4": "袜"
+      }
+    },
+    {
+      "syllable": "zhua",
+      "initial": "zh",
+      "final": "ua",
+      "tones": {
+        "1": "抓"
+      }
+    },
+    {
+      "syllable": "chuo",
+      "initial": "ch",
+      "final": "uo",
+      "tones": {
+        "1": "戳",
+        "4": "辍"
+      }
+    },
+    {
+      "syllable": "cuo",
+      "initial": "c",
+      "final": "uo",
+      "tones": {
+        "1": "搓",
+        "2": "矬",
+        "4": "错"
+      }
+    },
+    {
+      "syllable": "duo",
+      "initial": "d",
+      "final": "uo",
+      "tones": {
+        "1": "多",
+        "2": "夺",
+        "3": "躲",
+        "4": "堕"
+      }
+    },
+    {
+      "syllable": "guo",
+      "initial": "g",
+      "final": "uo",
+      "tones": {
+        "1": "锅",
+        "2": "国",
+        "3": "果",
+        "4": "过"
+      }
+    },
+    {
+      "syllable": "huo",
+      "initial": "h",
+      "final": "uo",
+      "tones": {
+        "2": "活",
+        "3": "伙",
+        "4": "或"
+      }
+    },
+    {
+      "syllable": "kuo",
+      "initial": "k",
+      "final": "uo",
+      "tones": {
+        "4": "括"
+      }
+    },
+    {
+      "syllable": "luo",
+      "initial": "l",
+      "final": "uo",
+      "tones": {
+        "2": "罗",
+        "3": "裸",
+        "4": "骆"
+      }
+    },
+    {
+      "syllable": "nuo",
+      "initial": "n",
+      "final": "uo",
+      "tones": {
+        "2": "挪",
+        "4": "诺"
+      }
+    },
+    {
+      "syllable": "ruo",
+      "initial": "r",
+      "final": "uo",
+      "tones": {
+        "4": "弱"
+      }
+    },
+    {
+      "syllable": "shuo",
+      "initial": "sh",
+      "final": "uo",
+      "tones": {
+        "4": "硕"
+      }
+    },
+    {
+      "syllable": "suo",
+      "initial": "s",
+      "final": "uo",
+      "tones": {
+        "1": "缩",
+        "3": "所"
+      }
+    },
+    {
+      "syllable": "tuo",
+      "initial": "t",
+      "final": "uo",
+      "tones": {
+        "1": "托",
+        "2": "驼",
+        "3": "妥",
+        "4": "唾"
+      }
+    },
+    {
+      "syllable": "wo",
+      "initial": "",
+      "final": "uo",
+      "tones": {
+        "1": "窝",
+        "3": "我",
+        "4": "沃"
+      }
+    },
+    {
+      "syllable": "zhuo",
+      "initial": "zh",
+      "final": "uo",
+      "tones": {
+        "1": "桌",
+        "2": "卓"
+      }
+    },
+    {
+      "syllable": "zuo",
+      "initial": "z",
+      "final": "uo",
+      "tones": {
+        "1": "作",
+        "2": "昨",
+        "3": "左",
+        "4": "做"
+      }
+    },
+    {
+      "syllable": "chuai",
+      "initial": "ch",
+      "final": "uai",
+      "tones": {
+        "1": "搋",
+        "4": "踹"
+      }
+    },
+    {
+      "syllable": "guai",
+      "initial": "g",
+      "final": "uai",
+      "tones": {
+        "1": "乖",
+        "3": "拐",
+        "4": "怪"
+      }
+    },
+    {
+      "syllable": "huai",
+      "initial": "h",
+      "final": "uai",
+      "tones": {
+        "2": "怀",
+        "4": "坏"
+      }
+    },
+    {
+      "syllable": "kuai",
+      "initial": "k",
+      "final": "uai",
+      "tones": {
+        "4": "快"
+      }
+    },
+    {
+      "syllable": "shuai",
+      "initial": "sh",
+      "final": "uai",
+      "tones": {
+        "1": "摔",
+        "3": "甩",
+        "4": "帅"
+      }
+    },
+    {
+      "syllable": "wai",
+      "initial": "",
+      "final": "uai",
+      "tones": {
+        "4": "外"
+      }
+    },
+    {
+      "syllable": "zhuai",
+      "initial": "zh",
+      "final": "uai",
+      "tones": {
+        "3": "跩"
+      }
+    },
+    {
+      "syllable": "chui",
+      "initial": "ch",
+      "final": "uei",
+      "tones": {
+        "1": "吹",
+        "2": "垂"
+      }
+    },
+    {
+      "syllable": "cui",
+      "initial": "c",
+      "final": "uei",
+      "tones": {
+        "1": "崔",
+        "3": "璀",
+        "4": "脆"
+      }
+    },
+    {
+      "syllable": "dui",
+      "initial": "d",
+      "final": "uei",
+      "tones": {
+        "1": "堆",
+        "4": "对"
+      }
+    },
+    {
+      "syllable": "gui",
+      "initial": "g",
+      "final": "uei",
+      "tones": {
+        "1": "规",
+        "3": "鬼",
+        "4": "贵"
+      }
+    },
+    {
+      "syllable": "hui",
+      "initial": "h",
+      "final": "uei",
+      "tones": {
+        "1": "挥",
+        "2": "回",
+        "3": "毁",
+        "4": "汇"
+      }
+    },
+    {
+      "syllable": "kui",
+      "initial": "k",
+      "final": "uei",
+      "tones": {
+        "1": "亏",
+        "2": "奎",
+        "3": "跬",
+        "4": "愧"
+      }
+    },
+    {
+      "syllable": "rui",
+      "initial": "r",
+      "final": "uei",
+      "tones": {
+        "3": "蕊",
+        "4": "瑞"
+      }
+    },
+    {
+      "syllable": "shui",
+      "initial": "sh",
+      "final": "uei",
+      "tones": {
+        "3": "水",
+        "4": "睡"
+      }
+    },
+    {
+      "syllable": "sui",
+      "initial": "s",
+      "final": "uei",
+      "tones": {
+        "1": "虽",
+        "2": "随",
+        "3": "髓",
+        "4": "岁"
+      }
+    },
+    {
+      "syllable": "tui",
+      "initial": "t",
+      "final": "uei",
+      "tones": {
+        "1": "推",
+        "2": "颓",
+        "3": "腿",
+        "4": "退"
+      }
+    },
+    {
+      "syllable": "wei",
+      "initial": "",
+      "final": "uei",
+      "tones": {
+        "1": "威",
+        "2": "维",
+        "3": "委",
+        "4": "位"
+      }
+    },
+    {
+      "syllable": "zhui",
+      "initial": "zh",
+      "final": "uei",
+      "tones": {
+        "1": "锥",
+        "4": "坠"
+      }
+    },
+    {
+      "syllable": "zui",
+      "initial": "z",
+      "final": "uei",
+      "tones": {
+        "3": "嘴",
+        "4": "最"
+      }
+    },
+    {
+      "syllable": "chuan",
+      "initial": "ch",
+      "final": "uan",
+      "tones": {
+        "1": "穿",
+        "2": "船",
+        "3": "喘",
+        "4": "串"
+      }
+    },
+    {
+      "syllable": "cuan",
+      "initial": "c",
+      "final": "uan",
+      "tones": {
+        "1": "蹿",
+        "4": "窜"
+      }
+    },
+    {
+      "syllable": "duan",
+      "initial": "d",
+      "final": "uan",
+      "tones": {
+        "1": "端",
+        "3": "短",
+        "4": "段"
+      }
+    },
+    {
+      "syllable": "guan",
+      "initial": "g",
+      "final": "uan",
+      "tones": {
+        "1": "关",
+        "3": "管",
+        "4": "惯"
+      }
+    },
+    {
+      "syllable": "huan",
+      "initial": "h",
+      "final": "uan",
+      "tones": {
+        "1": "欢",
+        "2": "环",
+        "3": "缓",
+        "4": "换"
+      }
+    },
+    {
+      "syllable": "kuan",
+      "initial": "k",
+      "final": "uan",
+      "tones": {
+        "1": "宽",
+        "3": "款"
+      }
+    },
+    {
+      "syllable": "luan",
+      "initial": "l",
+      "final": "uan",
+      "tones": {
+        "2": "挛",
+        "3": "卵",
+        "4": "乱"
+      }
+    },
+    {
+      "syllable": "nuan",
+      "initial": "n",
+      "final": "uan",
+      "tones": {
+        "3": "暖"
+      }
+    },
+    {
+      "syllable": "ruan",
+      "initial": "r",
+      "final": "uan",
+      "tones": {
+        "3": "软"
+      }
+    },
+    {
+      "syllable": "shuan",
+      "initial": "sh",
+      "final": "uan",
+      "tones": {
+        "1": "栓",
+        "4": "涮"
+      }
+    },
+    {
+      "syllable": "suan",
+      "initial": "s",
+      "final": "uan",
+      "tones": {
+        "1": "酸",
+        "4": "算"
+      }
+    },
+    {
+      "syllable": "tuan",
+      "initial": "t",
+      "final": "uan",
+      "tones": {
+        "1": "湍",
+        "2": "团"
+      }
+    },
+    {
+      "syllable": "wan",
+      "initial": "",
+      "final": "uan",
+      "tones": {
+        "1": "弯",
+        "2": "完",
+        "3": "晚",
+        "4": "万"
+      }
+    },
+    {
+      "syllable": "zhuan",
+      "initial": "zh",
+      "final": "uan",
+      "tones": {
+        "1": "专",
+        "3": "转",
+        "4": "撰"
+      }
+    },
+    {
+      "syllable": "zuan",
+      "initial": "z",
+      "final": "uan",
+      "tones": {
+        "1": "钻",
+        "3": "纂",
+        "4": "攥"
+      }
+    },
+    {
+      "syllable": "chun",
+      "initial": "ch",
+      "final": "uen",
+      "tones": {
+        "1": "春",
+        "2": "纯",
+        "3": "蠢"
+      }
+    },
+    {
+      "syllable": "cun",
+      "initial": "c",
+      "final": "uen",
+      "tones": {
+        "1": "村",
+        "2": "存",
+        "3": "忖",
+        "4": "寸"
+      }
+    },
+    {
+      "syllable": "dun",
+      "initial": "d",
+      "final": "uen",
+      "tones": {
+        "1": "敦",
+        "3": "盹",
+        "4": "顿"
+      }
+    },
+    {
+      "syllable": "gun",
+      "initial": "g",
+      "final": "uen",
+      "tones": {
+        "3": "滚",
+        "4": "棍"
+      }
+    },
+    {
+      "syllable": "hun",
+      "initial": "h",
+      "final": "uen",
+      "tones": {
+        "1": "婚",
+        "2": "魂",
+        "4": "诨"
+      }
+    },
+    {
+      "syllable": "kun",
+      "initial": "k",
+      "final": "uen",
+      "tones": {
+        "1": "昆",
+        "3": "捆",
+        "4": "困"
+      }
+    },
+    {
+      "syllable": "lun",
+      "initial": "l",
+      "final": "uen",
+      "tones": {
+        "2": "伦",
+        "4": "论"
+      }
+    },
+    {
+      "syllable": "nun",
+      "initial": "n",
+      "final": "uen",
+      "tones": {}
+    },
+    {
+      "syllable": "run",
+      "initial": "r",
+      "final": "uen",
+      "tones": {
+        "4": "润"
+      }
+    },
+    {
+      "syllable": "shun",
+      "initial": "sh",
+      "final": "uen",
+      "tones": {
+        "3": "吮",
+        "4": "顺"
+      }
+    },
+    {
+      "syllable": "sun",
+      "initial": "s",
+      "final": "uen",
+      "tones": {
+        "1": "孙",
+        "3": "损"
+      }
+    },
+    {
+      "syllable": "tun",
+      "initial": "t",
+      "final": "uen",
+      "tones": {
+        "1": "吞",
+        "2": "臀",
+        "3": "氽"
+      }
+    },
+    {
+      "syllable": "wen",
+      "initial": "",
+      "final": "uen",
+      "tones": {
+        "1": "温",
+        "2": "文",
+        "3": "吻",
+        "4": "问"
+      }
+    },
+    {
+      "syllable": "zhun",
+      "initial": "zh",
+      "final": "uen",
+      "tones": {
+        "1": "谆",
+        "3": "准"
+      }
+    },
+    {
+      "syllable": "zun",
+      "initial": "z",
+      "final": "uen",
+      "tones": {
+        "1": "尊"
+      }
+    },
+    {
+      "syllable": "chuang",
+      "initial": "ch",
+      "final": "uang",
+      "tones": {
+        "1": "窗",
+        "2": "床",
+        "3": "闯",
+        "4": "怆"
+      }
+    },
+    {
+      "syllable": "guang",
+      "initial": "g",
+      "final": "uang",
+      "tones": {
+        "1": "光",
+        "3": "犷",
+        "4": "逛"
+      }
+    },
+    {
+      "syllable": "huang",
+      "initial": "h",
+      "final": "uang",
+      "tones": {
+        "1": "荒",
+        "2": "黄",
+        "3": "谎"
+      }
+    },
+    {
+      "syllable": "kuang",
+      "initial": "k",
+      "final": "uang",
+      "tones": {
+        "1": "筐",
+        "2": "狂",
+        "4": "况"
+      }
+    },
+    {
+      "syllable": "shuang",
+      "initial": "sh",
+      "final": "uang",
+      "tones": {
+        "1": "双",
+        "3": "爽"
+      }
+    },
+    {
+      "syllable": "wang",
+      "initial": "",
+      "final": "uang",
+      "tones": {
+        "1": "汪",
+        "2": "亡",
+        "3": "往",
+        "4": "望"
+      }
+    },
+    {
+      "syllable": "zhuang",
+      "initial": "zh",
+      "final": "uang",
+      "tones": {
+        "1": "装",
+        "4": "状"
+      }
+    },
+    {
+      "syllable": "weng",
+      "initial": "",
+      "final": "ueng",
+      "tones": {
+        "1": "翁",
+        "4": "瓮"
+      }
+    },
+    {
+      "syllable": "ju",
+      "initial": "j",
+      "final": "ü",
+      "tones": {
+        "1": "拘",
+        "2": "局",
+        "3": "举",
+        "4": "据"
+      }
+    },
+    {
+      "syllable": "lü",
+      "initial": "l",
+      "final": "ü",
+      "tones": {
+        "2": "驴",
+        "3": "旅",
+        "4": "律"
+      }
+    },
+    {
+      "syllable": "nü",
+      "initial": "n",
+      "final": "ü",
+      "tones": {
+        "3": "女",
+        "4": "恧"
+      }
+    },
+    {
+      "syllable": "qu",
+      "initial": "q",
+      "final": "ü",
+      "tones": {
+        "1": "区",
+        "2": "瞿",
+        "3": "取",
+        "4": "去"
+      }
+    },
+    {
+      "syllable": "ü",
+      "initial": "",
+      "final": "ü",
+      "tones": {}
+    },
+    {
+      "syllable": "xu",
+      "initial": "x",
+      "final": "ü",
+      "tones": {
+        "1": "需",
+        "2": "徐",
+        "3": "许",
+        "4": "续"
+      }
+    },
+    {
+      "syllable": "yu",
+      "initial": "",
+      "final": "ü",
+      "tones": {
+        "1": "淤",
+        "2": "于",
+        "3": "宇",
+        "4": "狱"
+      }
+    },
+    {
+      "syllable": "jue",
+      "initial": "j",
+      "final": "üe",
+      "tones": {
+        "1": "撅",
+        "2": "决",
+        "4": "倔"
+      }
+    },
+    {
+      "syllable": "lüe",
+      "initial": "l",
+      "final": "üe",
+      "tones": {
+        "4": "略"
+      }
+    },
+    {
+      "syllable": "nüe",
+      "initial": "n",
+      "final": "üe",
+      "tones": {
+        "4": "虐"
+      }
+    },
+    {
+      "syllable": "que",
+      "initial": "q",
+      "final": "üe",
+      "tones": {
+        "1": "缺",
+        "2": "瘸",
+        "4": "确"
+      }
+    },
+    {
+      "syllable": "xue",
+      "initial": "x",
+      "final": "üe",
+      "tones": {
+        "1": "靴",
+        "2": "学",
+        "3": "雪",
+        "4": "血"
+      }
+    },
+    {
+      "syllable": "yue",
+      "initial": "",
+      "final": "üe",
+      "tones": {
+        "1": "曰",
+        "4": "月"
+      }
+    },
+    {
+      "syllable": "juan",
+      "initial": "j",
+      "final": "üan",
+      "tones": {
+        "1": "捐",
+        "3": "卷",
+        "4": "倦"
+      }
+    },
+    {
+      "syllable": "quan",
+      "initial": "q",
+      "final": "üan",
+      "tones": {
+        "1": "悛",
+        "2": "全",
+        "3": "犬",
+        "4": "劝"
+      }
+    },
+    {
+      "syllable": "xuan",
+      "initial": "x",
+      "final": "üan",
+      "tones": {
+        "1": "宣",
+        "2": "悬",
+        "3": "选",
+        "4": "炫"
+      }
+    },
+    {
+      "syllable": "yuan",
+      "initial": "",
+      "final": "üan",
+      "tones": {
+        "1": "冤",
+        "2": "员",
+        "3": "远",
+        "4": "愿"
+      }
+    },
+    {
+      "syllable": "jun",
+      "initial": "j",
+      "final": "ün",
+      "tones": {
+        "1": "军",
+        "4": "郡"
+      }
+    },
+    {
+      "syllable": "qun",
+      "initial": "q",
+      "final": "ün",
+      "tones": {
+        "1": "逡",
+        "2": "群"
+      }
+    },
+    {
+      "syllable": "xun",
+      "initial": "x",
+      "final": "ün",
+      "tones": {
+        "1": "勋",
+        "2": "寻",
+        "4": "训"
+      }
+    },
+    {
+      "syllable": "yun",
+      "initial": "",
+      "final": "ün",
+      "tones": {
+        "2": "云",
+        "3": "允",
+        "4": "运"
+      }
+    }
+  ],
+  "hardSounds": [
+    {
+      "id": "zh-z-j",
+      "title": "zh / z / j",
+      "contrast": [
+        "zh",
+        "z",
+        "j"
+      ],
+      "examples": [
+        [
+          "zhū 猪",
+          "zū 租",
+          "jū 居"
+        ],
+        [
+          "zhǐ 纸",
+          "zǐ 子",
+          "jǐ 几"
+        ]
+      ]
+    },
+    {
+      "id": "ch-c-q",
+      "title": "ch / c / q",
+      "contrast": [
+        "ch",
+        "c",
+        "q"
+      ],
+      "examples": [
+        [
+          "chū 出",
+          "cū 粗",
+          "qū 区"
+        ],
+        [
+          "chī 吃",
+          "cí 词",
+          "qī 七"
+        ]
+      ]
+    },
+    {
+      "id": "sh-s-x",
+      "title": "sh / s / x",
+      "contrast": [
+        "sh",
+        "s",
+        "x"
+      ],
+      "examples": [
+        [
+          "shū 书",
+          "sū 苏",
+          "xū 需"
+        ],
+        [
+          "shí 十",
+          "sì 四",
+          "xǐ 洗"
+        ]
+      ]
+    },
+    {
+      "id": "r",
+      "title": "r",
+      "contrast": [
+        "r",
+        "l",
+        "sh"
+      ],
+      "examples": [
+        [
+          "rè 热",
+          "lè 乐",
+          "shè 社"
+        ],
+        [
+          "ròu 肉",
+          "lòu 漏",
+          "shòu 瘦"
+        ]
+      ]
+    },
+    {
+      "id": "u-umlaut",
+      "title": "u / ü",
+      "contrast": [
+        "u",
+        "ü"
+      ],
+      "examples": [
+        [
+          "lù 路",
+          "lǜ 绿"
+        ],
+        [
+          "nǚ 女",
+          "nǔ 努"
+        ]
+      ]
+    },
+    {
+      "id": "n-ng",
+      "title": "-n / -ng",
+      "contrast": [
+        "an",
+        "ang",
+        "en",
+        "eng",
+        "in",
+        "ing"
+      ],
+      "examples": [
+        [
+          "fàn 饭",
+          "fàng 放"
+        ],
+        [
+          "mén 门",
+          "méng 蒙"
+        ],
+        [
+          "xìn 信",
+          "xìng 姓"
+        ]
+      ]
+    },
+    {
+      "id": "e",
+      "title": "e",
+      "contrast": [
+        "e",
+        "ie",
+        "ei"
+      ],
+      "examples": [
+        [
+          "hē 喝",
+          "xiè 谢",
+          "hēi 黑"
+        ]
+      ]
+    },
+    {
+      "id": "buzzing-i",
+      "title": "the \"i\" in zi, ci, si, zhi, chi, shi, ri",
+      "contrast": [
+        "zi",
+        "zhi",
+        "ji"
+      ],
+      "examples": [
+        [
+          "zì 字",
+          "zhǐ 只",
+          "jǐ 几"
+        ],
+        [
+          "sì 四",
+          "shì 是",
+          "xì 戏"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,269 @@
+# Decisions
+
+Short entries: decision, why, alternatives.
+
+## 2026-12-09: Learner settings
+
+- **Decision:** plan option (b): steady ~33 new words/day after the week-1
+  bootcamp, ~850–900 words in 30 days. Simplified characters only. Dark theme
+  by default.
+- **Why:** keeps the daily review load manageable.
+- **Alternatives:** ~1,000 words with ~38–40/day after week 1 (kept as a setting).
+
+## 2026-12-09: Feedback colors never reuse tone colors
+
+- **Decision:** tones are red/orange/green/blue/grey; "correct" is a gold glow
+  with a ✓, "wrong" is neutral grey with a ✕ and a shake; the primary accent
+  is violet (#8b7bff), not red.
+- **Why:** a green tone-3 word must not look "correct" and a red tone-1 word
+  must not look "wrong". Feedback never relies on color alone.
+- **Alternatives:** green/red feedback (rejected: clashes with tone colors).
+
+## 2026-12-09: ESLint 9, not 10
+
+- **Decision:** pin `eslint@^9`.
+- **Why:** `eslint-plugin-jsx-a11y` 6.10 does not yet declare ESLint 10 support.
+- **Alternatives:** ESLint 10 with `--legacy-peer-deps` (rejected: fragile).
+
+## 2026-12-09: Base path from the environment
+
+- **Decision:** `vite.config.ts` reads `VITE_BASE`; the deploy workflow sets it to
+  `/<repo-name>/`; locally it is `/`.
+- **Why:** works for any repo name and keeps local dev at the root.
+- **Alternatives:** hard-coding the repo name.
+
+## 2026-12-09: Hash router (planned, phase 1)
+
+- **Decision:** use hash-based routing; the deploy also copies `index.html` to `404.html`.
+- **Why:** GitHub Pages has no server-side rewrites, so deep links must not 404.
+
+## 2026-12-09: Event log as the source of truth (planned, phase 3)
+
+- **Decision:** store an append-only event log in IndexedDB; XP, streaks and
+  stats are derived from it.
+- **Why:** import/export and later features can recompute everything without
+  resetting progress.
+
+## 2026-12-09: License findings
+
+- Make Me a Hanzi `dictionary.txt` is LGPL-3.0-or-later (not Arphic);
+  `graphics.txt` and hanzi-writer-data are Arphic Public License.
+- complete-hsk-vocabulary is MIT but bundles CC-CEDICT definitions; only its
+  HSK level tags are used.
+- CC-CEDICT, Tatoeba and SUBTLEX-CH could not be checked yet: their hosts
+  (mdbg.net, tatoeba.org, ugent.be) are blocked in the build environment.
+
+## 2026-12-16: Settings in localStorage, progress in IndexedDB
+
+- **Decision:** small preferences (theme, volumes, voice) persist to localStorage
+  via Zustand; learning progress will use IndexedDB (phase 3).
+- **Why:** settings are tiny and needed synchronously at startup.
+
+## 2026-12-16: Private repo for now
+
+- **Decision:** the GitHub repo was created private (the build session can only
+  create private repos). The Pages deploy workflow skips itself while the repo
+  is private.
+- **Why:** free GitHub Pages needs a public repo. Make the repo public
+  (Settings → General → Danger zone → Change visibility) to turn deploys on.
+
+## 2026-12-16: Motion library
+
+- **Decision:** use `motion` (the current name of Framer Motion), with
+  `MotionConfig reducedMotion="user"`.
+
+## 2026-12-16: `--text-faint` raised for contrast
+
+- **Decision:** faint text is #8f93b8 (dark) / #5c6080 (light) so it passes
+  4.5:1 on every surface. Caught by axe in the e2e tests.
+
+## 2026-12-16: Word list size and plan
+
+- **Decision:** build 1,000 words; the default plan teaches 850 in 30 days
+  (13/day in week 1, then 33/day). Words 851–1,000 are bonus.
+
+## 2026-12-16: Reading choice for polyphonic words
+
+- **Decision:** a hand-made table (`scripts/config/readings.ts`) for common
+  polyphonic words, neutral tone for particles by part of speech, otherwise the
+  CC-CEDICT reading with the most senses.
+- **Why:** neither HSK nor SUBTLEX-CH orders readings by frequency (both are
+  alphabetical), so 行 came out as háng and 吗 as má.
+
+## 2026-12-16: SUBTLEX-CH duplicate rows are merged
+
+- **Why:** 381 words (你, 了, 这…) have a second small row; keeping the last one
+  ranked 你 at 3,362 instead of 3.
+
+## 2026-12-16: Proper nouns allowed for core words
+
+- **Decision:** CC-CEDICT entries with capitalized pinyin are names and are skipped,
+  except for HSK 1–4 and mission words (中国, 中文, 微信).
+
+## 2026-12-16: Mission words scheduled by deadline
+
+- **Decision:** earliest-deadline-first scheduling over the frequency order.
+- **Why:** inserting late words before the cutoff pushed the mission's own
+  on-time words past it.
+
+## 2026-12-16: Stroke data copied at build time
+
+- **Decision:** `prebuild` copies the ~950 needed files from `hanzi-writer-data`
+  into `public/data/strokes/` (gitignored), named by code point.
+- **Why:** keeps 4 MB of generated files out of git; CI has node_modules.
+
+## 2026-12-16: Generated sentences wait for the word-list review
+
+- **Decision:** no generated sentences yet. The ~130 words without a real sentence
+  get generated (unreviewed) sentences after the word list is frozen.
+
+## 2026-12-16: Same-day example sentences
+
+- **Decision:** a word may also use sentences whose words are all taught on its
+  day or earlier (not only sentences it introduces).
+- **Why:** a day's words are learned together; otherwise the first ~30 words
+  (的, 我, 你…) could never have a sentence.
+
+## 2026-12-16: Progress is an event log
+
+- **Decision:** IndexedDB stores the list of actions (learned, review, undo,
+  suspend, bury, activity), not card states. Card states, XP and streaks are
+  derived by replaying the log with FSRS.
+- **Why:**
+  - Undo is just another event.
+  - Import/export is one array.
+  - A scheduler change or bug fix can recompute every card without losing data.
+  - Later phases add event types without migrating old ones.
+- **Cost:** replaying ~10k events on load takes milliseconds. A cache can come
+  later if needed.
+
+## 2026-12-16: Sibling cards and card delays
+
+- **Decision:** a word's recognition, listening, production and writing cards
+  form one sibling group: at most one is shown per study day.
+- **Sentence cards are their own group.** They test a different skill (reading
+  a whole sentence), and one sentence can contain many words.
+- **The first sentence card starts the day after the word is learned,** because
+  the learn screen already shows the sentence. So learn day only adds the
+  recognition card.
+- **Delays:** listening +1 day, production +3, writing +4, second sentence +6.
+  This keeps the daily load of new cards near 1 card per word on any day.
+
+## 2026-12-16: Study day rolls over at 4 am
+
+- **Decision:** a study day runs 4 am to 4 am local time, as in Anki.
+- **Why:** a 1 am session shouldn't break the streak or count as tomorrow.
+  Times are computed with the device's offset at each event, so travel and DST
+  changes just shift the boundary.
+
+## 2026-12-16: Leeches, throttle and streak freezes
+
+- **Leeches:** at 8 lapses a card is flagged and suspended (Anki's default), and
+  again every 4 lapses after that. The UI (phase 5) will suggest a mnemonic and
+  let you unsuspend.
+- **Throttle:** "reviews due" counts learning and review cards due today, not
+  new cards.
+- **Freezes:** one is earned per 7 consecutive goal days, held up to 2. A freeze
+  is spent automatically on a missed day. Today never counts as missed until it
+  is over.
+
+## 2026-12-16: Export file format
+
+- **Decision:** `{app, format, eventSchema, exportedAt, events, settings}`.
+- **Import is all-or-nothing:** one invalid entry rejects the whole file, with
+  the first errors listed, so a damaged file never half-imports.
+- **Cleanup:** unknown settings and duplicate entries are dropped, with a
+  warning.
+- **Versions:** older event formats are migrated on import. Newer ones are
+  refused with "reload to update".
+
+## 2026-12-18: Bootcamp built from data, not hand-written Chinese
+
+- **Decision:** example Chinese in the bootcamp comes from the data:
+  - minimal pairs and single tones from the pinyin chart's sample characters;
+  - tone pairs and tone changes from the word list.
+- **Why:** nothing generated needs review. The sample characters are ones
+  CC-CEDICT gives only one reading, so the voice can't pick the wrong one.
+- **Exception:** a common character with more than one reading (rank ≤ 1500)
+  fills a gap, using its main reading, e.g. 好 for hǎo.
+
+## 2026-12-18: Sound comparisons are opt-in
+
+- **Decision:** English and IPA are always shown. Comparisons for 12 other
+  languages are shown only for those picked in Settings.
+- **Why:** comparisons only help for languages the learner knows, and too many
+  notes clutter a lesson. More languages can be added.
+
+## 2026-12-18: Pitch tracking on the main thread
+
+- **Decision:** YIN on an AnalyserNode's buffer once per animation frame, not
+  an AudioWorklet.
+- **Why:** simpler and works everywhere. 2048 samples at about 60 fps is
+  plenty for a tone contour.
+- **Scoring:** compares the shape of the movement more than the absolute
+  height, because height depends on calibration.
+- **The tone guess is a hint.** The score is your self-grade.
+
+## 2026-12-18: Bootcamp gate and tone stats
+
+- **Gate:** the next day unlocks only after passing a test, not by calendar.
+  Tests can be taken early (test-out).
+- **Tone stats:** identify questions count toward per-tone and per-pair
+  accuracy. Speak rounds count by self-grade.
+- **Sandhi drills don't feed pair stats,** because their answer is the spoken
+  pattern (你好 → 2+3), which would muddy the 2+3 numbers.
+
+## 2026-12-18: Visual direction "Ink & Seal", paper theme by default
+
+- **Context:** the first UI (purple-on-navy with glows) read as generic. Four
+  directions were mocked up: A Ink & Seal, B Instrument, C Tactile and
+  D Night Study. A was preferred, with parts of C and D.
+- **Decision:** A is the system. D becomes its dark theme ("Night"), and C
+  contributes the pressable button ledge.
+  - Paper becomes the default theme, replacing the earlier "dark default". A
+    stored theme preference is kept, so nobody is switched silently.
+  - Theme values stay `light`/`dark` in storage and export files for
+    compatibility. Only the labels changed (Paper/Night).
+- **Tone colours vs. brand:** the seal red (#b8322a) sits close to tone 1, so
+  `--brand` is chrome only (logo stamp, eyebrows, active-nav dot) and never
+  appears next to pinyin. At night `--brand` is gold. The tokens test checks
+  that brand, correct and primary never equal a tone colour, and that every
+  text colour passes 4.5:1 on every surface in both themes.
+- **Fonts:** self-hosted via Fontsource (OFL). Noto Serif SC ships as about
+  100 unicode-range subsets, so a page only fetches the glyphs it shows. This
+  adds about 14 MB of files to dist, but little per visit.
+
+## 2026-12-19: Sentence cards wait until every word is known
+
+- **Problem:** 26 words had an example sentence that needed words taught later,
+  and 131 had no sentence that targets them.
+- **Decision:** the deck builder (`src/srs/deck.ts`) gives each word up to two
+  sentences that contain it. It prefers ones readable as soon as the word is
+  learned (ideally ones that target it), then 4–12 characters long. A
+  sentence that isn't readable yet gets its card when its last unknown word is
+  learned (`laterSentenceIds`).
+  - Result: 852 words are taught with a sentence. 72 get one later (median:
+    60 words later, about two days). 76 have none in the current data.
+- **Not done yet:** generating sentences for the 76. The spec asks to keep
+  generated Chinese to a minimum, so this waits for a decision.
+- **Stability:** card ids are `sentence:<tatoeba id>`, so the data can change
+  without losing review history, as long as sentence ids stay the same.
+
+## 2026-12-19: The daily session plan
+
+- **Decision:** `planSession` budgets time per activity: review 12 s,
+  listening card 15 s, new word 70 s plus its first review, practice round
+  150 s. It aims for 45/25/15/15 and gives time a part can't use to new words,
+  within the day's limit.
+  - Steps are interleaved: reviews, then new words followed by their first
+    review, then listening, then practice.
+  - "Cards due" counts reviews plus newly unlocked cards of learned words, so
+    sessions aren't underestimated when listening and production cards unlock.
+- **Next card:** due learning cards and reviews first, then new cards, then
+  learning cards that are nearly due. The card just answered is avoided
+  unless it is the only one left.
+- **Learn check:** answering it (right or wrong) counts the word as learned.
+  It is practice, and FSRS handles the rest. A wrong answer still reveals
+  the meaning.
+- **Writing cards** are self-graded on paper until the stroke-order quizzes
+  arrive in phase 7. Their FSRS state carries over.

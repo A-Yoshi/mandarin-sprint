@@ -1,0 +1,9 @@
+dist
+coverage
+playwright-report
+test-results
+data-raw
+public/data
+package-lock.json
+docs/WORD_LIST.md
+docs/DATA_REPORT.md
