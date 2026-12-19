@@ -4,6 +4,8 @@
 
 ### Fixes
 
+- **Home screen:** a proper icon (the seal), a web app manifest and iPhone
+  tags, so it opens full screen without Safari's bars.
 - **Audio on phones:** speech now starts inside the tap that asks for it
   (iOS and some Android browsers drop speech that starts later), a silent
   first utterance unlocks speech for the visit, and paused speech resumes
