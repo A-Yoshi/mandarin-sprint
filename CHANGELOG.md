@@ -4,6 +4,11 @@
 
 ### Fixes
 
+- **Quick check:** a wrong option can no longer share a meaning with the
+  right answer (能 "can" next to 会 "can"), so there's only ever one right
+  answer.
+- **Measure words:** 51 words regain measure words that were stuck inside a
+  meaning (人 个/位/名, 猫 只); 词 "word" takes 个, not the poem form's 首.
 - **Content audit before studying:** every sentence, reading and meaning
   checked by hand.
   - **Sentences:** 59 Tatoeba sentences left out (ungrammatical, a wrong

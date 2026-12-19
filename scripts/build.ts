@@ -10,7 +10,7 @@ import { suggestedDay } from '../src/data/plan';
 import type { Character, Mission, PinyinChart, Sentence, Word } from '../src/data/schema';
 import { EXCLUDE, EXCLUDE_POS } from './config/exclude';
 import { MISSIONS } from './config/missions';
-import { CHAR_GLOSSES, GLOSSES } from './config/glosses';
+import { CHAR_GLOSSES, GLOSSES, MEASURE_WORDS } from './config/glosses';
 import { READINGS } from './config/readings';
 import { EXCLUDE_SENTENCES, SENTENCE_READINGS } from './config/sentences';
 import { cleanGlosses, isProperNoun, measureWordsOf, parseCedict, pickEntry } from './lib/cedict';
@@ -196,7 +196,8 @@ const words: Word[] = order.map((w, i) => {
     pinyinNumbered: syls.map((s) => `${s.base}${s.tone}`).join(' '),
     tones: syls.map((s) => s.tone as Tone),
     glosses: GLOSSES[w] ?? cleanGlosses(entry.defs).glosses,
-    measureWords: measureWordsOf(cedict.get(w)!.filter((e) => !isProperNoun(e))),
+    measureWords:
+      MEASURE_WORDS[w] ?? measureWordsOf(cedict.get(w)!.filter((e) => !isProperNoun(e))),
     pos: c.freq?.pos ?? hsk.get(w)?.pos[0] ?? null,
     frequencyRank: c.freq?.rank ?? null,
     hskLevel: c.hskLevel,

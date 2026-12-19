@@ -187,3 +187,8 @@ export const CHAR_GLOSSES: Record<string, string> = {
   题: 'topic, question; title',
   险: 'danger; risky',
 };
+
+/** Measure words where the dictionary's belong to a sense the app doesn't teach. */
+export const MEASURE_WORDS: Record<string, string[]> = {
+  词: ['个'], // 首 is for 词 the poem form, not 词 "word"
+};
