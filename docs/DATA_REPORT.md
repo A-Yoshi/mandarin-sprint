@@ -4,7 +4,7 @@ Built 2026-12-19.
 
 - Words: 1000 (811 are HSK 3.0 level 1–2)
 - Characters: 669, plus 285 component-only parts
-- Tatoeba sentences: 1561
+- Tatoeba sentences: 1558
 - Words with at least one real sentence: 86% overall, 74% in week 1, 86% in the 30-day plan
 - Pinyin syllables in the chart: 422
 
@@ -125,11 +125,13 @@ The reading chosen for each (from scripts/config/readings.ts, part of speech, or
 - 好处 **hǎo chu** (also: hǎo chǔ)
 - 精神 **jīng shén** (also: jīng shen)
 
-## Hand-ordered meanings (242)
+## Hand-ordered meanings (251)
 
 The dictionary lists these with an old or literal sense first, so scripts/config/glosses.ts puts the everyday meaning first. Worth a check.
 
 - 在 zài: to be at; in; (before a verb) in the middle of doing; to exist
+- 会 huì: can; to know how to; will (future); to be likely to; to meet; meeting
+- 想 xiǎng: to want to; would like to; to think (about); to miss (someone)
 - 很 hěn: very; quite; (often just links a subject to an adjective)
 - 个 gè: (general measure word); individual
 - 做 zuò: to do; to make; to write; to compose
@@ -142,16 +144,19 @@ The dictionary lists these with an old or literal sense first, so scripts/config
 - 点 diǎn: o'clock; a little; a bit; to order (food); to tap
 - 呢 ne: (question particle: "and ...?", "what about ...?"); (still going on); (softens a statement)
 - 别 bié: don't ...!; other; another; to leave; to part
+- 走 zǒu: to walk; to go; to leave
 - 太 tài: too; too much; very; extremely
 - 里 lǐ: inside; in; lining; interior
 - 跟 gēn: with; and; to follow; heel
+- 快 kuài: fast; quick; soon; almost (快…了); hurry (快点 hurry up)
 - 先生 xiān sheng: Mr.; sir; husband; teacher (old-fashioned)
 - 找 zhǎo: to look for; to try to find; to call on someone; to give change
 - 次 cì: time (occurrence); next in order; second
 - 干 gàn: to do; to work; main part; trunk
 - 话 huà: words; speech; language; dialect
 - 让 ràng: to let; to allow; to make (someone do something); to yield
-- 叫 jiào: to be called (named); to call; to shout; to order
+- 叫 jiào: to be called (named); to call; to shout; to tell (someone to do something)
+- 哪 nǎ: which?; where? (哪儿, 哪里)
 - 东西 dōng xi: thing; stuff
 - 中 zhōng: middle; center; within; among; while; during
 - 拿 ná: to take; to hold; to get
@@ -159,6 +164,7 @@ The dictionary lists these with an old or literal sense first, so scripts/config
 - 请 qǐng: please (do something); to invite; to treat (pay for someone); to ask
 - 回 huí: to go back; to return; to reply; time (occurrence)
 - 钱 qián: money; coin
+- 家 jiā: home; family; (measure word for shops, companies); -ist; expert (作家 writer)
 - 行 xíng: OK; all right; capable; to walk; to go
 - 妈妈 mā ma: mom; mother
 - 明白 míng bai: to understand; to realize; clear; obvious
@@ -218,6 +224,7 @@ The dictionary lists these with an old or literal sense first, so scripts/config
 - 星期 xīng qī: week; day of the week
 - 包 bāo: bag; package; to wrap; to include
 - 楼 lóu: building (several floors); floor (of a building)
+- 喂 wéi: hello (on the phone); to feed (said wèi: 喂狗 feed the dog)
 - 就是 jiù shì: is exactly; just; only; simply; even if
 - 场 chǎng: (measure word for games, films, shows); field; large place; scene
 - 刚 gāng: just; only a moment ago; barely; exactly
@@ -227,6 +234,7 @@ The dictionary lists these with an old or literal sense first, so scripts/config
 - 妹妹 mèi mei: younger sister
 - 份 fèn: (measure word for portions, copies, jobs); share; portion
 - 帮助 bāng zhù: to help; to assist; help; assistance
+- 名 míng: name; (measure word for people: 一名老师); place in a ranking (第一名 first place)
 - 认真 rèn zhēn: serious; conscientious; earnest
 - 卖 mài: to sell
 - 差 chà: bad; poor (quality); to lack; to fall short; wrong
@@ -274,6 +282,7 @@ The dictionary lists these with an old or literal sense first, so scripts/config
 - 不好意思 bù hǎo yì si: sorry; excuse me; to feel embarrassed
 - 不对 bù duì: wrong; incorrect; not right; amiss
 - 谈 tán: to talk; to discuss; to speak
+- 活 huó: to live; alive; work; job (干活 do work)
 - 越 yuè: the more ... (越…越…); to exceed; to climb over
 - 张 zhāng: (measure word for flat things: paper, tables); to open up; to spread; sheet
 - 太太 tài tai: wife; Mrs.; married woman
@@ -374,10 +383,10 @@ The dictionary lists these with an old or literal sense first, so scripts/config
 
 ## Sentence fixes
 
-59 Tatoeba sentences are left out and 11 get a reading that fits their context (scripts/config/sentences.ts, with the reason for each). 只 after a number or 这/那 reads zhī.
+67 Tatoeba sentences are left out and 14 get a reading that fits their context (scripts/config/sentences.ts, with the reason for each). 只 after a number or 这/那 reads zhī.
 
-## Words without a sentence (143)
+## Words without a sentence (144)
 
 These need a generated sentence (marked unreviewed) or will be taught on their own.
 
-了 不 在 他 我们 好 有 就 那 个 和 上 里 用 下 天 从 先生 大 次 出 们 话 国 中 开 前 后 起 大学 地 手 月 号 别人 块 碗 小姐 女 球 第 那边 冰 而且 半 掉 算 外 地铁 子 成 可是 头 记住 场 病人 来到 动作 队 汽车 真正 感到 毛 进行 发 奶奶 万 哥 地点 声音 上次 部分 虽然 办 脸 中间 装 其中 片 者 加油 东 遍 方法 克 组 眼 卡 南 行为 中心 满 左边 收 街 同时 比如 方面 红 受到 夜 微信 学院 右边 后来 员 味道 奶 明星 难道 极了 关上 信号 推 名单 事实上 方向 妹 证据 度 现场 使 简直 运动 打球 低 交给 性 海 并且 作用 层 流 小组 日期 另外 各位 经历 机票 主人 线 姑娘 选手
+了 不 在 他 我们 好 有 就 那 个 和 上 里 用 下 天 从 先生 大 次 出 们 话 国 中 开 前 后 起 大学 地 手 月 号 别人 块 碗 本 小姐 女 球 第 那边 冰 而且 半 掉 算 外 地铁 子 成 可是 头 记住 场 病人 来到 动作 队 汽车 真正 感到 毛 进行 发 奶奶 万 哥 地点 声音 上次 部分 虽然 办 脸 中间 装 其中 片 者 加油 东 遍 方法 克 组 眼 卡 南 行为 中心 满 左边 收 街 同时 比如 方面 红 受到 夜 微信 学院 右边 后来 员 味道 奶 明星 难道 极了 关上 信号 推 名单 事实上 方向 妹 证据 度 现场 使 简直 运动 打球 低 交给 性 海 并且 作用 层 流 小组 日期 另外 各位 经历 机票 主人 线 姑娘 选手

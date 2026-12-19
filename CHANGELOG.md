@@ -4,6 +4,13 @@
 
 ### Fixes
 
+- **Second-source checks:** every word and sentence reading was compared with
+  an independent pinyin library (pypinyin). It found 喂 "to feed" read as wéi;
+  it is now wèi in its three sentences and has its own meaning. Every word's
+  example sentences were also checked against its meanings: 想, 走, 快, 会, 哪,
+  叫, 家, 名 and 活 gained the everyday senses their sentences use, and eight
+  sentences that taught the wrong word (surnames 钱 and 高, 本 "should have",
+  and splits like 有时 + 间) were dropped.
 - **Meanings checked against real sentences:** a new audit
   (`npm run data:audit`) compares each word's meanings with how ~35,000
   translated Tatoeba sentences render it. 85 words now lead with the meaning

@@ -303,3 +303,13 @@ meaning almost never appears in the English of sentences that use it while a
 later meaning often does, the order is wrong for a learner. scripts/audit.ts
 reports these; it's a guide, not a rule (外 keeps "outside" first although
 "foreign" scores higher, because that comes mostly from 外国).
+
+## Readings are cross-checked with a second source
+
+No native speaker reviews the content, so every reading is checked against
+independent tools instead: the HSK list (all 993 shared words agree) and the
+pypinyin library (word and sentence readings). Each difference is read by hand;
+the remaining ones are cases where the app is right in context (只 zhī after a
+number, 得 děi "must", 谁 shéi, 长 cháng) or neutral-tone conventions. Example
+sentences are also checked against each word's meanings, so a sentence that
+uses a sense the card doesn't teach either gets that sense added or is dropped.

@@ -75,7 +75,7 @@ export const GLOSSES: Record<string, string[]> = {
   穿: ['to wear; to put on', 'to pass through', 'to pierce'],
   看: ['to look at; to see', 'to watch; to read', 'to visit'],
   让: ['to let; to allow', 'to make (someone do something)', 'to yield'],
-  叫: ['to be called (named)', 'to call; to shout', 'to order'],
+  叫: ['to be called (named)', 'to call; to shout', 'to tell (someone to do something)'],
   中: ['middle; center', 'within; among', 'while; during'],
   回: ['to go back; to return', 'to reply', 'time (occurrence)'],
   钱: ['money', 'coin'],
@@ -177,6 +177,7 @@ export const GLOSSES: Record<string, string[]> = {
   海: ['sea; ocean'],
   蓝: ['blue'],
   面: ['face', 'side; surface', 'noodles'],
+  喂: ['hello (on the phone)', 'to feed (said wèi: 喂狗 feed the dog)'],
 
   // Ordered by how translated Tatoeba sentences use them
   做: ['to do; to make', 'to write; to compose'],
@@ -264,6 +265,15 @@ export const GLOSSES: Record<string, string[]> = {
   拿: ['to take; to hold', 'to get'],
   一边: ['one side', '(一边…一边…) while; at the same time'],
   作用: ['effect; function', 'to act on; to affect'],
+  // Senses the example sentences use that the dictionary order hid
+  想: ['to want to; would like to', 'to think (about)', 'to miss (someone)'],
+  走: ['to walk; to go', 'to leave'],
+  快: ['fast; quick', 'soon; almost (快…了)', 'hurry (快点 hurry up)'],
+  会: ['can; to know how to', 'will (future); to be likely to', 'to meet; meeting'],
+  哪: ['which?', 'where? (哪儿, 哪里)'],
+  家: ['home; family', '(measure word for shops, companies)', '-ist; expert (作家 writer)'],
+  名: ['name', '(measure word for people: 一名老师)', 'place in a ranking (第一名 first place)'],
+  活: ['to live; alive', 'work; job (干活 do work)'],
 };
 
 /** Character meanings (from Make Me a Hanzi) that don't fit the reading the learner meets. */

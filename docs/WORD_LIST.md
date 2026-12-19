@@ -10,10 +10,10 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 |---|---|---|---|---|
 | 1 | 是 | shì | to be; correct; right; very well | 1 |
 | 1 | 有 | yǒu | to have; there is; having; with | 1 |
-| 2 | 会 | huì | can; to have the skill; to be likely to; to be sure to; to meet; to get together | 1 |
+| 2 | 会 | huì | can; to know how to; will (future); to be likely to; to meet; meeting | 1 |
 | 2 | 要 | yào | to want; to need; will; shall; need to; should | 1 |
 | 2 | 说 | shuō | to speak; to talk; to explain; to comment; to scold; to tell off | 1 |
-| 2 | 想 | xiǎng | to think (about); to think of; to devise; to think (that); to believe (that) | 1 |
+| 2 | 想 | xiǎng | to want to; would like to; to think (about); to miss (someone) | 1 |
 | 2 | 知道 | zhī dào | to know; to become aware of | 1 |
 | 3 | 来 | lái | to come; (used as a substitute for a more specific verb); hither | 1 |
 | 3 | 能 | néng | can; to be able to; might possibly | 1 |
@@ -22,7 +22,7 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 | 3 | 做 | zuò | to do; to make; to write; to compose | 1 |
 | 4 | 没有 | méi yǒu | not have; there isn't; did not; have not (before a verb); not as ... as | 1 |
 | 4 | 看 | kàn | to look at; to see; to watch; to read; to visit | 1 |
-| 5 | 走 | zǒu | to walk; to go; to run | 1 |
+| 5 | 走 | zǒu | to walk; to go; to leave | 1 |
 | 5 | 告诉 | gào su | to tell; to inform | 1 |
 | 5 | 听 | tīng | to listen to; to hear; to heed; to obey; a can | 1 |
 | 5 | 用 | yòng | to use; to make use of; (coverb) with; using; to need; to have to | 1 |
@@ -34,7 +34,7 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 | 6 | 出 | chū | to go out; to come out; to arise; to occur; to produce; to yield | 1 |
 | 7 | 干 | gàn | to do; to work; main part; trunk | 1 |
 | 7 | 让 | ràng | to let; to allow; to make (someone do something); to yield | 2 |
-| 7 | 叫 | jiào | to be called (named); to call; to shout; to order | 1 |
+| 7 | 叫 | jiào | to be called (named); to call; to shout; to tell (someone to do something) | 1 |
 | 7 | 认识 | rèn shi | to know; to recognize; to be familiar with | 1 |
 | 7 | 你好 | nǐ hǎo | hello; hi | – |
 | 8 | 起来 | qǐ lai | to stand up; to get up | 1 |
@@ -128,7 +128,7 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 | 16 | 飞 | fēi | to fly | 1 |
 | 16 | 包 | bāo | bag; package; to wrap; to include | 1 |
 | 16 | 忘记 | wàng jì | to forget | 1 |
-| 16 | 喂 | wéi | hello | 2 |
+| 16 | 喂 | wéi | hello (on the phone); to feed (said wèi: 喂狗 feed the dog) | 2 |
 | 16 | 好像 | hǎo xiàng | as if; to seem like | 2 |
 | 16 | 就是 | jiù shì | is exactly; just; only; simply; even if | 3 |
 | 16 | 完 | wán | to finish; to be over; whole | 2 |
@@ -196,7 +196,7 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 | 22 | 留下 | liú xià | to leave behind; to stay behind; to remain | 2 |
 | 22 | 谈 | tán | to talk; to discuss; to speak | 3 |
 | 23 | 收到 | shōu dào | to receive | 2 |
-| 23 | 活 | huó | to live; alive; living | 3 |
+| 23 | 活 | huó | to live; alive; work; job (干活 do work) | 3 |
 | 23 | 带来 | dài lái | to bring; (fig.) to bring about; to produce | 2 |
 | 23 | 来自 | lái zì | to come from; to originate from | 2 |
 | 23 | 照顾 | zhào gu | to take care of; to show consideration; to attend to | 2 |
@@ -328,7 +328,7 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 | 8 | 孩子 | hái zi | child | 1 |
 | 8 | 时间 | shí jiān | (concept of) time; (duration of) time; (point in) time | 1 |
 | 8 | 钱 | qián | money; coin | 1 |
-| 8 | 家 | jiā | home; family; (polite) my (sister, uncle etc) | 1 |
+| 8 | 家 | jiā | home; family; (measure word for shops, companies); -ist; expert (作家 writer) | 1 |
 | 8 | 朋友 | péng you | friend | 1 |
 | 8 | 妈妈 | mā ma | mom; mother | 1 |
 | 9 | 车 | chē | car; vehicle; machine | 1 |
@@ -659,7 +659,7 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 | Day | Word | Pinyin | Meaning | HSK |
 |---|---|---|---|---|
 | 1 | 好 | hǎo | good; appropriate; proper; all right! | 1 |
-| 5 | 快 | kuài | rapid; quick; speed | 1 |
+| 5 | 快 | kuài | fast; quick; soon; almost (快…了); hurry (快点 hurry up) | 1 |
 | 5 | 多 | duō | many; much; too many; in excess; (after a numeral) ... odd | 1 |
 | 6 | 大 | dà | big; large; older (than another person); eldest (as in 大姐) | 1 |
 | 7 | 高兴 | gāo xìng | happy; glad; to like (doing something); to feel like (doing something) | 1 |
@@ -748,7 +748,7 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 | 4 | 怎么 | zěn me | how?; what?; why? | 1 |
 | 5 | 这里 | zhè lǐ | here | 1 |
 | 5 | 谁 | shéi | who | 1 |
-| 7 | 哪 | nǎ | how; which | 1 |
+| 7 | 哪 | nǎ | which?; where? (哪儿, 哪里) | 1 |
 | 8 | 这些 | zhè xiē | these | 1 |
 | 8 | 那些 | nà xiē | those | 1 |
 | 9 | 这儿 | zhè r | here | 1 |
@@ -882,7 +882,7 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 | 15 | 口 | kǒu | mouth; (measure word for family members); mouthful | 1 |
 | 16 | 条 | tiáo | (measure word for long thin things); strip; item; article | 2 |
 | 17 | 份 | fèn | (measure word for portions, copies, jobs); share; portion | 2 |
-| 17 | 名 | míng | name; noun (part of speech); place (e.g. among winners) | 2 |
+| 17 | 名 | míng | name; (measure word for people: 一名老师); place in a ranking (第一名 first place) | 2 |
 | 20 | 段 | duàn | (measure word for periods, passages, stretches); section; segment | 2 |
 | 20 | 种 | zhǒng | kind; type; species; seed | 3 |
 | 21 | 辆 | liàng | classifier for vehicles | 2 |

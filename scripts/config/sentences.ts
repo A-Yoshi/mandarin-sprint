@@ -7,6 +7,14 @@
 
 /** Sentences never used. */
 export const EXCLUDE_SENTENCES = new Set<number>([
+  10966854, // 你认识钱先生吗？ 钱 is a surname here, not money
+  10966853, // 你认识高先生吗？ 高 is a surname here, not tall
+  1372503, // 我本不应该做的。 本 means "should have", not the measure word
+  818935, // 他本该来的。 本 means "should have", not the measure word
+  334400, // 你有时间再做吧。 split as 有时 + 间, not 有 + 时间
+  794188, // 很高兴再见到您。 再 + 见到, not 再见
+  794189, // 很高兴再见到你。 再 + 见到, not 再见
+  7781912, // 他们想到哪儿去？ 想 + 到哪儿去, not 想到
   400396, // 怎么不知道呢？ English does not match
   1636171, // 不干我的事！ English does not match
   3865800, // 我走了啊。 unnatural English
@@ -85,4 +93,7 @@ export const SENTENCE_READINGS: Record<number, Record<string, string>> = {
   2021496: { 转: 'zhuàn' }, // 他转了转他的眼睛
   333818: { 为: 'wéi' }, // 我们选她为我们队的队长。
   8897383: { 打: 'dá' }, // 蛋是按打卖的。
+  2304957: { 喂: 'wèi' }, // 我正在喂孩子。 (to feed)
+  4270099: { 喂: 'wèi' }, // 他忘记喂狗了。
+  8463628: { 喂: 'wèi' }, // 你喂过马了吗？
 };
