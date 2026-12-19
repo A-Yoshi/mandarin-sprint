@@ -286,6 +286,12 @@
   flex: none;
 }
 
+/* Inside a button the hint takes the button's own text color, so it stays readable on dark buttons. */
+button .key {
+  color: inherit;
+  border-color: currentColor;
+}
+
 /* Step list on the session plan and summary. */
 .steps {
   list-style: none;

@@ -4,6 +4,26 @@
 
 ### Added
 
+- **Phase 6: listening, shadowing and speaking.**
+  - **Listening mode** (Practice → Listening): up to 15 learned sentences
+    with the text hidden. Reveal pinyin, then characters, then English, and
+    answer "Did you understand it?" (Yes / Partly / No, keys 1–3). If the
+    sentence card is due today the answer is its review (Good / Hard / Again);
+    otherwise it is saved as listening practice. **Hands-free** plays each
+    sentence normally, slowly, then normally with the text.
+  - **Shadowing** (Practice → Shadowing): hear a sentence, and recording starts
+    as soon as the voice stops. Then play the model, yours, or both, see your
+    pitch over the sentence's tone shapes, and grade yourself. Hands-free mode
+    plays the comparison and moves on. Recordings stay on the device.
+  - **Speaking** (Practice → Speaking): see a learned word's meaning, say it,
+    then check with record-and-compare, or with the browser's speech
+    recognition if you turn it on (Settings → Sounds and speaking; off by
+    default because it sends audio to Apple or Google). Recognition results
+    are compared syllable by syllable (sound and tone), forgivingly.
+  - The daily session's speaking slot alternates **shadowing** (5 sentences)
+    and tone drills once you have sentences to shadow.
+  - XP: 4 per sentence listened, 8 per sentence shadowed, 6 per word spoken.
+
 - **"Content updated" date** at the bottom of Settings, so you can tell
   whether you have the latest version.
 - **Update check:** when the app opens or comes back to the front, it asks the
@@ -12,6 +32,8 @@
 
 ### Fixes
 
+- **Keyboard hints on dark buttons** now use the button's text color, so they
+  meet contrast requirements.
 - **Second-source checks:** every word and sentence reading was compared with
   an independent pinyin library (pypinyin). It found 喂 "to feed" read as wéi;
   it is now wèi in its three sentences and has its own meaning. Every word's

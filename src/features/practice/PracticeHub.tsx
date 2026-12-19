@@ -14,6 +14,21 @@ const ITEMS = [
     title: 'Tone trainer',
     text: 'Single tones, all 20 pairs and tone changes. Hear or say them.',
   },
+  {
+    to: '/practice/listen',
+    title: 'Listening',
+    text: 'Hear sentences you’ve learned with the text hidden, then reveal it step by step.',
+  },
+  {
+    to: '/practice/shadow',
+    title: 'Shadowing',
+    text: 'Hear a sentence, say it straight back, and compare your voice with the model.',
+  },
+  {
+    to: '/practice/speak',
+    title: 'Speaking',
+    text: 'See a meaning, say the word out loud, then check it.',
+  },
   { to: '/practice/chart', title: 'Pinyin chart', text: 'Every syllable, every tone, with audio.' },
 ];
 
@@ -39,12 +54,6 @@ export function PracticeHub() {
             </Card>
           </Link>
         ))}
-        <Card style={{ opacity: 0.7 }}>
-          <h2 style={{ fontSize: 'var(--text-lg)', marginTop: 0 }}>Listening &amp; speaking</h2>
-          <p className={styles.dim}>
-            Listening mode, shadowing and speaking practice arrive in phase 6.
-          </p>
-        </Card>
       </div>
     </div>
   );

@@ -43,6 +43,27 @@ export const routes = [
           import('../features/practice/ToneTrainer').then((m) => ({ Component: m.ToneTrainer })),
       },
       {
+        path: 'practice/listen',
+        lazy: () =>
+          import('../features/listening/ListeningPage').then((m) => ({
+            Component: m.ListeningPage,
+          })),
+      },
+      {
+        path: 'practice/shadow',
+        lazy: () =>
+          import('../features/listening/ShadowingPage').then((m) => ({
+            Component: m.ShadowingPage,
+          })),
+      },
+      {
+        path: 'practice/speak',
+        lazy: () =>
+          import('../features/speaking/SpeakingPage').then((m) => ({
+            Component: m.SpeakingPage,
+          })),
+      },
+      {
         path: 'practice/chart',
         lazy: () =>
           import('../features/practice/PinyinChartPage').then((m) => ({

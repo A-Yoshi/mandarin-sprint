@@ -323,3 +323,27 @@ returns to the front (at most once a minute), and offers a Reload when it is
 newer. Reload re-fetches the page with the cache bypassed and opens it at a new
 `?v=` URL so the old copy can't come back. A service worker would add offline
 use but also the risk of a stale app that never updates, so it waits for later.
+
+## Listening answers feed the sentence card only when it's due
+
+"Did you understand it?" maps to Good / Hard / Again for the sentence's own
+SRS card, but only when that card is in today's queue. Rating a card that
+isn't due would pull its schedule around every time you practise, so answers
+on other sentences are saved as listening activity (XP, stats) instead.
+
+## Speech recognition is opt-in
+
+Chrome and Safari send recognition audio to Google or Apple. Shadowing and
+record-and-compare keep recordings on the device, so recognition is off by
+default and the toggle says where the audio goes. Recognisers return whole
+words, which hides most tone errors; the UI says so and points to the pitch
+line for tones. Transcripts are turned into pinyin with the course's own word
+list (longest word first) and characters, and unknown characters count as
+"not heard" rather than being guessed.
+
+## Shadowing records right after the voice ends
+
+Recording starts when speech synthesis reports the end of the sentence, and
+stops after 1.2 s of silence (pauses at commas are shorter than that) or a
+time limit based on the sentence's length. Each take opens and closes the
+microphone, so it is never left on between sentences.

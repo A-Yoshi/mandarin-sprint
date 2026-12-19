@@ -16,6 +16,8 @@ export const SECONDS = {
   learn: 70,
   /** One tone-drill round or bootcamp lesson. */
   practice: 150,
+  /** One sentence shadowed: hear, repeat, compare. */
+  shadow: 30,
 } as const;
 
 /** Target share of a session's time for each activity. */
@@ -36,7 +38,11 @@ export type Step =
   | { kind: 'review'; count: number; filter: CardFilter; label: string }
   | { kind: 'learn'; count: number }
   | { kind: 'tones' }
+  | { kind: 'shadow'; count: number }
   | { kind: 'bootcamp'; day: number };
+
+/** Sentences per shadowing step in the daily session. */
+export const SHADOW_COUNT = 5;
 
 export function stepSeconds(s: Step): number {
   switch (s.kind) {
@@ -44,6 +50,8 @@ export function stepSeconds(s: Step): number {
       return s.count * (s.filter === 'listening' ? SECONDS.listening : SECONDS.review);
     case 'learn':
       return s.count * SECONDS.learn;
+    case 'shadow':
+      return s.count * SECONDS.shadow;
     default:
       return SECONDS.practice;
   }
@@ -60,6 +68,8 @@ export interface PlanInput {
   newRemaining: number;
   /** Bootcamp day to do today, or null when the bootcamp is done. */
   bootcampDay: number | null;
+  /** Learned sentences available for shadowing. */
+  shadowSentences?: number;
 }
 
 const LEARN_CHUNK = 5;
@@ -73,7 +83,7 @@ function chunks(total: number, size: number): number[] {
 
 /**
  * A balanced plan: about 45% reviews, 25% new words, 15% listening and 15%
- * speaking/tones, interleaved so it isn't one long block of flashcards. Time
+ * speaking (bootcamp, shadowing, tones), interleaved so it isn't one long block of flashcards. Time
  * a part can't use (e.g. few reviews due) goes to new words, up to today's limit.
  */
 export function planSession(p: PlanInput): Step[] {
@@ -113,11 +123,16 @@ export function planSession(p: PlanInput): Step[] {
     filter: 'listening',
     label: 'Listening',
   }));
-  const practiceQ: Step[] = Array.from({ length: practiceRounds }, (_, i) =>
-    i === 0 && p.bootcampDay !== null
-      ? { kind: 'bootcamp', day: p.bootcampDay }
-      : { kind: 'tones' },
-  );
+  // Speaking slot: the bootcamp lesson first in week 1, then shadowing and
+  // tone drills take turns once there are sentences to shadow.
+  const shadowCount = Math.min(SHADOW_COUNT, p.shadowSentences ?? 0);
+  let nextShadow = shadowCount >= 3;
+  const practiceQ: Step[] = Array.from({ length: practiceRounds }, (_, i): Step => {
+    if (i === 0 && p.bootcampDay !== null) return { kind: 'bootcamp', day: p.bootcampDay };
+    const step: Step = nextShadow ? { kind: 'shadow', count: shadowCount } : { kind: 'tones' };
+    if (shadowCount >= 3) nextShadow = !nextShadow;
+    return step;
+  });
 
   const steps: Step[] = [];
   while (reviewQ.length || learnQ.length || listenQ.length || practiceQ.length) {

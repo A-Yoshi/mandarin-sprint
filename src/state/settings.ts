@@ -27,6 +27,8 @@ export interface Settings {
   knownLanguages: string[];
   /** Length of the daily session in minutes. */
   sessionMinutes: 15 | 30 | 45;
+  /** Check speaking with the browser's speech recognition (sends audio to Apple/Google). */
+  useRecognition: boolean;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -45,6 +47,7 @@ export const DEFAULT_SETTINGS: Settings = {
   pitchHighHz: null,
   knownLanguages: [],
   sessionMinutes: 30,
+  useRecognition: false,
 };
 
 interface SettingsStore extends Settings {
@@ -86,6 +89,7 @@ export const useSettings = create<SettingsStore>()(
         pitchHighHz: s.pitchHighHz,
         knownLanguages: s.knownLanguages,
         sessionMinutes: s.sessionMinutes,
+        useRecognition: s.useRecognition,
       }),
     },
   ),

@@ -14,6 +14,8 @@ import { Button } from '../../ui/Button';
 import { ButtonLink } from '../../ui/ButtonLink';
 import { Card } from '../../ui/Card';
 import { celebrate } from '../../ui/celebrate';
+import { ShadowRunner, type ShadowResult } from '../listening/ShadowRunner';
+import { usePracticeSentences } from '../listening/usePracticeSentences';
 import { Round } from '../practice/ToneTrainer';
 import { LearnRunner, type LearnResult } from './LearnRunner';
 import { ReviewRunner, type ReviewResult } from './ReviewRunner';
@@ -58,6 +60,8 @@ function stepTitle(s: Step): string {
       return `New words: ${s.count}`;
     case 'tones':
       return 'Tone drill';
+    case 'shadow':
+      return `Shadowing: ${s.count} sentences`;
     case 'bootcamp':
       return `Bootcamp day ${s.day}`;
   }
@@ -76,6 +80,7 @@ function Session({ deck, mode }: { deck: StudyDeck; mode: SessionMode }) {
         listeningDue: t.listeningToday,
         newRemaining: t.newWords.remaining,
         bootcampDay: t.bootcampDay,
+        shadowSentences: t.practiceSentences,
       }),
       goalMetAtStart: t.summary.goalMet,
     };
@@ -93,6 +98,10 @@ function Session({ deck, mode }: { deck: StudyDeck; mode: SessionMode }) {
       correct: t.correct + r.correct,
       xp: t.xp + r.xp,
     }));
+    next();
+  };
+  const onShadow = (r: ShadowResult) => {
+    setTotals((t) => ({ ...t, xp: t.xp + r.xp }));
     next();
   };
   const onLearn = (r: LearnResult) => {
@@ -156,6 +165,7 @@ function Session({ deck, mode }: { deck: StudyDeck; mode: SessionMode }) {
         deck={deck}
         onReviews={onReviews}
         onLearn={onLearn}
+        onShadow={onShadow}
         onNext={next}
       />
     </div>
@@ -167,12 +177,14 @@ function StepView({
   deck,
   onReviews,
   onLearn,
+  onShadow,
   onNext,
 }: {
   step: Step;
   deck: StudyDeck;
   onReviews: (r: ReviewResult) => void;
   onLearn: (r: LearnResult) => void;
+  onShadow: (r: ShadowResult) => void;
   onNext: () => void;
 }) {
   switch (step.kind) {
@@ -184,6 +196,8 @@ function StepView({
       return <LearnStep deck={deck} count={step.count} onDone={onLearn} />;
     case 'tones':
       return <ToneStep onDone={onNext} />;
+    case 'shadow':
+      return <ShadowStep count={step.count} onDone={onShadow} />;
     case 'bootcamp': {
       const day = BOOTCAMP.find((d) => d.day === step.day);
       return (
@@ -224,6 +238,28 @@ function LearnStep({
     return nextWords(deck.words, state, Math.min(count, t.newWords.remaining));
   });
   return <LearnRunner deck={deck} words={words} onDone={onDone} />;
+}
+
+function ShadowStep({ count, onDone }: { count: number; onDone: (r: ShadowResult) => void }) {
+  const [openedAt] = useState(() => Date.now());
+  const data = usePracticeSentences(count, openedAt);
+  const skipped = useRef(false);
+  const empty = data.status === 'ready' && data.items.length === 0;
+  useEffect(() => {
+    // Nothing to shadow after all (e.g. sentences suspended): move on.
+    if (empty && !skipped.current) {
+      skipped.current = true;
+      onDone({ count: 0, xp: 0 });
+    }
+  }, [empty, onDone]);
+  if (data.status === 'error') return <Card role="alert">{data.error}</Card>;
+  if (data.status !== 'ready' || empty)
+    return (
+      <p aria-live="polite" className={styles.dim}>
+        Loading…
+      </p>
+    );
+  return <ShadowRunner items={data.items} onDone={onDone} />;
 }
 
 function ToneStep({ onDone }: { onDone: () => void }) {

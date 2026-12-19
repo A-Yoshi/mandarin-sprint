@@ -6,9 +6,10 @@ a week-long pinyin and tones bootcamp, then ~33 new words a day taught inside
 short, useful sentences, with spaced repetition (FSRS), listening and
 shadowing, speaking practice, missions and reading.
 
-> Status: **phase 5, the minimum usable version**: daily sessions (new words in
-> sentences, FSRS reviews, listening cards, tone drills), the 7-day pinyin &
-> tones bootcamp, a tone trainer with a live pitch contour and a pinyin chart.
+> Status: **phase 6**: daily sessions (new words in sentences, FSRS reviews,
+> listening cards, shadowing, tone drills), the 7-day pinyin & tones bootcamp,
+> a tone trainer with a live pitch contour, a pinyin chart, and listening,
+> shadowing and speaking practice.
 > See `CHANGELOG.md`.
 > Try the component playground at `/#/lab`.
 
@@ -65,14 +66,25 @@ copied from `hanzi-writer-data` into `public/data/strokes/` before every build.
 ## Studying
 
 Press **Start today** on the Today page. A session (15, 30 or 45 minutes)
-mixes about 45% reviews, 25% new words, 15% listening cards and 15% tone or
-bootcamp practice. **Just reviews** and **Just listening** are quick modes.
+mixes about 45% reviews, 25% new words, 15% listening cards and 15% speaking
+(the bootcamp in week 1, then shadowing and tone drills in turn). **Just
+reviews** and **Just listening** are quick modes.
 
 - New words: the word and its characters, a real sentence that uses it, then a
   quick meaning check. Its cards start after that.
 - Cards: recognition (hanzi → meaning), listening (audio → meaning),
   production (meaning → say it), sentences, and writing for the top 300
   characters. Harder card types arrive a few days after you learn a word.
+- Practice → **Listening**: learned sentences with the text hidden; reveal
+  pinyin, then characters, then English, and say whether you understood. If
+  the sentence's card is due, that answer is its review. **Hands-free** plays
+  each sentence normally, slowly, then with the text.
+- Practice → **Shadowing**: hear a sentence; recording starts when the voice
+  stops; compare the model, your take and both pitch lines, then grade
+  yourself. Recordings never leave the device.
+- Practice → **Speaking**: see a meaning, say the word, then check it by
+  recording and comparing, or (if you turn it on) with the browser's speech
+  recognition, which sends audio to Apple or Google.
 - Keys: Space plays audio (Shift+Space slowly), Enter reveals, 1–4 rate
   (Again, Hard, Good, Easy), Z undoes the last rating, ? lists everything.
 

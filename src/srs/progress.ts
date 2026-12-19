@@ -11,9 +11,10 @@ export const XP = {
   activity: {
     bootcamp: 20,
     'tone-drill': 10,
-    listening: 10,
-    shadowing: 15,
-    speaking: 15,
+    // Per sentence or word practised (phase 6).
+    listening: 4,
+    shadowing: 8,
+    speaking: 6,
     mission: 40,
     reading: 30,
   },

@@ -72,6 +72,8 @@ export interface Today {
   summary: ProgressSummary;
   bootcampDay: number | null;
   leeches: number;
+  /** Unlocked sentence cards: sentences available for listening and shadowing. */
+  practiceSentences: number;
 }
 
 export function todayNumbers(state: DerivedState, now: number, perDay: number): Today {
@@ -83,7 +85,12 @@ export function todayNumbers(state: DerivedState, now: number, perDay: number): 
   const learnedToday = learnedOnDay(state, today);
   const boot = bootcampStatus(state.effective);
   let leeches = 0;
-  for (const c of state.cards.values()) if (c.leech) leeches++;
+  let practiceSentences = 0;
+  for (const c of state.cards.values()) {
+    if (c.leech) leeches++;
+    if (c.spec.type === 'sentence' && !c.suspended && c.spec.availableDay <= today)
+      practiceSentences++;
+  }
   const newCards = queue.filter((i) => i.kind === 'new').length;
   return {
     today,
@@ -100,6 +107,7 @@ export function todayNumbers(state: DerivedState, now: number, perDay: number): 
     summary: summarize(state.effective, state.dayOf, today),
     bootcampDay: boot.complete ? null : Math.min(boot.unlockedThrough, BOOTCAMP_DAYS),
     leeches,
+    practiceSentences,
   };
 }
 

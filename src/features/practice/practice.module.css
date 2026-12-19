@@ -79,6 +79,12 @@
   padding: 0 6px;
 }
 
+/* Inside a button the hint takes the button's own text color, so it stays readable on dark buttons. */
+button .key {
+  color: inherit;
+  border-color: currentColor;
+}
+
 .counter {
   color: var(--text-faint);
   font-size: var(--text-sm);

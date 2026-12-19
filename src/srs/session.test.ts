@@ -70,6 +70,22 @@ describe('planSession', () => {
     ).toBe(4);
   });
 
+  it('alternates shadowing and tone drills once there are sentences to shadow', () => {
+    const kinds = (n: number) =>
+      planSession({ ...base, minutes: 45, shadowSentences: n })
+        .filter((s) => s.kind === 'shadow' || s.kind === 'tones')
+        .map((s) => s.kind);
+    expect(kinds(0).every((k) => k === 'tones')).toBe(true);
+    expect(kinds(2).every((k) => k === 'tones')).toBe(true);
+    const mixed = kinds(12);
+    expect(mixed[0]).toBe('shadow');
+    expect(mixed).toContain('tones');
+    expect(planSession({ ...base, shadowSentences: 12 })).toContainEqual({
+      kind: 'shadow',
+      count: 5,
+    });
+  });
+
   it('puts the bootcamp lesson in the practice slot during week 1', () => {
     expect(planSession({ ...base, bootcampDay: 3 })).toContainEqual({ kind: 'bootcamp', day: 3 });
   });

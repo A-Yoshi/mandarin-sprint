@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { micSupported } from '../../audio/mic';
+import { recognitionSupported } from '../../audio/recognize';
 import { LANGUAGES, type LangCode } from '../../data/sounds';
 import { useSettings } from '../../state/settings';
 import { Button } from '../../ui/Button';
@@ -12,6 +13,7 @@ export function SpeakingSection() {
   const low = useSettings((s) => s.pitchLowHz);
   const high = useSettings((s) => s.pitchHighHz);
   const update = useSettings((s) => s.update);
+  const useRecognition = useSettings((s) => s.useRecognition);
   const [calibrating, setCalibrating] = useState(false);
 
   const toggle = (code: LangCode, on: boolean) =>
@@ -71,6 +73,24 @@ export function SpeakingSection() {
             </Button>
           )}
         </span>
+      </div>
+      <div className={styles.row}>
+        <label htmlFor="set-recognition" className={styles.label}>
+          <span>Check speaking with speech recognition</span>
+          <span className={styles.hint}>
+            {recognitionSupported()
+              ? 'Your browser sends each recording to Apple or Google to turn it into text. Off: recordings never leave this device.'
+              : 'Not available in this browser. Speaking practice uses record-and-compare instead.'}
+          </span>
+        </label>
+        <input
+          id="set-recognition"
+          type="checkbox"
+          className={styles.check}
+          checked={useRecognition && recognitionSupported()}
+          disabled={!recognitionSupported()}
+          onChange={(e) => update({ useRecognition: e.target.checked })}
+        />
       </div>
       <CalibrationDialog open={calibrating} onClose={() => setCalibrating(false)} />
     </Card>
