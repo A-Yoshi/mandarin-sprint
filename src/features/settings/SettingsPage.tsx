@@ -2,6 +2,7 @@ import { useId } from 'react';
 import { sfx } from '../../audio/sfx';
 import { tts } from '../../audio/tts';
 import { useMandarinVoices, voiceInstallHelp } from '../../audio/useVoices';
+import { formatUpdated } from '../../lib/formatUpdated';
 import { useSettings, type Settings } from '../../state/settings';
 import { Button } from '../../ui/Button';
 import { Card } from '../../ui/Card';
@@ -92,6 +93,7 @@ export function SettingsPage() {
   const voices = useMandarinVoices();
   const voiceSelectId = useId();
   const sample = '我有一个问题。';
+  const updated = formatUpdated(import.meta.env.VITE_UPDATED_AT);
 
   return (
     <div className={`${styles.page} anim-fade-in`}>
@@ -257,6 +259,8 @@ export function SettingsPage() {
           Reset settings
         </Button>
       </div>
+
+      {updated && <p className={styles.updated}>Content updated {updated}</p>}
     </div>
   );
 }

@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Added
+
+- **"Content updated" date** at the bottom of Settings, so you can tell
+  whether you have the latest version.
+
 ### Fixes
 
 - **Second-source checks:** every word and sentence reading was compared with

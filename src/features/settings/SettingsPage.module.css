@@ -154,3 +154,10 @@
   grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
   gap: 0 var(--space-3);
 }
+
+.updated {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: var(--text-sm);
+  text-align: center;
+}
