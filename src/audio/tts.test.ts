@@ -68,18 +68,28 @@ class FakeUtterance {
   constructor(public text: string) {}
 }
 
-function fakeSynth() {
+function fakeSynth(voices = [voice('Tingting', 'zh-CN')]) {
   const spoken: FakeUtterance[] = [];
   const synth = {
-    getVoices: () => [voice('Tingting', 'zh-CN')],
+    speaking: false,
+    pending: false,
+    paused: false,
+    getVoices: () => voices,
     addEventListener: vi.fn(),
-    cancel: vi.fn(),
+    resume: vi.fn(),
+    cancel: vi.fn(() => {
+      synth.speaking = false;
+    }),
     speak: vi.fn((u: FakeUtterance) => {
       spoken.push(u);
-      queueMicrotask(() => u.onend?.());
+      synth.speaking = true;
+      queueMicrotask(() => {
+        synth.speaking = false;
+        u.onend?.();
+      });
     }),
   };
-  return { synth: synth as unknown as SpeechSynthesis, spoken };
+  return { synth: synth as unknown as SpeechSynthesis, spoken, raw: synth };
 }
 
 describe('TtsEngine', () => {
@@ -115,5 +125,43 @@ describe('TtsEngine', () => {
     expect(await first).toBe('cancelled');
     expect(await second).toBe('done');
     expect(synth.cancel).toHaveBeenCalled();
+  });
+
+  it('calls the browser synchronously, so a tap still counts on phones', () => {
+    const { synth, spoken } = fakeSynth();
+    void new TtsEngine(synth).speak('你好');
+    expect(spoken.map((u) => u.text)).toEqual(['你好']);
+  });
+
+  it('speaks straight away by language when voices have not loaded (iOS)', () => {
+    const { synth, spoken } = fakeSynth([]);
+    void new TtsEngine(synth).speak('你好');
+    expect(spoken[0]).toMatchObject({ text: '你好', lang: 'zh-CN' });
+  });
+
+  it('does not cancel an idle synth (that drops the next utterance on some phones)', async () => {
+    const { synth } = fakeSynth();
+    await new TtsEngine(synth).speak('你好');
+    expect(synth.cancel).not.toHaveBeenCalled();
+  });
+
+  it('unlocks speech once with a silent utterance, without cutting off the next word', () => {
+    const { synth, spoken } = fakeSynth();
+    const engine = new TtsEngine(synth);
+    engine.prime();
+    engine.prime();
+    void engine.speak('你好');
+    expect(spoken.map((u) => [u.text, u.volume])).toEqual([
+      [' ', 0],
+      ['你好', 1],
+    ]);
+    expect(synth.cancel).not.toHaveBeenCalled();
+  });
+
+  it('resumes speech left paused after the app was in the background', () => {
+    const { synth, raw } = fakeSynth();
+    raw.paused = true;
+    void new TtsEngine(synth).speak('你好');
+    expect(synth.resume).toHaveBeenCalled();
   });
 });

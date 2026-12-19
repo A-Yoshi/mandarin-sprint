@@ -15,9 +15,13 @@ export function connectAudio(): () => void {
   const unsubDuck = tts.onSpeakingChange((speaking) => sfx.setDucked(speaking));
 
   // Browsers only allow audio after a user gesture.
-  const unlock = () => sfx.unlock();
-  window.addEventListener('pointerdown', unlock, { once: true });
-  window.addEventListener('keydown', unlock, { once: true });
+  const unlock = () => {
+    sfx.unlock();
+    tts.prime();
+  };
+  // On touch screens only the end of a tap counts as a gesture (not pointerdown).
+  for (const type of ['click', 'touchend', 'pointerup', 'keydown'])
+    window.addEventListener(type, unlock, { once: true, capture: true });
 
   return () => {
     unsubSettings();

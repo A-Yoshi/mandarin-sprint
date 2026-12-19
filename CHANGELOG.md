@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### Fixes
+
+- **Audio on phones:** speech now starts inside the tap that asks for it
+  (iOS and some Android browsers drop speech that starts later), a silent
+  first utterance unlocks speech for the visit, and paused speech resumes
+  after the app was in the background.
+
 ### Phase 5: learn flow, reviews and the daily session
 
 - **Start today:** builds a balanced session from what is due, sized to 15,

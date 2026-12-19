@@ -105,6 +105,9 @@ export class TtsEngine {
   private generation = 0;
   private listeners = new Set<Listener>();
   private speaking = false;
+  /** A silent utterance spoken on the first tap to unlock speech on phones. */
+  private priming = false;
+  private primed = false;
   volume = 1;
   preferredVoiceURI: string | null = null;
 
@@ -153,18 +156,65 @@ export class TtsEngine {
   /** Stop anything playing. Pending speak() calls resolve with "cancelled". */
   cancel(): void {
     this.generation++;
-    this.synth?.cancel();
+    const synth = this.synth;
+    // Cancelling an idle synth and speaking straight after drops the new
+    // utterance on some phones, so only cancel when something is queued.
+    // The unlock utterance is left to finish: it is silent and very short.
+    if (synth && !this.priming && (synth.speaking || synth.pending)) synth.cancel();
     this.setSpeaking(false);
   }
 
-  /** Speak Mandarin text. Cancels whatever is playing first. */
-  async speak(text: string, opts: SpeakOptions = {}): Promise<SpeakResult> {
-    if (!this.supported || !this.synth) return 'unsupported';
+  /**
+   * Call from the first tap or key press. iOS (and some Android browsers) only
+   * allow speech that starts inside a user gesture; a silent utterance spoken
+   * then unlocks speech for the rest of the visit, including speech that
+   * starts on its own (like a card's audio).
+   */
+  prime(): void {
+    const synth = this.synth;
+    if (!this.supported || !synth || this.primed) return;
+    this.primed = true;
+    void this.loadVoices();
+    try {
+      const u = new SpeechSynthesisUtterance(' ');
+      u.volume = 0;
+      u.lang = 'zh-CN';
+      this.priming = true;
+      const done = () => {
+        this.priming = false;
+      };
+      u.onend = done;
+      u.onerror = done;
+      setTimeout(done, 1500);
+      synth.speak(u);
+    } catch {
+      this.priming = false;
+    }
+  }
+
+  /**
+   * Speak Mandarin text. Cancels whatever is playing first. The browser's
+   * speak() is called synchronously, before any await, so a call made from a
+   * tap still counts as part of that tap on phones.
+   */
+  speak(text: string, opts: SpeakOptions = {}): Promise<SpeakResult> {
+    if (!this.supported || !this.synth) return Promise.resolve('unsupported');
     this.cancel();
     const gen = this.generation;
-    const voice = await this.currentVoice();
-    if (gen !== this.generation) return 'cancelled';
+    if (this.synth.paused) this.synth.resume(); // iOS can leave speech paused after backgrounding
+    const now = this.synth.getVoices();
+    if (now.length) this.voices = now;
+    else void this.loadVoices(); // for next time; speak now by language alone
+    const voice = pickVoice(this.voices, this.preferredVoiceURI);
+    return this.run(text, voice, opts, gen);
+  }
 
+  private async run(
+    text: string,
+    voice: SpeechSynthesisVoice | null,
+    opts: SpeakOptions,
+    gen: number,
+  ): Promise<SpeakResult> {
     const chunks = splitForSpeech(text);
     this.setSpeaking(true);
     try {
