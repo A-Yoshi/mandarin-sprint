@@ -133,6 +133,14 @@ describe('TtsEngine', () => {
     expect(spoken.map((u) => u.text)).toEqual(['你好']);
   });
 
+  it('speaks a lone character with several readings as a same-sounding one', () => {
+    const { synth, spoken } = fakeSynth();
+    const engine = new TtsEngine(synth);
+    void engine.speak('只');
+    void engine.speak('只要');
+    expect(spoken.map((u) => u.text)).toEqual(['纸', '只要']);
+  });
+
   it('speaks straight away by language when voices have not loaded (iOS)', () => {
     const { synth, spoken } = fakeSynth([]);
     void new TtsEngine(synth).speak('你好');

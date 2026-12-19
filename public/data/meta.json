@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "builtAt": "2026-12-19T20:38:29.810Z",
+  "builtAt": "2026-12-19T20:54:07.766Z",
   "counts": {
     "words": 1000,
     "characters": 669,
     "components": 285,
-    "sentences": 1591,
-    "wordsWithSentence": 869,
+    "sentences": 1561,
+    "wordsWithSentence": 857,
     "missions": 11,
     "syllables": 422
   },

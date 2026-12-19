@@ -5,13 +5,14 @@
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { numberedToMarked, parseNumbered, type Tone } from '../src/lib/pinyin';
+import { numberedToMarked, parseMarked, parseNumbered, type Tone } from '../src/lib/pinyin';
 import { suggestedDay } from '../src/data/plan';
 import type { Character, Mission, PinyinChart, Sentence, Word } from '../src/data/schema';
 import { EXCLUDE, EXCLUDE_POS } from './config/exclude';
 import { MISSIONS } from './config/missions';
-import { GLOSSES } from './config/glosses';
+import { CHAR_GLOSSES, GLOSSES } from './config/glosses';
 import { READINGS } from './config/readings';
+import { EXCLUDE_SENTENCES, SENTENCE_READINGS } from './config/sentences';
 import { cleanGlosses, isProperNoun, measureWordsOf, parseCedict, pickEntry } from './lib/cedict';
 import { directComponents, parseHanziDictionary } from './lib/hanzi';
 import { parseHsk } from './lib/hsk';
@@ -137,6 +138,7 @@ const dict = new Set(cedict.keys());
 const wordSet = new Set(order);
 const candidates: SentenceCandidate[] = [];
 for (const s of cmn.values()) {
+  if (EXCLUDE_SENTENCES.has(s.id)) continue;
   if (!isSimplified(s.text, tradOnly)) continue;
   if (/[A-Za-z0-9０-９]/.test(s.text)) continue; // skip Latin letters and digits
   const engIds = (links.get(s.id) ?? []).filter((id) => eng.has(id));
@@ -207,6 +209,10 @@ const words: Word[] = order.map((w, i) => {
 });
 const wordByText = new Map(words.map((w) => [w.simplified, w]));
 
+/** 只 after a number or 这/那/几/每 is the measure word zhī (一只猫), not zhǐ "only". */
+const COUNTERS = new Set([...'一两二三四五六七八九十几这那每哪半']);
+const isCounted = (prev: string | undefined) => !!prev && COUNTERS.has([...prev].at(-1)!);
+
 const sentences: Sentence[] = [];
 const emitted = new Set<number>();
 for (const s of [...sentencesFor.values()].flat()) {
@@ -215,13 +221,13 @@ for (const s of [...sentencesFor.values()].flat()) {
   const target = wordByText.get(s.target)!;
   const ids: string[] = [];
   const pinyinParts: string[] = [];
-  for (const t of s.tokens) {
+  const fixes = SENTENCE_READINGS[s.id] ?? {};
+  s.tokens.forEach((t, i) => {
     const tw = wordByText.get(t);
-    if (tw) {
-      if (!ids.includes(tw.id)) ids.push(tw.id);
-      pinyinParts.push(tw.pinyin);
-    } else pinyinParts.push(t);
-  }
+    if (!tw) return void pinyinParts.push(t);
+    if (!ids.includes(tw.id)) ids.push(tw.id);
+    pinyinParts.push(fixes[t] ?? (t === '只' && isCounted(s.tokens[i - 1]) ? 'zhī' : tw.pinyin));
+  });
   sentences.push({
     id: `t${s.id}`,
     hanzi: s.text,
@@ -256,6 +262,25 @@ const strokeCount = (ch: string): number | null => {
   if (!existsSync(f)) return null;
   return (JSON.parse(readFileSync(f, 'utf8')) as { strokes: unknown[] }).strokes.length;
 };
+// A character's reading and meaning should match how the learner meets it:
+// as a word of its own (only, 只 zhǐ), else in the first word that uses it.
+const firstWordWith = new Map<string, Word>();
+for (const w of words)
+  for (const ch of w.characters) if (!firstWordWith.has(ch)) firstWordWith.set(ch, w);
+function readingsFor(ch: string, own: string[]): string[] {
+  let pick = wordByText.get(ch)?.pinyin;
+  const w = firstWordWith.get(ch);
+  if (!pick && w) {
+    const syl = w.pinyin.split(' ')[[...w.simplified].indexOf(ch)];
+    if (syl) {
+      const p = parseMarked(syl);
+      // Neutral in this word (认识 shi): use the character's own toned reading.
+      pick = p.tone === 5 ? own.find((o) => parseMarked(o).base === p.base) : syl;
+    }
+  }
+  return pick ? [pick, ...own.filter((o) => o !== pick)] : own;
+}
+
 const characters: Character[] = [...days.entries()]
   .sort(
     (a, b) => a[1].day - b[1].day || (charRanks.get(a[0]) ?? 1e9) - (charRanks.get(b[0]) ?? 1e9),
@@ -266,19 +291,21 @@ const characters: Character[] = [...days.entries()]
     const entry = single ? pickEntry(single, { reading: READINGS[ch] }) : null;
     return {
       char: ch,
-      pinyin: h?.pinyin.length
-        ? h.pinyin
-        : entry
-          ? [numberedToMarked(entry.pinyin.toLowerCase())]
-          : [],
-      gloss: (h?.definition || (entry ? cleanGlosses(entry.defs, 1).glosses[0] : '') || '').slice(
-        0,
-        80,
+      pinyin: readingsFor(
+        ch,
+        h?.pinyin.length ? h.pinyin : entry ? [numberedToMarked(entry.pinyin.toLowerCase())] : [],
       ),
+      gloss: (
+        CHAR_GLOSSES[ch] ||
+        wordByText.get(ch)?.glosses[0] ||
+        h?.definition ||
+        (entry ? cleanGlosses(entry.defs, 1).glosses[0] : '') ||
+        ''
+      ).slice(0, 80),
       components: componentsOf(ch),
       radical: h?.radical ?? null,
       decompositionType: h?.etymology?.type ?? null,
-      hint: h?.etymology?.hint ?? null,
+      hint: h?.etymology?.hint?.replace(/\bblanklets\b/, 'blankets') ?? null,
       phonetic: h?.etymology?.phonetic ?? null,
       semantic: h?.etymology?.semantic ?? null,
       strokeCount: strokeCount(ch),
@@ -482,6 +509,7 @@ writeText(
       .map((w) => `- ${w.simplified} ${w.pinyin}: ${w.glosses.join('; ')}`)
       .join('\n') +
     '\n\n' +
+    `## Sentence fixes\n\n${EXCLUDE_SENTENCES.size} Tatoeba sentences are left out and ${Object.keys(SENTENCE_READINGS).length} get a reading that fits their context (scripts/config/sentences.ts, with the reason for each). 只 after a number or 这/那 reads zhī.\n\n` +
     `## Words without a sentence (${noSentence.length})\n\nThese need a generated sentence (marked unreviewed) or will be taught on their own.\n\n` +
     noSentence.map((w) => `${w.simplified}`).join(' ') +
     '\n',

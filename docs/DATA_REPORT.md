@@ -4,8 +4,8 @@ Built 2026-12-19.
 
 - Words: 1000 (811 are HSK 3.0 level 1–2)
 - Characters: 669, plus 285 component-only parts
-- Tatoeba sentences: 1591
-- Words with at least one real sentence: 87% overall, 74% in week 1, 88% in the 30-day plan
+- Tatoeba sentences: 1561
+- Words with at least one real sentence: 86% overall, 74% in week 1, 86% in the 30-day plan
 - Pinyin syllables in the chart: 422
 
 ## Words with several readings (112)
@@ -125,7 +125,7 @@ The reading chosen for each (from scripts/config/readings.ts, part of speech, or
 - 好处 **hǎo chu** (also: hǎo chǔ)
 - 精神 **jīng shén** (also: jīng shen)
 
-## Hand-ordered meanings (157)
+## Hand-ordered meanings (161)
 
 The dictionary lists these with an old or literal sense first, so scripts/config/glosses.ts puts the everyday meaning first. Worth a check.
 
@@ -136,6 +136,7 @@ The dictionary lists these with an old or literal sense first, so scripts/config
 - 看 kàn: to look at; to see; to watch; to read; to visit
 - 着 zhe: (ongoing action or state) -ing
 - 点 diǎn: o'clock; a little; a bit; to order (food); to tap
+- 呢 ne: (question particle: "and ...?", "what about ...?"); (still going on); (softens a statement)
 - 别 bié: don't ...!; other; another; to leave; to part
 - 太 tài: too; too much; very; extremely
 - 里 lǐ: inside; in; lining; interior
@@ -144,7 +145,7 @@ The dictionary lists these with an old or literal sense first, so scripts/config
 - 次 cì: time (occurrence); next in order; second
 - 干 gàn: to do; to work; main part; trunk
 - 话 huà: words; speech; language; dialect
-- 让 ràng: to let; to allow; to make (sb do sth); to yield
+- 让 ràng: to let; to allow; to make (someone do something); to yield
 - 叫 jiào: to be called (named); to call; to shout; to order
 - 东西 dōng xi: thing; stuff
 - 中 zhōng: middle; center; within; among; while; during
@@ -152,6 +153,7 @@ The dictionary lists these with an old or literal sense first, so scripts/config
 - 回 huí: to go back; to return; to reply; time (occurrence)
 - 钱 qián: money; coin
 - 行 xíng: OK; all right; capable; to walk; to go
+- 住 zhù: to live; to stay; (after a verb) firmly; to a stop; to stop
 - 正 zhèng: just (now); exactly; straight; upright; proper
 - 老 lǎo: old; (friendly, before a surname) 老王 "old Wang"; always
 - 把 bǎ: (moves the object before the verb); to hold; to grasp; handle
@@ -237,7 +239,7 @@ The dictionary lists these with an old or literal sense first, so scripts/config
 - 面 miàn: face; side; surface; noodles
 - 套 tào: set; suit (measure word); to cover; cover
 - 画 huà: to draw; to paint; picture; painting
-- 道 dào: (measure word for dishes, questions); road; path; way; reason
+- 道 dào: road; path; way; (measure word for dishes, questions); to say (in stories)
 - 一个 yī ge: one; a; an; the whole
 - 组 zǔ: group; to form; to organize
 - 猫 māo: cat
@@ -266,8 +268,10 @@ The dictionary lists these with an old or literal sense first, so scripts/config
 - 推 tuī: to push; to put off; to postpone; to recommend
 - 鸟 niǎo: bird
 - 部 bù: part; section; department; ministry; (measure word for films, phones)
+- 高中 gāo zhōng: senior high school
 - 女士 nǚ shì: lady; Ms.; madam
 - 酒店 jiǔ diàn: hotel; wine shop; pub
+- 除了 chú le: apart from; besides; except (for)
 - 饭店 fàn diàn: restaurant; hotel
 - 度 dù: degree; to spend (time); measure
 - 节 jié: festival; holiday; section; joint
@@ -287,8 +291,12 @@ The dictionary lists these with an old or literal sense first, so scripts/config
 - 光 guāng: light; bright; shiny; only; just
 - 按 àn: to press; to push; according to
 
-## Words without a sentence (131)
+## Sentence fixes
+
+59 Tatoeba sentences are left out and 11 get a reading that fits their context (scripts/config/sentences.ts, with the reason for each). 只 after a number or 这/那 reads zhī.
+
+## Words without a sentence (143)
 
 These need a generated sentence (marked unreviewed) or will be taught on their own.
 
-了 不 在 他 我们 好 有 就 那 个 和 上 里 用 下 天 从 先生 大 次 出 们 话 国 中 开 前 后 起 大学 地 手 月 号 别人 块 碗 小姐 女 球 第 那边 而且 半 掉 外 地铁 成 可是 头 记住 场 病人 来到 动作 队 汽车 真正 感到 毛 进行 发 万 哥 地点 声音 上次 部分 办 脸 中间 装 其中 片 者 加油 东 遍 方法 克 组 眼 卡 南 中心 满 左边 收 街 同时 比如 红 受到 夜 学院 右边 后来 员 味道 奶 明星 难道 关上 信号 名单 方向 妹 证据 度 现场 使 简直 运动 打球 低 交给 性 海 并且 作用 层 流 小组 另外 各位 经历 机票 主人 线 姑娘 选手
+了 不 在 他 我们 好 有 就 那 个 和 上 里 用 下 天 从 先生 大 次 出 们 话 国 中 开 前 后 起 大学 地 手 月 号 别人 块 碗 小姐 女 球 第 那边 冰 而且 半 掉 算 外 地铁 子 成 可是 头 记住 场 病人 来到 动作 队 汽车 真正 感到 毛 进行 发 奶奶 万 哥 地点 声音 上次 部分 虽然 办 脸 中间 装 其中 片 者 加油 东 遍 方法 克 组 眼 卡 南 行为 中心 满 左边 收 街 同时 比如 方面 红 受到 夜 微信 学院 右边 后来 员 味道 奶 明星 难道 极了 关上 信号 推 名单 事实上 方向 妹 证据 度 现场 使 简直 运动 打球 低 交给 性 海 并且 作用 层 流 小组 日期 另外 各位 经历 机票 主人 线 姑娘 选手

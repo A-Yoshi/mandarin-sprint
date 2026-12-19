@@ -32,6 +32,14 @@ export const GLOSSES: Record<string, string[]> = {
   行: ['OK; all right', 'capable', 'to walk; to go'],
   按: ['to press; to push', 'according to'],
   咱们: ['we; us (including you)'],
+  呢: [
+    '(question particle: "and ...?", "what about ...?")',
+    '(still going on)',
+    '(softens a statement)',
+  ],
+  住: ['to live; to stay', '(after a verb) firmly; to a stop', 'to stop'],
+  除了: ['apart from; besides', 'except (for)'],
+  高中: ['senior high school'],
   下来: ['to come down', '(after a verb) down; to continue', '(completed action marker)'],
 
   // Measure words
@@ -47,7 +55,7 @@ export const GLOSSES: Record<string, string[]> = {
   场: ['(measure word for games, films, shows)', 'field; large place', 'scene'],
   遍: ['time (from start to finish)', 'everywhere; all over'],
   套: ['set; suit (measure word)', 'to cover', 'cover'],
-  道: ['(measure word for dishes, questions)', 'road; path', 'way; reason'],
+  道: ['road; path; way', '(measure word for dishes, questions)', 'to say (in stories)'],
   座: ['(measure word for buildings, mountains)', 'seat', 'stand'],
   封: ['(measure word for letters)', 'to seal', 'to confer'],
   部: ['part; section', 'department; ministry', '(measure word for films, phones)'],
@@ -66,7 +74,7 @@ export const GLOSSES: Record<string, string[]> = {
   热: ['hot', 'to heat up', 'craze; fever'],
   穿: ['to wear; to put on', 'to pass through', 'to pierce'],
   看: ['to look at; to see', 'to watch; to read', 'to visit'],
-  让: ['to let; to allow', 'to make (sb do sth)', 'to yield'],
+  让: ['to let; to allow', 'to make (someone do something)', 'to yield'],
   叫: ['to be called (named)', 'to call; to shout', 'to order'],
   中: ['middle; center', 'within; among', 'while; during'],
   回: ['to go back; to return', 'to reply', 'time (occurrence)'],
@@ -169,4 +177,13 @@ export const GLOSSES: Record<string, string[]> = {
   海: ['sea; ocean'],
   蓝: ['blue'],
   面: ['face', 'side; surface', 'noodles'],
+};
+
+/** Character meanings (from Make Me a Hanzi) that don't fit the reading the learner meets. */
+export const CHAR_GLOSSES: Record<string, string> = {
+  便: 'in 便宜 piányi: cheap; as biàn: convenient',
+  漂: 'in 漂亮 piàoliang: pretty; as piāo: to float',
+  空: 'as kòng: free time; as kōng: empty, sky',
+  题: 'topic, question; title',
+  险: 'danger; risky',
 };

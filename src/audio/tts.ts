@@ -6,6 +6,8 @@
  * something is already playing needs a cancel first.
  */
 
+import { spokenText } from './spoken';
+
 export const NORMAL_RATE = 1;
 export const SLOW_RATE = 0.65;
 
@@ -206,7 +208,7 @@ export class TtsEngine {
     if (now.length) this.voices = now;
     else void this.loadVoices(); // for next time; speak now by language alone
     const voice = pickVoice(this.voices, this.preferredVoiceURI);
-    return this.run(text, voice, opts, gen);
+    return this.run(spokenText(text), voice, opts, gen);
   }
 
   private async run(

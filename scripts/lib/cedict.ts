@@ -91,6 +91,8 @@ export function cleanGlosses(defs: string[], max = 3): CleanGlosses {
     if (DROP_DEF.some((re) => re.test(raw))) continue;
     let g = stripInlineRefs(raw)
       .replace(/^\(bound form\)\s*/i, '')
+      .replace(/\bsb\b/g, 'someone')
+      .replace(/\bsth\b/g, 'something')
       .replace(/\s+/g, ' ')
       .trim();
     // Drop long usage notes in parentheses when there is a real gloss besides them.

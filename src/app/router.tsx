@@ -11,6 +11,8 @@ export const routes = [
     path: '/',
     element: <Layout />,
     errorElement: <RouteError />,
+    // Shown for the moment before the first lazy page loads (and silences a router warning).
+    HydrateFallback: () => null,
     children: [
       {
         index: true,

@@ -277,3 +277,20 @@ learner order for words where the dictionary's first sense misleads. It holds
 English only, so it isn't generated Chinese, but it is listed in
 docs/DATA_REPORT.md for review. The build refuses entries for words not in the
 list, so it can't drift from the frozen word list.
+
+## Tatoeba sentences are read before they're used
+
+Tatoeba is written by volunteers, and the build picks the shortest English
+translation, so some pairs are ungrammatical or mistranslated. Every sentence
+the build uses was read against its English. Rejects and per-sentence readings
+live in scripts/config/sentences.ts with a reason each; rebuilding shows any
+newly chosen sentence in the data diff so it can be read too. Dropping a
+sentence never touches saved progress: reviews of a card that no longer exists
+are skipped on replay.
+
+## Pinyin shows dictionary tones
+
+Pinyin is shown with dictionary tones (一个 yī ge, 不是 bù shì), as in most
+dictionaries; the tone-change lessons teach the spoken forms and the audio
+speaks them. Many textbooks print the changed tones for 一 and 不 instead:
+this could become a setting.

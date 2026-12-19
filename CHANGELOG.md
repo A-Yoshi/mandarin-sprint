@@ -4,6 +4,22 @@
 
 ### Fixes
 
+- **Content audit before studying:** every sentence, reading and meaning
+  checked by hand.
+  - **Sentences:** 59 Tatoeba sentences left out (ungrammatical, a wrong
+    character, English that doesn't match, slang, or idioms whose English
+    would mislead). The replacements were checked too.
+  - **Pinyin in context:** 只 as a measure word reads zhī (一只猫), and 11
+    sentences get the reading their context needs (我得走 děi, 着急 zháo,
+    倒在地上 dǎo, 种树 zhòng, 数到 shǔ, 按打 dá …).
+  - **Characters:** a character that is also a word shows that word's
+    corrected meaning and reading; others show the reading of the first word
+    that uses them (只 zhǐ, 长 cháng, 便 pián). Five character meanings rewritten.
+  - **Meanings:** dictionary shorthand spelled out ("sb" → someone), and
+    cut-off meanings rewritten (呢, 住, 除了).
+  - **Audio:** a lone character with more than one reading is spoken as a
+    same-sounding character with only one (只 → 纸 zhǐ), so the voice can't pick
+    the other reading.
 - **Word meanings:** the meaning shown first is now the everyday one. The
   dictionary often lists an old or literal sense first (先生 "teacher", 跟
   "heel", 被 "quilt"), so 157 words get a hand-ordered meaning list

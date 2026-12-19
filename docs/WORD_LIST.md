@@ -29,11 +29,11 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 | 6 | 下 | xià | down; downwards; below | 1 |
 | 6 | 谢谢 | xiè xie | to thank; thanks; thank you | 1 |
 | 6 | 觉得 | jué de | to think that ...; to feel that ...; to feel (uncomfortable etc) | 1 |
-| 6 | 找 | zhǎo | to try to find; to look for; to call on sb | 1 |
+| 6 | 找 | zhǎo | to try to find; to look for; to call on someone | 1 |
 | 6 | 喜欢 | xǐ huan | to like; to be fond of; to be happy; to be pleased; to tend to | 1 |
 | 6 | 出 | chū | to go out; to come out; to arise; to occur; to produce; to yield | 1 |
 | 7 | 干 | gàn | to do; to work; main part; trunk | 1 |
-| 7 | 让 | ràng | to let; to allow; to make (sb do sth); to yield | 2 |
+| 7 | 让 | ràng | to let; to allow; to make (someone do something); to yield | 2 |
 | 7 | 叫 | jiào | to be called (named); to call; to shout; to order | 1 |
 | 7 | 认识 | rèn shi | to know; to recognize; to be familiar with | 1 |
 | 7 | 你好 | nǐ hǎo | hello; hi | – |
@@ -44,10 +44,10 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 | 8 | 拿 | ná | to hold; to seize; to catch | 1 |
 | 8 | 帮 | bāng | to help; to assist; to support | 1 |
 | 8 | 打 | dǎ | to hit; to strike; to play (ball games); to make (a call); to fight | 1 |
-| 8 | 爱 | ài | to love; to be fond of; affection; to be inclined (to do sth); to tend to (happen) | 1 |
-| 8 | 请 | qǐng | to ask; to invite; please (do sth) | 1 |
+| 8 | 爱 | ài | to love; to be fond of; affection; to be inclined (to do something); to tend to (happen) | 1 |
+| 8 | 请 | qǐng | to ask; to invite; please (do something) | 1 |
 | 8 | 回 | huí | to go back; to return; to reply; time (occurrence) | 1 |
-| 8 | 见 | jiàn | to see; to meet; to appear (to be sth) | 1 |
+| 8 | 见 | jiàn | to see; to meet; to appear (to be something) | 1 |
 | 8 | 吃 | chī | to eat; to consume; to eat at (a cafeteria etc); to eradicate; to destroy | 1 |
 | 8 | 开 | kāi | to open; to start; to turn on; to put in operation | 1 |
 | 8 | 看到 | kàn dào | to see | 1 |
@@ -58,10 +58,10 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 | 9 | 准备 | zhǔn bèi | preparation; to prepare; to intend | 1 |
 | 9 | 找到 | zhǎo dào | to find | 1 |
 | 9 | 出来 | chū lái | to come out; to appear; to arise | 1 |
-| 9 | 对不起 | duì bu qǐ | I'm sorry; excuse me; to let (sb) down; to disappoint | 1 |
+| 9 | 对不起 | duì bu qǐ | I'm sorry; excuse me; to let (someone) down; to disappoint | 1 |
 | 9 | 问 | wèn | to ask; to inquire | 1 |
 | 9 | 起 | qǐ | to rise; to raise; to get up | 1 |
-| 9 | 住 | zhù | to live; to reside; to stop; to cease; (result complement indicating firmness or a stable… | 1 |
+| 9 | 住 | zhù | to live; to stay; (after a verb) firmly; to a stop; to stop | 1 |
 | 9 | 学习 | xué xí | to learn; to study | 1 |
 | 10 | 放 | fàng | to put; to place; to release | 1 |
 | 10 | 进 | jìn | to go forward; to advance; to go in | 1 |
@@ -72,7 +72,7 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 | 10 | 记得 | jì de | to remember | 1 |
 | 11 | 写 | xiě | to write | 1 |
 | 11 | 穿 | chuān | to wear; to put on; to pass through; to pierce | 1 |
-| 11 | 送 | sòng | to send; to deliver; to give (as a present); to see (sb) off | 1 |
+| 11 | 送 | sòng | to send; to deliver; to give (as a present); to see (someone) off | 1 |
 | 11 | 跑 | pǎo | to run; to run away; to escape | 1 |
 | 11 | 应该 | yīng gāi | ought to; should | 2 |
 | 11 | 出去 | chū qù | to go out | 1 |
@@ -87,7 +87,7 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 | 12 | 回家 | huí jiā | to return home | 1 |
 | 12 | 说话 | shuō huà | to speak; to say; to talk | 1 |
 | 12 | 花 | huā | flower; to spend (money, time); pattern; fancy | 1 |
-| 12 | 动 | dòng | (of sth) to move; to set in movement; to displace | 1 |
+| 12 | 动 | dòng | (of something) to move; to set in movement; to displace | 1 |
 | 12 | 忙 | máng | busy; hurriedly; to hurry | 1 |
 | 12 | 相信 | xiāng xìn | to believe; to be convinced | 2 |
 | 12 | 睡 | shuì | to sleep; to lie down | 1 |
@@ -135,7 +135,7 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 | 16 | 记住 | jì zhu | to remember; to bear in mind; to learn by heart | 1 |
 | 16 | 洗 | xǐ | to wash; to bathe; to develop (photographs); to shuffle (cards etc) | 1 |
 | 16 | 干什么 | gàn shén me | what are you doing?; what's he up to? | 1 |
-| 17 | 接 | jiē | to receive; to answer (the phone); to meet or welcome sb | 2 |
+| 17 | 接 | jiē | to receive; to answer (the phone); to meet or welcome someone | 2 |
 | 17 | 求 | qiú | to seek; to look for; to request | 2 |
 | 17 | 见面 | jiàn miàn | to meet; to see each other | 1 |
 | 17 | 希望 | xī wàng | to hope; a hope; a wish | 3 |
@@ -145,7 +145,7 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 | 17 | 成为 | chéng wéi | to become; to turn into | 2 |
 | 17 | 帮助 | bāng zhù | assistance; aid; to help; to assist | 2 |
 | 17 | 卖 | mài | to sell | 2 |
-| 18 | 饿 | è | hungry; to starve (sb) | 1 |
+| 18 | 饿 | è | hungry; to starve (someone) | 1 |
 | 18 | 留 | liú | to leave (a message etc); to retain; to stay | 2 |
 | 18 | 愿意 | yuàn yì | to wish; to want; ready | 2 |
 | 18 | 停 | tíng | to stop; to halt; to park (a car) | 2 |
@@ -155,8 +155,8 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 | 18 | 欢迎 | huān yíng | to welcome; to greet warmly; welcome! | 2 |
 | 18 | 拉 | lā | to pull; to play (a bowed instrument); to drag | 2 |
 | 18 | 听见 | tīng jiàn | to hear | 1 |
-| 19 | 介绍 | jiè shào | to introduce (sb to sb); to give a presentation; to present (sb for a job etc) | 1 |
-| 19 | 听说 | tīng shuō | to hear (sth said); one hears (that); hearsay | 2 |
+| 19 | 介绍 | jiè shào | to introduce (someone to someone); to give a presentation; to present (someone for a job etc) | 1 |
+| 19 | 听说 | tīng shuō | to hear (something said); one hears (that); hearsay | 2 |
 | 19 | 参加 | cān jiā | to participate; to take part | 2 |
 | 19 | 开玩笑 | kāi wán xiào | to play a joke; to make fun of | 1 |
 | 19 | 接受 | jiē shòu | to accept ; to acquiesce | 2 |
@@ -164,7 +164,7 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 | 19 | 出现 | chū xiàn | to appear; to arise | 2 |
 | 19 | 打算 | dǎ suàn | to plan; to intend; to calculate | 2 |
 | 19 | 查 | chá | to research; to check; to investigate | 2 |
-| 19 | 有空 | yǒu kòng | to have time (to do sth) | – |
+| 19 | 有空 | yǒu kòng | to have time (to do something) | – |
 | 20 | 上班 | shàng bān | to go to work; to be on duty; to start work | 1 |
 | 20 | 懂 | dǒng | to understand; to comprehend | 2 |
 | 20 | 讲 | jiǎng | to speak; to explain; to negotiate | 2 |
@@ -243,12 +243,12 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 | 28 | 保护 | bǎo hù | to protect; to defend; to safeguard | 3 |
 | 28 | 表现 | biǎo xiàn | to show; to show off; to display | 3 |
 | 28 | 拍 | pāi | to pat; to clap; to slap | 3 |
-| 28 | 只能 | zhǐ néng | can only; obliged to do sth; to have no other choice | 2 |
+| 28 | 只能 | zhǐ néng | can only; obliged to do something; to have no other choice | 2 |
 | 28 | 担心 | dān xīn | anxious; worried; uneasy | 4 |
 | 28 | 下班 | xià bān | to finish work; to get off work; next service (train, bus etc) | 1 |
 | 28 | 结婚 | jié hūn | to marry; to get married | 3 |
 | 28 | 通 | tōng | to go through; to know well; (suffix) expert | 2 |
-| 28 | 处理 | chǔ lǐ | to handle; to deal with; to punish; to treat sth by a special process; to process | 3 |
+| 28 | 处理 | chǔ lǐ | to handle; to deal with; to punish; to treat something by a special process; to process | 3 |
 | 29 | 上课 | shàng kè | to go to class; to attend class; to go to teach a class | 1 |
 | 29 | 考 | kǎo | to check; to verify; to test | 1 |
 | 29 | 正是 | zhèng shì | is precisely | 2 |
@@ -355,7 +355,7 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 | 11 | 米饭 | mǐ fàn | (cooked) rice | 1 |
 | 12 | 爸 | bà | father; dad; pa | 1 |
 | 12 | 事情 | shì qing | affair; matter | 2 |
-| 12 | 门 | mén | gate; door; valve; switch; way to do sth; knack | 1 |
+| 12 | 门 | mén | gate; door; valve; switch; way to do something; knack | 1 |
 | 12 | 女儿 | nǚ ér | daughter | 1 |
 | 12 | 小姐 | xiǎo jie | Miss; Ms.; young lady | 1 |
 | 12 | 房子 | fáng zi | house; building (single- or two-story); apartment | 1 |
@@ -370,7 +370,7 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 | 13 | 床 | chuáng | bed; couch; bed; bottom; frame; chassis | 1 |
 | 13 | 咖啡 | kā fēi | (loanword) coffee | 3 |
 | 13 | 糖 | táng | sugar; sweets; candy | 3 |
-| 13 | 冰 | bīng | ice; to chill sth; to feel cold | 4 |
+| 13 | 冰 | bīng | ice; to chill something; to feel cold | 4 |
 | 13 | 奶茶 | nǎi chá | milk tea | 3 |
 | 14 | 歌 | gē | song; to sing | 1 |
 | 14 | 意思 | yì si | meaning; idea; opinion; fun; interest | 2 |
@@ -404,7 +404,7 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 | 18 | 女朋友 | nǚ péng you | girlfriend | 1 |
 | 18 | 队 | duì | team; line (queue); squadron | 2 |
 | 19 | 字 | zì | character (written); word; letter; symbol | 1 |
-| 19 | 办法 | bàn fǎ | way of handling sth; means | 2 |
+| 19 | 办法 | bàn fǎ | way of handling something; means | 2 |
 | 19 | 人们 | rén men | people | 2 |
 | 19 | 男朋友 | nán péng you | boyfriend | 1 |
 | 19 | 原因 | yuán yīn | cause; origin; root cause | 2 |
@@ -442,7 +442,7 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 | 22 | 药 | yào | medicine; drug; substance used for a specific purpose | 2 |
 | 22 | 音乐 | yīn yuè | music | 2 |
 | 22 | 世界 | shì jiè | world | 3 |
-| 23 | 想法 | xiǎng fǎ | way of thinking; opinion; to think of a way (to do sth) | 2 |
+| 23 | 想法 | xiǎng fǎ | way of thinking; opinion; to think of a way (to do something) | 2 |
 | 23 | 午饭 | wǔ fàn | lunch | 1 |
 | 23 | 警察 | jǐng chá | police; police officer | 3 |
 | 23 | 太太 | tài tai | wife; Mrs.; married woman | 2 |
@@ -518,7 +518,7 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 | 30 | 公园 | gōng yuán | park (for public recreation) | 2 |
 | 30 | 鸟 | niǎo | bird | 2 |
 | 31 | 方向 | fāng xiàng | direction; orientation | 2 |
-| 31 | 高中 | gāo zhōng | senior high school (abbr. for 高级中学) | 2 |
+| 31 | 高中 | gāo zhōng | senior high school | 2 |
 | 31 | 女士 | nǚ shì | lady; Ms.; madam | 4 |
 | 31 | 妹 | mèi | younger sister | 1 |
 | 31 | 酒店 | jiǔ diàn | hotel; wine shop; pub | 2 |
@@ -601,7 +601,7 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 | 12 | 更 | gèng | more; even more; further | 2 |
 | 12 | 也许 | yě xǔ | perhaps; maybe | 2 |
 | 13 | 一直 | yī zhí | straight (in a straight line); continuously; always | 2 |
-| 13 | 正在 | zhèng zài | to be in the process of (doing sth); to be currently ...-ing | 1 |
+| 13 | 正在 | zhèng zài | to be in the process of | 1 |
 | 13 | 不要 | bù yào | don't!; must not | 2 |
 | 14 | 一定 | yī dìng | surely; certainly; fixed; settled; a certain ...; a given ... | 2 |
 | 14 | 必须 | bì xū | must; to have to | 2 |
@@ -662,7 +662,7 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 | 5 | 快 | kuài | rapid; quick; speed | 1 |
 | 5 | 多 | duō | many; much; too many; in excess; (after a numeral) ... odd | 1 |
 | 6 | 大 | dà | big; large; older (than another person); eldest (as in 大姐) | 1 |
-| 7 | 高兴 | gāo xìng | happy; glad; to like (doing sth); to feel like (doing sth) | 1 |
+| 7 | 高兴 | gāo xìng | happy; glad; to like (doing something); to feel like (doing something) | 1 |
 | 8 | 小 | xiǎo | small; tiny; few | 1 |
 | 10 | 新 | xīn | new; newly; meso- (chemistry) | 1 |
 | 10 | 老 | lǎo | old; (friendly, before a surname) 老王 "old Wang"; always | 1 |
@@ -681,7 +681,7 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 | 17 | 清楚 | qīng chu | clear; distinct; to understand thoroughly | 2 |
 | 17 | 认真 | rèn zhēn | conscientious; earnest; serious | 1 |
 | 17 | 贵 | guì | expensive; highly valued; precious; noble; of high rank | 1 |
-| 17 | 便宜 | pián yi | cheap; inexpensive; a petty advantage; to let sb off lightly | 2 |
+| 17 | 便宜 | pián yi | cheap; inexpensive; a petty advantage; to let someone off lightly | 2 |
 | 18 | 差 | chà | bad; poor (quality); to lack; to fall short; wrong | 1 |
 | 18 | 慢 | màn | slow | 1 |
 | 18 | 白 | bái | white; in vain; free of charge | 1 |
@@ -774,7 +774,7 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 | 14 | 那样 | nà yàng | that kind; that sort | 2 |
 | 14 | 大家 | dà jiā | everyone; great expert | 2 |
 | 15 | 这边 | zhè biān | this side; here | 1 |
-| 15 | 其他 | qí tā | other; (sth or sb) else; the rest | 2 |
+| 15 | 其他 | qí tā | other; (something or someone) else; the rest | 2 |
 | 17 | 它们 | tā men | they; them | 2 |
 | 17 | 有人 | yǒu rén | someone; people; anyone | 2 |
 | 17 | 这个 | zhè ge | (pronoun) this; (adjective) this | – |
@@ -822,7 +822,7 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 | 23 | 者 | zhě | one who (is) ...; (after a noun) person involved in ...; -er | 3 |
 | 24 | 遍 | biàn | time (from start to finish); everywhere; all over | 2 |
 | 24 | 克 | kè | gram; to overcome; to be able to | 2 |
-| 25 | 道 | dào | (measure word for dishes, questions); road; path; way; reason | 2 |
+| 25 | 道 | dào | road; path; way; (measure word for dishes, questions); to say (in stories) | 2 |
 | 25 | 一个 | yī ge | one; a; an; the whole | – |
 | 25 | 边 | biān | side; edge; (边…边…) while; at the same time | 2 |
 | 27 | 夜 | yè | night | 2 |
@@ -979,7 +979,7 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 | 21 | 往 | wǎng | to go (in a direction); to; towards | 2 |
 | 30 | 由 | yóu | to follow; from; because of; due to | 3 |
 | 30 | 经过 | jīng guò | to pass; to go through; process | 2 |
-| 31 | 除了 | chú le | apart from; besides; (used to introduce one of two habitual alternatives in… | 3 |
+| 31 | 除了 | chú le | apart from; besides; except (for) | 3 |
 | 31 | 关于 | guān yú | pertaining to; concerning; with regard to | 4 |
 | 35 | 按 | àn | to press; to push; according to | 3 |
 
@@ -1002,7 +1002,7 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 | 22 | 虽然 | suī rán | although; even though | 2 |
 | 26 | 同时 | tóng shí | at the same time; simultaneously | 2 |
 | 28 | 只有 | zhǐ yǒu | only have ...; there is only ...; it is only if ... (that one can ...); it is only (someone) who ... | 3 |
-| 31 | 接着 | jiē zhe | to catch and hold on; to continue; to go on to do sth | 2 |
+| 31 | 接着 | jiē zhe | to catch and hold on; to continue; to go on to do something | 2 |
 | 33 | 并且 | bìng qiě | and; besides | 3 |
 
 ## Places (12)
@@ -1082,7 +1082,7 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 | 1 | 了 | le | (completed action marker); (modal particle indicating change of state, situation now); (modal particle intensifying preceding clause) | 1 |
 | 2 | 吗 | ma | (question particle for "yes-no" questions) | 1 |
 | 2 | 吧 | ba | (modal particle indicating suggestion or surmise); ...right?; ...OK? | 1 |
-| 4 | 呢 | ne | used in questions to link back to prior discourse or context; indicating that a state or situation still holds; (discourse particle) used to mark a slight pause or… | 1 |
+| 4 | 呢 | ne | (question particle: "and ...?", "what about ...?"); (still going on); (softens a statement) | 1 |
 | 7 | 啊 | a | modal particle ending sentence | 2 |
 | 30 | 极了 | jí le | extremely; exceedingly | 3 |
 
@@ -1099,7 +1099,7 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 | Day | Word | Pinyin | Meaning | HSK |
 |---|---|---|---|---|
 | 18 | 安全 | ān quán | safe; secure; safety; security | 2 |
-| 27 | 麻烦 | má fan | trouble; inconvenience; inconvenient; troublesome; to bother sb; to put sb to trouble | 3 |
+| 27 | 麻烦 | má fan | trouble; inconvenience; inconvenient; troublesome; to bother someone; to put someone to trouble | 3 |
 
 ## Names (1)
 
