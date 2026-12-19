@@ -4,6 +4,14 @@
 
 ### Fixes
 
+- **Word meanings:** the meaning shown first is now the everyday one. The
+  dictionary often lists an old or literal sense first (先生 "teacher", 跟
+  "heel", 被 "quilt"), so 157 words get a hand-ordered meaning list
+  (scripts/config/glosses.ts, listed in docs/DATA_REPORT.md). The build no
+  longer picks a variant spelling's entry (年 showed "grain", 当 "ding dong"),
+  and measure words written inside a sense no longer leave scraps like
+  "person; people 个,位,名)". Word ids, readings and sentences are unchanged,
+  so saved progress is untouched.
 - **Home screen:** a proper icon (a gold 说 "speak" seal on charcoal), a web app manifest and iPhone
   tags, so it opens full screen without Safari's bars.
 - **Audio on phones:** speech now starts inside the tap that asks for it

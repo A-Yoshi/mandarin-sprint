@@ -21,7 +21,7 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 | 3 | 到 | dào | to reach; to arrive; to leave for; to go to; to (a place); until (a time) | 1 |
 | 3 | 做 | zuò | to make; to produce; to write; to compose; to do; to engage in | 1 |
 | 4 | 没有 | méi yǒu | haven't; hasn't; doesn't exist | 1 |
-| 4 | 看 | kàn | to look at; to see; to watch (a movie; to observe; to assess | 1 |
+| 4 | 看 | kàn | to look at; to see; to watch; to read; to visit | 1 |
 | 5 | 走 | zǒu | to walk; to go; to run | 1 |
 | 5 | 告诉 | gào su | to tell; to inform | 1 |
 | 5 | 听 | tīng | to listen to; to hear; to heed; to obey; a can | 1 |
@@ -32,9 +32,9 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 | 6 | 找 | zhǎo | to try to find; to look for; to call on sb | 1 |
 | 6 | 喜欢 | xǐ huan | to like; to be fond of; to be happy; to be pleased; to tend to | 1 |
 | 6 | 出 | chū | to go out; to come out; to arise; to occur; to produce; to yield | 1 |
-| 7 | 干 | gàn | tree trunk; main part of sth; to manage | 1 |
-| 7 | 让 | ràng | to yield; to permit; to let sb do sth | 2 |
-| 7 | 叫 | jiào | to shout; to call; to order | 1 |
+| 7 | 干 | gàn | to do; to work; main part; trunk | 1 |
+| 7 | 让 | ràng | to let; to allow; to make (sb do sth); to yield | 2 |
+| 7 | 叫 | jiào | to be called (named); to call; to shout; to order | 1 |
 | 7 | 认识 | rèn shi | to know; to recognize; to be familiar with | 1 |
 | 7 | 你好 | nǐ hǎo | hello; hi | – |
 | 8 | 起来 | qǐ lai | to stand up; to get up | 1 |
@@ -43,15 +43,15 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 | 8 | 等 | děng | to wait for; to await; by the time; when; and so on; etc. | 1 |
 | 8 | 拿 | ná | to hold; to seize; to catch | 1 |
 | 8 | 帮 | bāng | to help; to assist; to support | 1 |
-| 8 | 打 | dǎ | to hit; to strike; to fight; (in many expressions) a semantically light transitive… | 1 |
+| 8 | 打 | dǎ | to hit; to strike; to play (ball games); to make (a call); to fight | 1 |
 | 8 | 爱 | ài | to love; to be fond of; affection; to be inclined (to do sth); to tend to (happen) | 1 |
 | 8 | 请 | qǐng | to ask; to invite; please (do sth) | 1 |
-| 8 | 回 | huí | to go back; to return; to reply; to answer; classifier for literary divisions | 1 |
+| 8 | 回 | huí | to go back; to return; to reply; time (occurrence) | 1 |
 | 8 | 见 | jiàn | to see; to meet; to appear (to be sth) | 1 |
 | 8 | 吃 | chī | to eat; to consume; to eat at (a cafeteria etc); to eradicate; to destroy | 1 |
 | 8 | 开 | kāi | to open; to start; to turn on; to put in operation | 1 |
 | 8 | 看到 | kàn dào | to see | 1 |
-| 8 | 行 | xíng | to walk; to go; temporary; makeshift; current; in circulation | 1 |
+| 8 | 行 | xíng | OK; all right; capable; to walk; to go | 1 |
 | 9 | 可以 | kě yǐ | can; may; possible; permissible; not bad; pretty good | 2 |
 | 9 | 明白 | míng bai | clear; obvious; sensible; reasonable; to understand; to realize | 1 |
 | 9 | 回来 | huí lai | to return; to come back | 1 |
@@ -71,7 +71,7 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 | 10 | 可能 | kě néng | might (happen); possible; probable | 2 |
 | 10 | 记得 | jì de | to remember | 1 |
 | 11 | 写 | xiě | to write | 1 |
-| 11 | 穿 | chuān | to bore through; to pierce; to go through (e.g. a tunnel); to cross (e.g. a street); to thread; to string together | 1 |
+| 11 | 穿 | chuān | to wear; to put on; to pass through; to pierce | 1 |
 | 11 | 送 | sòng | to send; to deliver; to give (as a present); to see (sb) off | 1 |
 | 11 | 跑 | pǎo | to run; to run away; to escape | 1 |
 | 11 | 应该 | yīng gāi | ought to; should | 2 |
@@ -81,12 +81,12 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 | 11 | 得到 | dé dào | to get; to obtain | 1 |
 | 11 | 再见 | zài jiàn | goodbye | 1 |
 | 11 | 该 | gāi | should; ought to; probably | 2 |
-| 12 | 站 | zhàn | to stand; to stop; to halt; to support; to side with (sb or sth) | 1 |
-| 12 | 带 | dài | band; belt; girdle | 2 |
+| 12 | 站 | zhàn | to stand; station; stop; to stop | 1 |
+| 12 | 带 | dài | to bring; to take along; to wear; to carry; belt; band | 2 |
 | 12 | 没什么 | méi shén me | it doesn't matter; it's nothing; think nothing of it; it's my pleasure | 1 |
 | 12 | 回家 | huí jiā | to return home | 1 |
 | 12 | 说话 | shuō huà | to speak; to say; to talk | 1 |
-| 12 | 花 | huā | flower; blossom; fancy pattern | 1 |
+| 12 | 花 | huā | flower; to spend (money, time); pattern; fancy | 1 |
 | 12 | 动 | dòng | (of sth) to move; to set in movement; to displace | 1 |
 | 12 | 忙 | máng | busy; hurriedly; to hurry | 1 |
 | 12 | 相信 | xiāng xìn | to believe; to be convinced | 2 |
@@ -103,10 +103,10 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 | 14 | 唱 | chàng | to sing; to call loudly; to chant | 1 |
 | 14 | 发现 | fā xiàn | to notice; to become aware of; to discover; to find; a discovery | 2 |
 | 14 | 学 | xué | to learn; to study; to imitate | 1 |
-| 14 | 关 | guān | mountain pass; to close; to shut; to confine; to lock (sb) up | 1 |
+| 14 | 关 | guān | to close; to shut; to turn off; mountain pass | 1 |
 | 14 | 帮忙 | bāng máng | to help; to lend a hand; to do a favor | 1 |
 | 14 | 需要 | xū yào | to need; to want; needs | 3 |
-| 14 | 死 | sǐ | to die; impassable; uncrossable | 3 |
+| 14 | 死 | sǐ | to die; dead; extremely (…to death) | 3 |
 | 14 | 没关系 | méi guān xi | it doesn't matter | 1 |
 | 14 | 以为 | yǐ wéi | to think; to believe | 2 |
 | 14 | 过来 | guò lái | to come over; to manage; to handle | 2 |
@@ -123,10 +123,10 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 | 15 | 回答 | huí dá | to reply; to answer; reply; answer | 1 |
 | 15 | 开始 | kāi shǐ | to begin; to start; beginning; start | 3 |
 | 16 | 睡觉 | shuì jiào | to go to bed; to sleep | 1 |
-| 16 | 成 | chéng | to succeed; to finish; to complete | 2 |
+| 16 | 成 | chéng | to become; to turn into; to succeed; to finish | 2 |
 | 16 | 够 | gòu | enough (sufficient); enough (too much); (coll.) (before adj.) really | 2 |
 | 16 | 飞 | fēi | to fly | 1 |
-| 16 | 包 | bāo | to cover; to wrap; to hold | 1 |
+| 16 | 包 | bāo | bag; package; to wrap; to include | 1 |
 | 16 | 忘记 | wàng jì | to forget | 1 |
 | 16 | 喂 | wéi | hello | 2 |
 | 16 | 好像 | hǎo xiàng | as if; to seem like | 2 |
@@ -144,7 +144,7 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 | 17 | 见到 | jiàn dào | to see | 2 |
 | 17 | 成为 | chéng wéi | to become; to turn into | 2 |
 | 17 | 帮助 | bāng zhù | assistance; aid; to help; to assist | 2 |
-| 17 | 卖 | mài | to sell; to betray; to spare no effort | 2 |
+| 17 | 卖 | mài | to sell | 2 |
 | 18 | 饿 | è | hungry; to starve (sb) | 1 |
 | 18 | 留 | liú | to leave (a message etc); to retain; to stay | 2 |
 | 18 | 愿意 | yuàn yì | to wish; to want; ready | 2 |
@@ -173,11 +173,11 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 | 20 | 感到 | gǎn dào | to feel; to sense | 2 |
 | 20 | 换 | huàn | to exchange; to change (clothes etc); to substitute | 2 |
 | 20 | 进行 | jìn xíng | (of a process etc) to proceed; to be in progress; (of people) to carry out; to conduct; (of an army etc) to be on the march; to advance | 2 |
-| 20 | 发 | fā | to send out; to show (one's feeling); to issue | 2 |
+| 20 | 发 | fā | to send; to issue; to give out; to develop; to become | 2 |
 | 21 | 变成 | biàn chéng | to change into; to turn into; to become | 2 |
-| 21 | 倒 | dào | to invert; to place upside down or frontside back; to pour out; to tip out; to dump | 2 |
+| 21 | 倒 | dào | to pour; to turn upside down; contrary to expectations | 2 |
 | 21 | 离 | lí | to leave; to part from; to be away from | 2 |
-| 21 | 开车 | kāi chē | to drive a car (or train etc); (slang) to post sexual content online; to make a sexual joke | 1 |
+| 21 | 开车 | kāi chē | to drive (a car) | 1 |
 | 21 | 生 | shēng | to grow; to give birth; to arise; to occur; to light (a fire) | 2 |
 | 21 | 进入 | jìn rù | to enter; to go into | 2 |
 | 21 | 能够 | néng gòu | to be capable of; to be able to; can | 2 |
@@ -188,9 +188,9 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 | 22 | 办 | bàn | to take care of; to establish; to set up; (law) to handle; to investigate | 2 |
 | 22 | 想到 | xiǎng dào | to think of; to call to mind; to anticipate | 2 |
 | 22 | 加 | jiā | to add; (math.) plus; to increase; to augment | 2 |
-| 22 | 下来 | xià lai | to come down; (completed action marker); (after verb of motion | 3 |
+| 22 | 下来 | xià lai | to come down; (after a verb) down; to continue; (completed action marker) | 3 |
 | 22 | 唱歌 | chàng gē | to sing a song | 1 |
-| 22 | 装 | zhuāng | adornment; to adorn; dress | 2 |
+| 22 | 装 | zhuāng | to install; to load; to pretend; to pack; to dress up | 2 |
 | 22 | 检查 | jiǎn chá | inspection; to examine; to inspect | 2 |
 | 22 | 不好意思 | bù hǎo yì si | to feel embarrassed; to find it embarrassing; to be sorry | 2 |
 | 22 | 留下 | liú xià | to leave behind; to stay behind; to remain | 2 |
@@ -200,12 +200,12 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 | 23 | 带来 | dài lái | to bring; (fig.) to bring about; to produce | 2 |
 | 23 | 来自 | lái zì | to come from; to originate from | 2 |
 | 23 | 照顾 | zhào gu | to take care of; to show consideration; to attend to | 2 |
-| 23 | 加油 | jiā yóu | to add oil; to top up with gas; to accelerate; to step on the gas; (fig.) to make an extra effort; to cheer sb on | 2 |
+| 23 | 加油 | jiā yóu | come on!; you can do it!; to refuel; to make an extra effort | 2 |
 | 23 | 怕 | pà | to be afraid; to fear; to dread | 2 |
 | 23 | 疼 | téng | (it) hurts; sore; to love dearly | 2 |
-| 23 | 感冒 | gǎn mào | to catch cold; (common) cold; (coll.) to be interested in | 3 |
-| 23 | 发烧 | fā shāo | to have a high temperature (from illness); to have a fever; (fig.) to be fascinated with; to obsess over; (fig.) flourishing; thriving | 4 |
-| 24 | 决定 | jué dìng | to decide; to determine; decision 个项) | 3 |
+| 23 | 感冒 | gǎn mào | (common) cold; to catch a cold | 3 |
+| 23 | 发烧 | fā shāo | to have a fever | 4 |
+| 24 | 决定 | jué dìng | to decide; to determine; decision | 3 |
 | 24 | 碰 | pèng | to touch; to meet with; to bump | 2 |
 | 24 | 结束 | jié shù | to end; to finish | 3 |
 | 24 | 确定 | què dìng | definite; certain; fixed | 3 |
@@ -219,8 +219,8 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 | 25 | 敢 | gǎn | to dare; daring; (polite) may I venture | 3 |
 | 25 | 跳 | tiào | to jump; to hop; to skip over | 3 |
 | 25 | 抓 | zhuā | to grab; to catch; to arrest | 3 |
-| 26 | 赢 | yíng | to beat; to win; to profit | 3 |
-| 26 | 没事儿 | méi shì r | to have spare time; free from work; it's not important | 1 |
+| 26 | 赢 | yíng | to win; to beat; to profit | 3 |
+| 26 | 没事儿 | méi shì r | it's nothing; never mind; to be free; to have nothing to do | 1 |
 | 26 | 答应 | dā ying | to answer; to respond; to answer positively; to agree | 2 |
 | 26 | 收 | shōu | to receive; to accept; to collect | 2 |
 | 26 | 救 | jiù | to save; to assist; to rescue | 3 |
@@ -238,7 +238,7 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 | 27 | 生病 | shēng bìng | to fall ill | 1 |
 | 27 | 养 | yǎng | to raise (animals); to bring up (children); to keep (pets) | 2 |
 | 27 | 受到 | shòu dào | to receive ; to be ...ed | 2 |
-| 27 | 在家 | zài jiā | to be at home; (at a workplace) to be in; (Buddhism etc) to remain a layman | 1 |
+| 27 | 在家 | zài jiā | to be at home; (at work) to be in | 1 |
 | 27 | 注意 | zhù yì | to take note of; to pay attention to | 3 |
 | 28 | 保护 | bǎo hù | to protect; to defend; to safeguard | 3 |
 | 28 | 表现 | biǎo xiàn | to show; to show off; to display | 3 |
@@ -262,13 +262,13 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 | 29 | 派 | pài | clique; school; style; manner; to send (a person or resource); to dispatch | 3 |
 | 29 | 证明 | zhèng míng | proof; certificate; identification | 3 |
 | 30 | 解决 | jiě jué | to solve; to resolve; to eliminate; to wipe out (an enemy, bandits etc) | 3 |
-| 30 | 闻 | wén | to hear; news; well-known | 2 |
+| 30 | 闻 | wén | to smell; to hear; news | 2 |
 | 30 | 取 | qǔ | to take; to get; to choose | 2 |
 | 30 | 奇怪 | qí guài | strange; odd; to marvel | 3 |
 | 30 | 同意 | tóng yì | to agree; to consent; to approve | 3 |
 | 30 | 指 | zhǐ | finger; to point at or to; to indicate or refer to | 3 |
 | 30 | 关上 | guān shàng | to close (a door); to turn off | 1 |
-| 30 | 推 | tuī | to push; to cut; to refuse | 2 |
+| 30 | 推 | tuī | to push; to put off; to postpone; to recommend | 2 |
 | 30 | 看上去 | kàn shang qu | it would appear; it seems (that) | 3 |
 | 31 | 旅行 | lǚ xíng | to travel; journey; trip | 2 |
 | 31 | 保持 | bǎo chí | to keep; to maintain; to hold | 3 |
@@ -296,17 +296,17 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 | 33 | 出生 | chū shēng | to be born | 2 |
 | 33 | 定 | dìng | to fix; to set; to subscribe to (a newspaper etc); to book (tickets etc); to congeal; to coagulate | 4 |
 | 33 | 举 | jǔ | to lift; to hold up; to cite | 2 |
-| 34 | 付 | fù | to pay; to hand over to; classifier for pairs or sets of things | 3 |
+| 34 | 付 | fù | to pay; to hand over; (measure word for pairs or sets) | 3 |
 | 34 | 流 | liú | to flow; to disseminate; to circulate or spread | 2 |
-| 34 | 请求 | qǐng qiú | to request; to ask; request 个) | 2 |
-| 34 | 祝 | zhù | to pray for; to wish; person who invokes the spirits during sacrificial ceremonies | 3 |
+| 34 | 请求 | qǐng qiú | to request; to ask; request | 2 |
+| 34 | 祝 | zhù | to wish (someone well); to pray for | 3 |
 | 34 | 无法 | wú fǎ | unable to; incapable of | 4 |
 | 34 | 练习 | liàn xí | to practice; exercise; drill | 2 |
 | 34 | 负责 | fù zé | to be responsible for; to be in charge of; conscientious | 3 |
 | 34 | 停车 | tíng chē | to pull up (stop one's vehicle); to park; (of a machine) to stop working | 2 |
 | 34 | 选择 | xuǎn zé | to select; to pick; choice; option | 4 |
 | 34 | 接到 | jiē dào | to receive (letter etc) | 2 |
-| 34 | 经历 | jīng lì | to experience; to go through; experience (CL:段,次) | 3 |
+| 34 | 经历 | jīng lì | to experience; to go through; experience | 3 |
 | 35 | 碰到 | pèng dào | to come across; to run into; to meet | 2 |
 | 35 | 玩儿 | wán r | to play; to have fun; to hang out | 1 |
 | 35 | 支持 | zhī chí | to be in favor of; to support; to back | 3 |
@@ -316,25 +316,25 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 
 | Day | Word | Pinyin | Meaning | HSK |
 |---|---|---|---|---|
-| 2 | 人 | rén | person; people 个,位,名) | 1 |
+| 2 | 人 | rén | person; people | 1 |
 | 4 | 事 | shì | matter; thing; item | 1 |
 | 6 | 时候 | shí hou | time; length of time; moment | 1 |
-| 6 | 先生 | xiān sheng | teacher; gentleman; sir; husband | 1 |
-| 7 | 话 | huà | dialect; language; spoken words | 1 |
+| 6 | 先生 | xiān sheng | Mr.; sir; husband; teacher (old-fashioned) | 1 |
+| 7 | 话 | huà | words; speech; language; dialect | 1 |
 | 7 | 名字 | míng zi | name (of a person or thing) | 1 |
 | 7 | 学生 | xué sheng | student; schoolchild | 1 |
 | 7 | 国 | guó | country; nation; national | 1 |
-| 8 | 东西 | dōng xi | thing; stuff; person | 1 |
+| 8 | 东西 | dōng xi | thing; stuff | 1 |
 | 8 | 孩子 | hái zi | child | 1 |
 | 8 | 时间 | shí jiān | (concept of) time; (duration of) time; (point in) time | 1 |
-| 8 | 钱 | qián | coin; money; unit of weight, one tenth of a tael 两 | 1 |
+| 8 | 钱 | qián | money; coin | 1 |
 | 8 | 家 | jiā | home; family; (polite) my (sister, uncle etc) | 1 |
 | 8 | 朋友 | péng you | friend | 1 |
 | 8 | 妈妈 | mā ma | mama; mommy; mother | 1 |
 | 9 | 车 | chē | car; vehicle; machine | 1 |
 | 9 | 地方 | dì fang | place; location; aspect; part | 1 |
-| 9 | 爸爸 | bà ba | (coll.) father; dad (CL:位) | 1 |
-| 9 | 大学 | dà xué | university; college (CL:所) | 1 |
+| 9 | 爸爸 | bà ba | (coll.) father; dad | 1 |
+| 9 | 大学 | dà xué | university; college | 1 |
 | 9 | 老师 | lǎo shī | teacher | 1 |
 | 9 | 课 | kè | subject; course; class | 1 |
 | 9 | 专业 | zhuān yè | specialty; specialized field; main field of study (at university) | 3 |
@@ -349,7 +349,7 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 | 11 | 儿子 | ér zi | son | 1 |
 | 11 | 问题 | wèn tí | question; problem; issue | 2 |
 | 11 | 水 | shuǐ | water; (after a name) ... River; to swim | 1 |
-| 11 | 菜 | cài | vegetable; greens (CL:棵); dish (of food) 样,道盘); (of one's skills etc) weak; poor | 1 |
+| 11 | 菜 | cài | dish (of food); vegetable; (coll.) bad at; weak | 1 |
 | 11 | 茶 | chá | tea; tea plant | 1 |
 | 11 | 碗 | wǎn | bowl; cup | 2 |
 | 11 | 米饭 | mǐ fàn | (cooked) rice | 1 |
@@ -357,30 +357,30 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 | 12 | 事情 | shì qing | affair; matter | 2 |
 | 12 | 门 | mén | gate; door; valve; switch; way to do sth; knack | 1 |
 | 12 | 女儿 | nǚ ér | daughter | 1 |
-| 12 | 小姐 | xiǎo jie | young lady; miss; (slang) prostitute | 1 |
+| 12 | 小姐 | xiǎo jie | Miss; Ms.; young lady | 1 |
 | 12 | 房子 | fáng zi | house; building (single- or two-story); apartment | 1 |
 | 12 | 衣服 | yī fu | clothes | 1 |
-| 13 | 学校 | xué xiào | school (CL:所) | 1 |
-| 13 | 电影 | diàn yǐng | movie; film (CL:部) | 1 |
-| 13 | 房间 | fáng jiān | room 间) | 1 |
+| 13 | 学校 | xué xiào | school | 1 |
+| 13 | 电影 | diàn yǐng | movie; film | 1 |
+| 13 | 房间 | fáng jiān | room | 1 |
 | 13 | 书 | shū | book; letter; document | 1 |
 | 13 | 球 | qiú | ball; sphere; globe | 1 |
-| 13 | 路 | lù | road 条); journey; route | 1 |
+| 13 | 路 | lù | road; journey; route | 1 |
 | 13 | 感觉 | gǎn jué | feeling; impression; to feel; to perceive | 2 |
-| 13 | 床 | chuáng | bed; couch 张); bed; bottom; frame; chassis | 1 |
-| 13 | 咖啡 | kā fēi | (loanword) coffee (CL:杯) | 3 |
+| 13 | 床 | chuáng | bed; couch; bed; bottom; frame; chassis | 1 |
+| 13 | 咖啡 | kā fēi | (loanword) coffee | 3 |
 | 13 | 糖 | táng | sugar; sweets; candy | 3 |
 | 13 | 冰 | bīng | ice; to chill sth; to feel cold | 4 |
 | 13 | 奶茶 | nǎi chá | milk tea | 3 |
-| 14 | 歌 | gē | song (CL:首,支); to sing | 1 |
-| 14 | 意思 | yì si | idea; opinion; meaning | 2 |
+| 14 | 歌 | gē | song; to sing | 1 |
+| 14 | 意思 | yì si | meaning; idea; opinion; fun; interest | 2 |
 | 14 | 国家 | guó jiā | country; nation | 1 |
 | 14 | 医院 | yī yuàn | hospital | 1 |
 | 15 | 飞机 | fēi jī | airplane | 1 |
-| 15 | 电视 | diàn shì | television; TV 台,部) | 1 |
+| 15 | 电视 | diàn shì | television; TV | 1 |
 | 15 | 身体 | shēn tǐ | the body; one's health | 1 |
 | 15 | 地铁 | dì tiě | underground railway; subway; subway train | 2 |
-| 16 | 星期 | xīng qī | week; day of the week; Sunday | 1 |
+| 16 | 星期 | xīng qī | week; day of the week | 1 |
 | 16 | 生日 | shēng rì | birthday | 1 |
 | 16 | 病 | bìng | illness; disease; to fall ill | 1 |
 | 16 | 狗 | gǒu | dog | 2 |
@@ -388,22 +388,22 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 | 16 | 票 | piào | ticket; ballot; banknote | 1 |
 | 16 | 头 | tóu | head; hair style; the top | 2 |
 | 16 | 机会 | jī huì | opportunity; chance; occasion | 2 |
-| 16 | 手机 | shǒu jī | cell phone; mobile phone (CL:部台) | 1 |
-| 16 | 楼 | lóu | house with more than 1 story; storied building; floor | 1 |
+| 16 | 手机 | shǒu jī | cell phone; mobile phone | 1 |
+| 16 | 楼 | lóu | building (several floors); floor (of a building) | 1 |
 | 17 | 病人 | bìng rén | sick person; patient; invalid | 1 |
 | 17 | 弟弟 | dì di | younger brother | 1 |
-| 17 | 妹妹 | mèi mei | younger sister; young woman | 1 |
-| 17 | 电脑 | diàn nǎo | computer 台) | 1 |
+| 17 | 妹妹 | mèi mei | younger sister | 1 |
+| 17 | 电脑 | diàn nǎo | computer | 1 |
 | 17 | 公司 | gōng sī | company; firm | 2 |
 | 18 | 动作 | dòng zuò | movement; motion; to act; to move | 1 |
 | 18 | 计划 | jì huà | plan; project; program | 2 |
 | 18 | 家人 | jiā rén | family member | 1 |
-| 18 | 照片 | zhào piàn | photograph 张,幅) | 2 |
+| 18 | 照片 | zhào piàn | photograph | 2 |
 | 18 | 嘴 | zuǐ | mouth; beak; nozzle | 2 |
 | 18 | 姐姐 | jiě jie | older sister | 1 |
 | 18 | 女朋友 | nǚ péng you | girlfriend | 1 |
-| 18 | 队 | duì | squadron; team; group | 2 |
-| 19 | 字 | zì | letter; symbol; character | 1 |
+| 18 | 队 | duì | team; line (queue); squadron | 2 |
+| 19 | 字 | zì | character (written); word; letter; symbol | 1 |
 | 19 | 办法 | bàn fǎ | way of handling sth; means | 2 |
 | 19 | 人们 | rén men | people | 2 |
 | 19 | 男朋友 | nán péng you | boyfriend | 1 |
@@ -411,22 +411,22 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 | 19 | 肉 | ròu | meat; flesh; pulp (of a fruit) | 1 |
 | 19 | 汽车 | qì chē | car; automobile; bus | 1 |
 | 19 | 信 | xìn | letter; mail; to trust | 2 |
-| 20 | 结果 | jié guǒ | outcome; result; in the end; as a result; to kill; to dispatch | 2 |
-| 20 | 班 | bān | team; class; (military) squad; work shift | 1 |
-| 20 | 山 | shān | mountain; hill (CL:座); (coll.) small bundle of straw for silkworms to spin… | 1 |
-| 20 | 树 | shù | tree; to cultivate; to set up | 1 |
+| 20 | 结果 | jié guǒ | result; outcome; as a result; in the end | 2 |
+| 20 | 班 | bān | class (at school); shift (at work); team | 1 |
+| 20 | 山 | shān | mountain; hill | 1 |
+| 20 | 树 | shù | tree | 1 |
 | 20 | 故事 | gù shi | narrative; story | 2 |
-| 20 | 酒 | jiǔ | wine (esp. rice wine); liquor; spirits | 2 |
+| 20 | 酒 | jiǔ | alcohol; liquor; wine | 2 |
 | 20 | 节目 | jié mù | (TV or radio) program; show; item; act; a planned activity (in one's schedule) | 2 |
-| 21 | 奶奶 | nǎi nai | (informal) grandma (paternal grandmother); (respectful) mistress of the house; (coll.) boobies | 1 |
+| 21 | 奶奶 | nǎi nai | grandma (father’s mother) | 1 |
 | 21 | 办公室 | bàn gōng shì | office; business premises | 2 |
-| 21 | 风 | fēng | wind; news; style | 1 |
-| 21 | 饭 | fàn | cooked rice; meal; (loanword) fan | 1 |
+| 21 | 风 | fēng | wind; style; custom; news | 1 |
+| 21 | 饭 | fàn | meal; cooked rice | 1 |
 | 21 | 哥 | gē | elder brother | 1 |
-| 21 | 眼睛 | yǎn jing | eye 只双) | 2 |
+| 21 | 眼睛 | yǎn jing | eye | 2 |
 | 21 | 地点 | dì diǎn | place; site; location | 1 |
 | 21 | 声音 | shēng yīn | sound; voice | 2 |
-| 21 | 机场 | jī chǎng | airport; airfield (CL:座处); (slang) service provider for Shadowsocks or similar… | 1 |
+| 21 | 机场 | jī chǎng | airport | 1 |
 | 21 | 火车 | huǒ chē | train | 1 |
 | 21 | 出租车 | chū zū chē | taxi | 2 |
 | 22 | 女生 | nǚ shēng | schoolgirl; female student; girl | 1 |
@@ -436,104 +436,104 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 | 22 | 爷爷 | yé ye | (coll.) paternal grandfather; grandpa | 1 |
 | 22 | 晚饭 | wǎn fàn | evening meal; dinner; supper | 1 |
 | 22 | 脸 | liǎn | face | 2 |
-| 22 | 家庭 | jiā tíng | family; household 户) | 2 |
+| 22 | 家庭 | jiā tíng | family; household | 2 |
 | 22 | 父亲 | fù qīn | father | 3 |
-| 22 | 电 | diàn | lightning; electricity; electric (bound form) | 1 |
+| 22 | 电 | diàn | electricity; electric; lightning | 1 |
 | 22 | 药 | yào | medicine; drug; substance used for a specific purpose | 2 |
 | 22 | 音乐 | yīn yuè | music | 2 |
 | 22 | 世界 | shì jiè | world | 3 |
 | 23 | 想法 | xiǎng fǎ | way of thinking; opinion; to think of a way (to do sth) | 2 |
 | 23 | 午饭 | wǔ fàn | lunch | 1 |
 | 23 | 警察 | jǐng chá | police; police officer | 3 |
-| 23 | 太太 | tài tai | married woman; Mrs.; Madam | 2 |
-| 23 | 店 | diàn | inn; old-style hotel (CL:家); shop; store | 2 |
+| 23 | 太太 | tài tai | wife; Mrs.; married woman | 2 |
+| 23 | 店 | diàn | shop; store; inn | 2 |
 | 23 | 情况 | qíng kuàng | circumstances; state of affairs | 3 |
 | 23 | 船 | chuán | boat; vessel; ship | 2 |
 | 24 | 关系 | guān xi | relation; relationship; to concern; to involve; guanxi (personal connections) | 3 |
 | 24 | 方法 | fāng fǎ | method; way | 2 |
 | 24 | 雨 | yǔ | rain | 1 |
-| 24 | 礼物 | lǐ wù | gift; present (CL:件,份) | 2 |
+| 24 | 礼物 | lǐ wù | gift; present | 2 |
 | 24 | 天气 | tiān qì | weather | 1 |
 | 24 | 头发 | tóu fa | hair (on the head) | 2 |
-| 24 | 面 | miàn | face; side; surface | 2 |
-| 24 | 商店 | shāng diàn | store; shop (CL:家) | 1 |
+| 24 | 面 | miàn | face; side; surface; noodles | 2 |
+| 24 | 商店 | shāng diàn | store; shop | 1 |
 | 24 | 气 | qì | gas; air; smell; weather | 2 |
 | 24 | 脚 | jiǎo | foot; leg; base (of an object) | 2 |
 | 24 | 地图 | dì tú | map | 1 |
-| 24 | 面包 | miàn bāo | bread (CL:片块) | 1 |
-| 25 | 画 | huà | to draw; to paint; picture; painting (CL:幅张); to draw (a line) (variant of 划) | 2 |
+| 24 | 面包 | miàn bāo | bread | 1 |
+| 25 | 画 | huà | to draw; to paint; picture; painting | 2 |
 | 25 | 腿 | tuǐ | leg | 2 |
 | 25 | 信息 | xìn xī | information; news | 2 |
-| 25 | 组 | zǔ | to form; to organize; group | 2 |
+| 25 | 组 | zǔ | group; to form; to organize | 2 |
 | 25 | 心 | xīn | heart; mind; intention | 3 |
-| 25 | 眼 | yǎn | eye 只双); (often used with 一) a look; a glance; small hole | 2 |
-| 25 | 猫 | māo | cat 只); (loanword) (coll.) modem | 2 |
-| 25 | 卡 | kǎ | to stop; to block; (computing) (coll.) slow | 2 |
-| 25 | 新闻 | xīn wén | news 条) | 2 |
+| 25 | 眼 | yǎn | eye; (often used with 一) a look; a glance; small hole | 2 |
+| 25 | 猫 | māo | cat | 2 |
+| 25 | 卡 | kǎ | card; to get stuck; to block; (coll.) slow; laggy | 2 |
+| 25 | 新闻 | xīn wén | news | 2 |
 | 25 | 行为 | xíng wéi | action; conduct | 2 |
 | 25 | 作业 | zuò yè | school assignment; homework; work | 2 |
 | 25 | 宿舍 | sù shè | dormitory; dorm room | 5 |
-| 26 | 词 | cí | word; statement; speech; a form of lyric poetry | 2 |
+| 26 | 词 | cí | word; lyrics; statement | 2 |
 | 26 | 消息 | xiāo xi | (piece of) news; information; message | 3 |
 | 26 | 中心 | zhōng xīn | center; heart | 2 |
 | 26 | 男生 | nán shēng | schoolboy; male student; boy | 1 |
-| 26 | 同学 | tóng xué | to study at the same school; fellow student; classmate | 1 |
+| 26 | 同学 | tóng xué | classmate; fellow student; to study at the same school | 1 |
 | 26 | 街 | jiē | street | 2 |
 | 26 | 钱包 | qián bāo | purse; wallet | 1 |
 | 26 | 日子 | rì zi | day; a (calendar) date; days of one's life | 2 |
-| 27 | 米 | mǐ | uncooked rice; meter (unit of length); (slang) Chinese yuan | 2 |
+| 27 | 米 | mǐ | rice (uncooked); meter | 2 |
 | 27 | 洗手间 | xǐ shǒu jiān | toilet; lavatory; washroom | 1 |
 | 27 | 方面 | fāng miàn | respect; aspect; field | 2 |
 | 27 | 银行 | yín háng | bank | 2 |
-| 27 | 鸡 | jī | fowl; chicken; (slang) prostitute | 2 |
+| 27 | 鸡 | jī | chicken; fowl | 2 |
 | 27 | 号码 | hào mǎ | number | 4 |
 | 28 | 学院 | xué yuàn | college; educational institute; school | 1 |
 | 28 | 牛奶 | niú nǎi | cow's milk | 1 |
 | 28 | 大人 | dà ren | adult; grownup; title of respect toward superiors | 2 |
 | 28 | 通知 | tōng zhī | to notify; to inform; notice | 2 |
 | 28 | 意见 | yì jiàn | idea; opinion; suggestion | 2 |
-| 28 | 马 | mǎ | horse; horse or cavalry piece in Chinese chess; knight in Western chess | 3 |
+| 28 | 马 | mǎ | horse | 3 |
 | 28 | 动物 | dòng wù | animal | 2 |
 | 29 | 蛋 | dàn | egg; oval-shaped thing | 2 |
 | 29 | 食物 | shí wù | food | 2 |
 | 29 | 味道 | wèi dao | flavor; taste; (fig.) feeling (of ...); sense (of ...); (fig.) interest; delight | 2 |
-| 29 | 鱼 | yú | fish 条,尾) | 2 |
+| 29 | 鱼 | yú | fish | 2 |
 | 29 | 母亲 | mǔ qīn | mother | 3 |
-| 29 | 奶 | nǎi | breast; milk; to breastfeed | 1 |
+| 29 | 奶 | nǎi | milk; breast; to breastfeed | 1 |
 | 29 | 主意 | zhǔ yi | plan; idea; decision | 3 |
 | 29 | 一生 | yī shēng | all one's life; throughout one's life | 2 |
 | 29 | 明星 | míng xīng | star; celebrity | 2 |
 | 29 | 图书馆 | tú shū guǎn | library | 1 |
-| 29 | 晚餐 | wǎn cān | evening meal; dinner (CL:份顿,次) | 2 |
-| 29 | 宝贝 | bǎo bèi | treasured object; treasure; darling | 4 |
-| 29 | 广告 | guǎng gào | to advertise; a commercial; advertisement | 2 |
-| 29 | 生命 | shēng mìng | life; living being; creature 条) | 3 |
+| 29 | 晚餐 | wǎn cān | evening meal; dinner | 2 |
+| 29 | 宝贝 | bǎo bèi | baby; darling; treasure | 4 |
+| 29 | 广告 | guǎng gào | advertisement; commercial; to advertise | 2 |
+| 29 | 生命 | shēng mìng | life; living being; creature | 3 |
 | 30 | 鞋 | xié | shoe | 2 |
 | 30 | 地球 | dì qiú | the earth | 2 |
-| 30 | 游戏 | yóu xì | game 场); to play | 3 |
+| 30 | 游戏 | yóu xì | game; to play | 3 |
 | 30 | 鸡蛋 | jī dàn | (chicken) egg; hen's egg | 1 |
 | 30 | 信号 | xìn hào | signal | 2 |
 | 30 | 习惯 | xí guàn | habit; custom; usual practice | 2 |
 | 30 | 名单 | míng dān | list of names | 2 |
-| 30 | 公园 | gōng yuán | park (for public recreation) (CL:座) | 2 |
-| 30 | 鸟 | niǎo | bird; "bird" radical in Chinese characters (Kangxi radical 196); (intensifier) damned | 2 |
+| 30 | 公园 | gōng yuán | park (for public recreation) | 2 |
+| 30 | 鸟 | niǎo | bird | 2 |
 | 31 | 方向 | fāng xiàng | direction; orientation | 2 |
 | 31 | 高中 | gāo zhōng | senior high school (abbr. for 高级中学) | 2 |
-| 31 | 女士 | nǚ shì | lady; madam; Miss | 4 |
+| 31 | 女士 | nǚ shì | lady; Ms.; madam | 4 |
 | 31 | 妹 | mèi | younger sister | 1 |
-| 31 | 酒店 | jiǔ diàn | wine shop; pub (public house); hotel | 2 |
+| 31 | 酒店 | jiǔ diàn | hotel; wine shop; pub | 2 |
 | 31 | 饭店 | fàn diàn | restaurant; hotel | 1 |
 | 31 | 证据 | zhèng jù | evidence; proof; testimony | 3 |
 | 31 | 父母 | fù mǔ | father and mother; parents | 3 |
-| 31 | 节 | jié | joint; node; section; segment; solar term | 2 |
+| 31 | 节 | jié | festival; holiday; section; joint | 2 |
 | 31 | 事实 | shì shí | fact | 3 |
 | 31 | 老人 | lǎo rén | old man or woman; the elderly; one's aged parents or grandparents | 1 |
 | 32 | 任务 | rèn wu | mission; assignment | 3 |
 | 32 | 工人 | gōng rén | worker | 1 |
 | 32 | 好事 | hǎo shì | good action, deed, thing or work; charity; happy occasion | 2 |
 | 32 | 客人 | kè rén | visitor; guest; customer | 2 |
-| 32 | 爱情 | ài qíng | romance; love (romantic) (CL:份) | 2 |
-| 32 | 血 | xuè | blood (CL:滴); colloquial pr. [xie3] or [xue3] | 3 |
+| 32 | 爱情 | ài qíng | romance; love (romantic) | 2 |
+| 32 | 血 | xuè | blood | 3 |
 | 32 | 方式 | fāng shì | way; method | 3 |
 | 32 | 水果 | shuǐ guǒ | fruit | 1 |
 | 32 | 目的 | mù dì | purpose; aim | 2 |
@@ -541,16 +541,16 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 | 33 | 好人 | hǎo rén | good person; healthy person; person who tries not to offend anyone | 2 |
 | 33 | 记录 | jì lù | to record; record; notetaker | 3 |
 | 33 | 好处 | hǎo chu | benefit; advantage; gain; profit | 2 |
-| 33 | 海 | hǎi | ocean; sea; great number of people or things | 2 |
+| 33 | 海 | hǎi | sea; ocean | 2 |
 | 33 | 经理 | jīng lǐ | manager; director | 2 |
 | 33 | 作用 | zuò yòng | to act on; to affect; action; function; impact; result | 2 |
 | 33 | 队长 | duì zhǎng | captain; team leader | 2 |
 | 33 | 车站 | chē zhàn | rail station; bus stop | 1 |
-| 33 | 兄弟 | xiōng dì | brothers; younger brother; I, me | 4 |
+| 33 | 兄弟 | xiōng dì | brothers; younger brother; buddy; bro | 4 |
 | 33 | 杯子 | bēi zi | cup; glass | 1 |
 | 33 | 报纸 | bào zhǐ | newspaper; newsprint | 2 |
 | 33 | 颜色 | yán sè | color; countenance; appearance | 2 |
-| 33 | 墙 | qiáng | wall (CL:面,堵); (slang) to block (a website) | 2 |
+| 33 | 墙 | qiáng | wall | 2 |
 | 34 | 小组 | xiǎo zǔ | group | 2 |
 | 34 | 灯 | dēng | lamp; light; lantern | 2 |
 | 34 | 日期 | rì qī | date | 1 |
@@ -562,14 +562,14 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 | 34 | 条件 | tiáo jiàn | condition; circumstance; requirement; prerequisite; situation; state | 2 |
 | 34 | 报告 | bào gào | to inform; to report; to make known | 3 |
 | 34 | 司机 | sī jī | chauffeur; driver | 2 |
-| 35 | 机票 | jī piào | plane ticket; airline ticket 张) | 1 |
+| 35 | 机票 | jī piào | plane ticket; airline ticket | 1 |
 | 35 | 早饭 | zǎo fàn | breakfast | 1 |
 | 35 | 人类 | rén lèi | humanity; human race; mankind | 3 |
 | 35 | 建议 | jiàn yì | to propose; to suggest; proposal; suggestion | 3 |
 | 35 | 主人 | zhǔ rén | owner; host; master | 2 |
-| 35 | 表 | biǎo | exterior surface; family relationship via females; to show (one's opinion) | 2 |
+| 35 | 表 | biǎo | watch (timepiece); table; form; to show | 2 |
 | 35 | 线 | xiàn | thread; string; wire | 3 |
-| 35 | 光 | guāng | light; ray (CL:道); bright; shiny; only; merely | 3 |
+| 35 | 光 | guāng | light; bright; shiny; only; just | 3 |
 | 35 | 姑娘 | gū niang | girl; young woman; young lady | 3 |
 | 35 | 红色 | hóng sè | red (color); revolutionary | 2 |
 | 35 | 选手 | xuǎn shǒu | athlete; contestant | 3 |
@@ -580,22 +580,22 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 |---|---|---|---|---|
 | 1 | 不 | bù | no; not so; not; un- | 1 |
 | 1 | 就 | jiù | in that case; then; as soon as; immediately after; (same as 就是) merely; nothing else but | 1 |
-| 2 | 很 | hěn | very; quite; (also, often used before an adjective without… | 1 |
+| 2 | 很 | hěn | very; quite; (often just links a subject to an adjective) | 1 |
 | 3 | 都 | dōu | all; both; (used for emphasis) even; already | 1 |
 | 3 | 没 | méi | have not; not | 1 |
 | 3 | 也 | yě | also; too; even (X) | 1 |
 | 3 | 还 | hái | still; still in progress; still more | 1 |
 | 4 | 真 | zhēn | really; truly; indeed | 1 |
-| 5 | 别 | bié | to leave; to part (from); other; another; don't ...! | 1 |
-| 5 | 太 | tài | highest; greatest; too (much) | 1 |
+| 5 | 别 | bié | don't ...!; other; another; to leave; to part | 1 |
+| 5 | 太 | tài | too; too much; very; extremely | 1 |
 | 5 | 再 | zài | again; once more; further; beyond this point of time; (before an adjective) more | 1 |
 | 6 | 最 | zuì | to the highest degree; (the) most ...; (after 之) best or most extreme example | 1 |
 | 8 | 非常 | fēi cháng | very; really; unusual; extraordinary | 1 |
 | 9 | 只 | zhǐ | only; merely | 2 |
-| 10 | 正 | zhèng | straight; upright; proper | 1 |
+| 10 | 正 | zhèng | just (now); exactly; straight; upright; proper | 1 |
 | 10 | 已经 | yǐ jīng | already | 2 |
 | 10 | 先 | xiān | beforehand; first; at first; originally; for the time being; for now | 1 |
-| 11 | 才 | cái | ability; talent; sb of a certain type; a capable individual | 2 |
+| 11 | 才 | cái | only then; not until; just now; only (a small amount) | 2 |
 | 11 | 又 | yòu | (once) again; also; both... and... | 2 |
 | 12 | 马上 | mǎ shàng | at once; right away; immediately | 1 |
 | 12 | 更 | gèng | more; even more; further | 2 |
@@ -605,23 +605,23 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 | 13 | 不要 | bù yào | don't!; must not | 2 |
 | 14 | 一定 | yī dìng | surely; certainly; fixed; settled; a certain ...; a given ... | 2 |
 | 14 | 必须 | bì xū | must; to have to | 2 |
-| 14 | 真的 | zhēn de | really; truly; real; true; (math.) proper | 1 |
+| 14 | 真的 | zhēn de | really; truly; real; true | 1 |
 | 16 | 不用 | bù yòng | need not | 1 |
-| 17 | 刚 | gāng | exactly; precisely; barely; only just; just; only a short while ago | 2 |
-| 17 | 当然 | dāng rán | only natural; as it should be; certainly | 3 |
+| 17 | 刚 | gāng | just; only a moment ago; barely; exactly | 2 |
+| 17 | 当然 | dāng rán | of course; certainly; only natural | 3 |
 | 17 | 永远 | yǒng yuǎn | forever; eternal | 2 |
 | 18 | 只是 | zhǐ shì | merely; only; simply; but; however | 3 |
 | 18 | 一边 | yī biān | one side; either side; on the one hand | 1 |
 | 18 | 有时 | yǒu shí | sometimes; now and then | 1 |
 | 19 | 有时候 | yǒu shí hou | sometimes | 1 |
-| 19 | 并 | bìng | and; furthermore; also | 3 |
+| 19 | 并 | bìng | and; also; (before a negative) actually not; to combine | 3 |
 | 19 | 全 | quán | all; whole; entire | 2 |
-| 19 | 挺 | tǐng | straight; erect; to stick out (a part of the body) | 2 |
+| 19 | 挺 | tǐng | quite; rather; straight; erect; to stick out | 2 |
 | 19 | 特别 | tè bié | unusual; special; very; especially; expressly; for a specific purpose | 2 |
-| 20 | 常 | cháng | always; ever; often | 1 |
+| 20 | 常 | cháng | often; always; ever | 1 |
 | 20 | 刚刚 | gāng gang | just recently; just a moment ago | 2 |
 | 22 | 重新 | chóng xīn | again; once more | 2 |
-| 23 | 越 | yuè | to exceed; to climb over; to surpass | 2 |
+| 23 | 越 | yuè | the more ... (越…越…); to exceed; to climb over | 2 |
 | 24 | 根本 | gēn běn | fundamental; basic; root | 3 |
 | 24 | 到底 | dào dǐ | finally; in the end; when all is said and done | 3 |
 | 24 | 总 | zǒng | general; overall; to sum up; in every case; always | 3 |
@@ -665,14 +665,14 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 | 7 | 高兴 | gāo xìng | happy; glad; to like (doing sth); to feel like (doing sth) | 1 |
 | 8 | 小 | xiǎo | small; tiny; few | 1 |
 | 10 | 新 | xīn | new; newly; meso- (chemistry) | 1 |
-| 10 | 老 | lǎo | prefix used before the surname of a person or a numeral…; old (of people); venerable (person) | 1 |
+| 10 | 老 | lǎo | old; (friendly, before a surname) 老王 "old Wang"; always | 1 |
 | 11 | 重要 | zhòng yào | important; significant | 1 |
 | 13 | 坏 | huài | bad; spoiled; broken | 1 |
 | 13 | 高 | gāo | high; tall; above average | 1 |
 | 13 | 远 | yuǎn | far; distant; remote | 1 |
 | 13 | 少 | shǎo | few; less; to lack | 1 |
-| 13 | 热 | rè | to warm up; to heat up; hot (of weather) | 1 |
-| 14 | 不错 | bù cuò | correct; right; not bad | 2 |
+| 13 | 热 | rè | hot; to heat up; craze; fever | 1 |
+| 14 | 不错 | bù cuò | not bad; pretty good; correct; right | 2 |
 | 15 | 重 | zhòng | heavy; serious; to attach importance to | 1 |
 | 15 | 近 | jìn | near; close to; approximately | 2 |
 | 16 | 长 | cháng | long; length; strong point; forte | 2 |
@@ -682,7 +682,7 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 | 17 | 认真 | rèn zhēn | conscientious; earnest; serious | 1 |
 | 17 | 贵 | guì | expensive; highly valued; precious; noble; of high rank | 1 |
 | 17 | 便宜 | pián yi | cheap; inexpensive; a petty advantage; to let sb off lightly | 2 |
-| 18 | 差 | chà | different; wrong; mistaken; to fall short; to lack | 1 |
+| 18 | 差 | chà | bad; poor (quality); to lack; to fall short; wrong | 1 |
 | 18 | 慢 | màn | slow | 1 |
 | 18 | 白 | bái | white; in vain; free of charge | 1 |
 | 19 | 累 | lèi | tired; weary; to strain | 1 |
@@ -698,7 +698,7 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 | 23 | 黑 | hēi | black; dark; sinister | 2 |
 | 23 | 正常 | zhèng cháng | normal; regular | 2 |
 | 23 | 舒服 | shū fu | comfortable; feeling well | 2 |
-| 24 | 好看 | hǎo kàn | good-looking; nice-looking; good; in an embarrassing situation | 1 |
+| 24 | 好看 | hǎo kàn | good-looking; nice-looking; interesting (book, film) | 1 |
 | 24 | 自由 | zì yóu | freedom; liberty; free; unrestricted | 2 |
 | 24 | 好吃 | hǎo chī | tasty; delicious | 1 |
 | 25 | 年轻 | nián qīng | young | 2 |
@@ -709,7 +709,7 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 | 27 | 安静 | ān jìng | quiet; peaceful; calm | 2 |
 | 27 | 红 | hóng | red; popular; revolutionary | 2 |
 | 28 | 久 | jiǔ | (of a period of time) long | 3 |
-| 28 | 一般 | yī bān | same; ordinary; so-so | 2 |
+| 28 | 一般 | yī bān | ordinary; general; so-so; same | 2 |
 | 29 | 亲爱 | qīn ài | dear; beloved; darling | 4 |
 | 29 | 成功 | chéng gōng | to succeed; success; successful; fruitful | 3 |
 | 29 | 合适 | hé shì | suitable; fitting | 2 |
@@ -728,7 +728,7 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 | 33 | 甜 | tián | sweet; (fig.) pleasant; endearing | 3 |
 | 34 | 有用 | yǒu yòng | useful | 1 |
 | 34 | 完美 | wán měi | perfect | 3 |
-| 34 | 蓝 | lán | blue; indigo plant | 2 |
+| 34 | 蓝 | lán | blue | 2 |
 | 34 | 难过 | nán guò | to feel sad; to feel unwell; (of life) to be difficult | 2 |
 
 ## Pronouns (60)
@@ -764,7 +764,7 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 | 11 | 那么 | nà me | like that; in that way; (before a number) ... or so; about ...; then; in that case | 2 |
 | 11 | 别人 | bié ren | other people; others | 1 |
 | 11 | 多少 | duō shao | how much?; how many?; what number? | 1 |
-| 12 | 本 | běn | root; stem; origin; source; one's own; this | 1 |
+| 12 | 本 | běn | (measure word for books); root; origin; this; one’s own | 1 |
 | 12 | 那儿 | nà r | there | 1 |
 | 12 | 她们 | tā men | they; them (females) | 1 |
 | 12 | 有些 | yǒu xiē | some; somewhat; rather | 1 |
@@ -772,7 +772,7 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 | 13 | 那边 | nà bian | over there; yonder | 1 |
 | 14 | 别的 | bié de | else; other | 1 |
 | 14 | 那样 | nà yàng | that kind; that sort | 2 |
-| 14 | 大家 | dà jiā | everyone; influential family; great expert | 2 |
+| 14 | 大家 | dà jiā | everyone; great expert | 2 |
 | 15 | 这边 | zhè biān | this side; here | 1 |
 | 15 | 其他 | qí tā | other; (sth or sb) else; the rest | 2 |
 | 17 | 它们 | tā men | they; them | 2 |
@@ -782,7 +782,7 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 | 18 | 怎样 | zěn yàng | how; what kind | 2 |
 | 18 | 一切 | yī qiè | everything; every; all | 3 |
 | 20 | 怎么办 | zěn me bàn | what's to be done | 2 |
-| 20 | 咱们 | zán men | we or us (including both the speaker and the person(s)… | 2 |
+| 20 | 咱们 | zán men | we; us (including you) | 2 |
 | 21 | 任何 | rèn hé | any; whatever | 3 |
 | 23 | 其中 | qí zhōng | among; in; included among these | 2 |
 | 23 | 有的 | yǒu de | (there are) some (who are...); some (exist) | 1 |
@@ -801,37 +801,37 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 | Day | Word | Pinyin | Meaning | HSK |
 |---|---|---|---|---|
 | 3 | 和 | hé | (joining two nouns) and; together with; (math.) sum; to make peace | 1 |
-| 4 | 点 | diǎn | to touch briefly; to tap; to mark with a dot; to check off (on a list); to order (food etc); to select | 1 |
+| 4 | 点 | diǎn | o'clock; a little; a bit; to order (food); to tap | 1 |
 | 6 | 天 | tiān | day; sky; heaven | 1 |
-| 6 | 次 | cì | next in sequence; second; the second (day, time etc) | 1 |
+| 6 | 次 | cì | time (occurrence); next in order; second | 1 |
 | 7 | 们 | men | plural marker for pronouns | 1 |
-| 8 | 年 | nián | grain; harvest (old) | 1 |
+| 8 | 年 | nián | year | 1 |
 | 9 | 中文 | zhōng wén | Chinese language | 1 |
 | 10 | 一些 | yī xiē | some; a few | 1 |
 | 10 | 喝 | hē | to drink | 1 |
-| 11 | 岁 | suì | classifier for years (of age); year; year (of crop harvests) | 1 |
+| 11 | 岁 | suì | years old; year (of age) | 1 |
 | 12 | 晚 | wǎn | evening; night; late | 1 |
-| 16 | 子 | zǐ | son; child; seed | 1 |
+| 16 | 子 | zǐ | child; son; seed; (noun suffix in words like 桌子) | 1 |
 | 17 | 分钟 | fēn zhōng | minute | 2 |
-| 17 | 场 | chǎng | large place used for a specific purpose; stage; scene (of a play) | 2 |
+| 17 | 场 | chǎng | (measure word for games, films, shows); field; large place; scene | 2 |
 | 17 | 一会儿 | yī huì r | a moment; a while; in a moment | 1 |
 | 18 | 时 | shí | time; hour; (after a numeral) o'clock; hour(s); when; while | 3 |
-| 18 | 周 | zhōu | to make a circuit; to circle; circle | 2 |
+| 18 | 周 | zhōu | week; circle; cycle; all around | 2 |
 | 19 | 而 | ér | and; as well as; and so | 4 |
 | 19 | 几点 | jǐ diǎn | what time?; when? | – |
 | 23 | 者 | zhě | one who (is) ...; (after a noun) person involved in ...; -er | 3 |
-| 24 | 遍 | biàn | everywhere; all over; classifier for actions: one time | 2 |
-| 24 | 克 | kè | to be able to; to subdue; to restrain | 2 |
-| 25 | 道 | dào | road; path 条,股); way; reason; a skill; an art | 2 |
-| 25 | 一个 | yī ge | a; an; the whole | – |
-| 25 | 边 | biān | side; edge; margin | 2 |
+| 24 | 遍 | biàn | time (from start to finish); everywhere; all over | 2 |
+| 24 | 克 | kè | gram; to overcome; to be able to | 2 |
+| 25 | 道 | dào | (measure word for dishes, questions); road; path; way; reason | 2 |
+| 25 | 一个 | yī ge | one; a; an; the whole | – |
+| 25 | 边 | biān | side; edge; (边…边…) while; at the same time | 2 |
 | 27 | 夜 | yè | night | 2 |
 | 27 | 一下 | yī xià | (after a verb) a bit; a little; all at once; suddenly | – |
 | 27 | 微信 | wēi xìn | Weixin or WeChat; WeChat message; WeChat account | 4 |
 | 28 | 员 | yuán | person engaged in a certain field of activity; member; classifier for military generals | 3 |
-| 31 | 度 | dù | to pass; to spend (time); measure | 2 |
+| 31 | 度 | dù | degree; to spend (time); measure | 2 |
 | 33 | 性 | xìng | nature; character; property | 3 |
-| 33 | 层 | céng | to pile on top of one another; layer; stratum; floor (of a building); story | 2 |
+| 33 | 层 | céng | floor (of a building); story; layer; to pile up | 2 |
 | 34 | 步 | bù | a step; a pace; walk | 3 |
 
 ## Locations (29)
@@ -839,14 +839,14 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 | Day | Word | Pinyin | Meaning | HSK |
 |---|---|---|---|---|
 | 4 | 上 | shàng | up; upper; first (of multiple parts); to climb; to get onto | 1 |
-| 5 | 里 | lǐ | lining; interior; inside | 1 |
-| 8 | 中 | zhōng | within; among; middle; center; while (doing sth); during | 1 |
+| 5 | 里 | lǐ | inside; in; lining; interior | 1 |
+| 8 | 中 | zhōng | middle; center; within; among; while; during | 1 |
 | 9 | 前 | qián | front; forward; ahead | 1 |
 | 9 | 后 | hòu | back; behind; rear | 1 |
 | 10 | 最后 | zuì hòu | final; last; finally; in the end | 1 |
 | 15 | 外 | wài | outside; in addition; foreign | 1 |
-| 15 | 左 | zuǒ | left; the Left (politics); east | 1 |
-| 15 | 右 | yòu | right; right-hand side; (politics) right of center; (old) west | 1 |
+| 15 | 左 | zuǒ | left; (politics) the Left | 1 |
+| 15 | 右 | yòu | right; right-hand side | 1 |
 | 15 | 后面 | hòu mian | the back; the rear; behind; near the end; later; afterwards | 3 |
 | 15 | 前面 | qián miàn | ahead; in front; preceding | 3 |
 | 15 | 附近 | fù jìn | nearby; neighboring; (in the) vicinity (of); neighborhood | 4 |
@@ -859,7 +859,7 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 | 24 | 里面 | lǐ miàn | inside; interior | 3 |
 | 26 | 面前 | miàn qián | in front of; facing; (in the) presence (of) | 2 |
 | 26 | 左边 | zuǒ bian | left; the left side; to the left of | 1 |
-| 26 | 北 | běi | north; (classical) to be defeated | 1 |
+| 26 | 北 | běi | north | 1 |
 | 27 | 之前 | zhī qián | before; prior to; ago | 4 |
 | 28 | 右边 | yòu bian | right side; right, to the right | 1 |
 | 29 | 内 | nèi | inside; inner; internal | 3 |
@@ -872,32 +872,32 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 
 | Day | Word | Pinyin | Meaning | HSK |
 |---|---|---|---|---|
-| 3 | 个 | gè | (classifier used before a noun that has no specific…; individual | 1 |
-| 11 | 号 | hào | bugle; trumpet; signal; bugle call (e.g. 起床号); mark; sign | 1 |
+| 3 | 个 | gè | (general measure word); individual | 1 |
+| 11 | 号 | hào | number; day of the month; size | 1 |
 | 11 | 块 | kuài | lump; chunk; classifier for pieces of cloth, cake, soap etc; (coll.) classifier for money and currency units | 1 |
 | 13 | 杯 | bēi | cup; trophy cup; classifier for certain containers of liquids: glass, cup | 1 |
 | 14 | 件 | jiàn | item; component; classifier for events, things, clothes etc | 2 |
-| 14 | 间 | jiān | between; among; within a definite time or space | 1 |
-| 14 | 位 | wèi | position; location; place | 2 |
-| 15 | 口 | kǒu | mouth; classifier for things with mouths; classifier for bites or mouthfuls | 1 |
-| 16 | 条 | tiáo | strip; item; article | 2 |
-| 17 | 份 | fèn | classifier for gifts | 2 |
+| 14 | 间 | jiān | between; among; (measure word for rooms); within | 1 |
+| 14 | 位 | wèi | (polite measure word for people); position; place; digit | 2 |
+| 15 | 口 | kǒu | mouth; (measure word for family members); mouthful | 1 |
+| 16 | 条 | tiáo | (measure word for long thin things); strip; item; article | 2 |
+| 17 | 份 | fèn | (measure word for portions, copies, jobs); share; portion | 2 |
 | 17 | 名 | míng | name; noun (part of speech); place (e.g. among winners) | 2 |
 | 20 | 段 | duàn | paragraph; section; segment | 2 |
-| 20 | 种 | zhǒng | seed; species; kind | 3 |
+| 20 | 种 | zhǒng | kind; type; species; seed | 3 |
 | 21 | 辆 | liàng | classifier for vehicles | 2 |
-| 21 | 元 | yuán | currency unit (esp. Chinese yuan); first; original; basic; fundamental | 1 |
+| 21 | 元 | yuán | yuan (Chinese currency unit); first; original | 1 |
 | 21 | 句 | jù | sentence; clause; phrase | 2 |
 | 23 | 片 | piàn | thin piece; flake; a slice | 2 |
-| 23 | 张 | zhāng | to open up; to spread; sheet of paper | 3 |
-| 23 | 些 | xiē | classifier indicating a small amount or small number… | 4 |
-| 24 | 套 | tào | to cover; to encase; cover | 2 |
+| 23 | 张 | zhāng | (measure word for flat things: paper, tables); to open up; to spread; sheet | 3 |
+| 23 | 些 | xiē | some; a few | 4 |
+| 24 | 套 | tào | set; suit (measure word); to cover; cover | 2 |
 | 25 | 页 | yè | page; leaf | 1 |
-| 26 | 笔 | bǐ | writing brush; writing implement (pen, pencil etc) (CL:支,枝); brushstroke; stroke; style of writing; literary manner | 2 |
-| 26 | 座 | zuò | seat; base; stand; constellation | 2 |
-| 29 | 封 | fēng | to confer; to grant; to bestow a title | 2 |
-| 30 | 部 | bù | ministry; department; section | 3 |
-| 31 | 瓶 | píng | bottle; vase; pitcher | 2 |
+| 26 | 笔 | bǐ | pen; writing tool; stroke (of a character); sum (of money) | 2 |
+| 26 | 座 | zuò | (measure word for buildings, mountains); seat; stand | 2 |
+| 29 | 封 | fēng | (measure word for letters); to seal; to confer | 2 |
+| 30 | 部 | bù | part; section; department; ministry; (measure word for films, phones) | 3 |
+| 31 | 瓶 | píng | bottle; (measure word for bottles) | 2 |
 | 32 | 美元 | měi yuán | American dollar; US dollar | 3 |
 
 ## Numerals (25)
@@ -913,7 +913,7 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 | 14 | 第二 | dì èr | second; number two; next | 1 |
 | 14 | 五 | wǔ | five; 5 | 1 |
 | 14 | 半 | bàn | half; semi-; incomplete | 1 |
-| 15 | 二 | èr | two; 2; (Beijing dialect) stupid | 1 |
+| 15 | 二 | èr | two; 2 | 1 |
 | 16 | 六 | liù | six; 6 | 1 |
 | 16 | 十 | shí | ten; 10 | 1 |
 | 18 | 一半 | yī bàn | half | 1 |
@@ -927,7 +927,7 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 | 31 | 许多 | xǔ duō | many; a lot of; much | 2 |
 | 32 | 不少 | bù shǎo | many; quite a few | 2 |
 | 32 | 零 | líng | zero; nought; zero sign | 1 |
-| 33 | 俩 | liǎ | two; both; some | 4 |
+| 33 | 俩 | liǎ | two (people); both | 4 |
 | 34 | 千 | qiān | thousand | 2 |
 
 ## Time words (23)
@@ -938,10 +938,10 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 | 9 | 今天 | jīn tiān | today; the present time; now | 1 |
 | 9 | 明天 | míng tiān | tomorrow | 1 |
 | 12 | 晚上 | wǎn shang | evening; night; in the evening | 1 |
-| 14 | 分 | fēn | to divide; to separate; to distribute; to allocate; to distinguish (good and bad) | 1 |
+| 14 | 分 | fēn | minute; to divide; to share; point; cent | 1 |
 | 15 | 早上 | zǎo shang | early morning | 1 |
 | 15 | 昨天 | zuó tiān | yesterday | 1 |
-| 15 | 日 | rì | sun; day; day of the month | 1 |
+| 15 | 日 | rì | day; sun; day of the month | 1 |
 | 18 | 下午 | xià wǔ | afternoon; p.m. | 1 |
 | 19 | 下次 | xià cì | next time | 1 |
 | 19 | 周末 | zhōu mò | weekend | 2 |
@@ -962,17 +962,17 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 
 | Day | Word | Pinyin | Meaning | HSK |
 |---|---|---|---|---|
-| 1 | 在 | zài | to exist; to be alive; (of sb or sth) to be (located) at; (used before a verb to indicate an action in progress) | 1 |
+| 1 | 在 | zài | to be at; in; (before a verb) in the middle of doing; to exist | 1 |
 | 3 | 对 | duì | right; correct; towards; at; concerning; regarding | 1 |
-| 4 | 给 | gěi | to; for; for the benefit of | 1 |
-| 5 | 跟 | gēn | heel; to follow closely; to go with | 1 |
+| 4 | 给 | gěi | to give; for; to (someone); (passive marker) by | 1 |
+| 5 | 跟 | gēn | with; and; to follow; heel | 1 |
 | 6 | 从 | cóng | from; through; to follow; to obey | 1 |
 | 9 | 比 | bǐ | to compare; more {adj.} than {noun}; ratio | 1 |
 | 10 | 因为 | yīn wèi | because; owing to | 2 |
-| 10 | 把 | bǎ | to hold; to grasp; to hold a baby in position to help it urinate or defecate; handlebar | 3 |
+| 10 | 把 | bǎ | (moves the object before the verb); to hold; to grasp; handle | 3 |
 | 10 | 为 | wèi | because of; for; to | 2 |
-| 12 | 当 | dāng | ding dong (bell) | 2 |
-| 12 | 被 | bèi | quilt; to cover (with); used to indicate passive voice | 3 |
+| 12 | 当 | dāng | to act as; to serve as; when; during; ought to | 2 |
+| 12 | 被 | bèi | (passive marker) by; quilt; blanket; to cover | 3 |
 | 14 | 向 | xiàng | towards; to face; to turn towards | 2 |
 | 19 | 为了 | wèi le | for; for the purpose of | 3 |
 | 21 | 通过 | tōng guò | to pass through; to get through; to adopt (a resolution); to pass (legislation); to pass (a test) | 2 |
@@ -981,7 +981,7 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 | 30 | 经过 | jīng guò | to pass; to go through; process | 2 |
 | 31 | 除了 | chú le | apart from; besides; (used to introduce one of two habitual alternatives in… | 3 |
 | 31 | 关于 | guān yú | pertaining to; concerning; with regard to | 4 |
-| 35 | 按 | àn | to press; to push; to leave aside or shelve | 3 |
+| 35 | 按 | àn | to press; to push; according to | 3 |
 
 ## Conjunctions (17)
 
@@ -998,7 +998,7 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 | 15 | 或者 | huò zhě | or; possibly; maybe | 2 |
 | 16 | 可是 | kě shì | but; however; (used for emphasis) indeed | 2 |
 | 17 | 只要 | zhǐ yào | so long as; provided | 2 |
-| 20 | 或 | huò | maybe; perhaps; might | 2 |
+| 20 | 或 | huò | or; maybe; perhaps | 2 |
 | 22 | 虽然 | suī rán | although; even though | 2 |
 | 26 | 同时 | tóng shí | at the same time; simultaneously | 2 |
 | 28 | 只有 | zhǐ yǒu | only have ...; there is only ...; it is only if ... (that one can ...); it is only (someone) who ... | 3 |
@@ -1016,11 +1016,11 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 | 23 | 地上 | dì shang | on the ground; on the floor | 1 |
 | 25 | 身边 | shēn biān | at one's side; on hand | 2 |
 | 26 | 网上 | wǎng shàng | online | 1 |
-| 27 | 楼上 | lóu shàng | upstairs; (Internet slang) previous poster in a forum thread | 1 |
+| 27 | 楼上 | lóu shàng | upstairs | 1 |
 | 28 | 楼下 | lóu xià | downstairs | 1 |
 | 28 | 门口 | mén kǒu | doorway; gate | 1 |
 | 32 | 现场 | xiàn chǎng | the scene; (on) the spot; (at) the site | 3 |
-| 33 | 心里 | xīn li | chest; heart; mind | 2 |
+| 33 | 心里 | xīn li | in one’s heart; in one’s mind; chest | 2 |
 
 ## Verbal nouns (9)
 
@@ -1031,10 +1031,10 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 | 20 | 行动 | xíng dòng | operation; action; to move about | 2 |
 | 23 | 比赛 | bǐ sài | competition (sports etc); match; to compete | 3 |
 | 25 | 考试 | kǎo shì | to take an exam; exam | 1 |
-| 28 | 活动 | huó dòng | to exercise; to move about; shaky; unsteady; movable; flexible | 2 |
+| 28 | 活动 | huó dòng | activity; event; to exercise; to move about; movable | 2 |
 | 28 | 表演 | biǎo yǎn | play; show; performance | 3 |
 | 29 | 服务 | fú wù | to serve; service | 2 |
-| 32 | 运动 | yùn dòng | to move; to exercise; sports | 2 |
+| 32 | 运动 | yùn dòng | sports; exercise; to exercise; movement (political etc.) | 2 |
 
 ## Particles (8)
 
@@ -1042,12 +1042,12 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 |---|---|---|---|---|
 | 1 | 的 | de | of; ~'s (possessive particle); (used after an attribute when it modifies a noun); (used at the end of a declarative sentence for emphasis) | 1 |
 | 4 | 过 | guò | to cross; to go over; to pass (time) | 1 |
-| 4 | 着 | zhe | aspect particle indicating action in progress or ongoing… | 1 |
+| 4 | 着 | zhe | (ongoing action or state) -ing | 1 |
 | 8 | 得 | de | structural particle | 2 |
 | 8 | 一样 | yī yàng | same; like; equal to | 1 |
 | 10 | 地 | de | -ly; structural particle | 1 |
-| 19 | 所 | suǒ | actually; place; classifier for houses, small buildings, institutions etc | 3 |
-| 27 | 连 | lián | to link; to join; to connect | 3 |
+| 19 | 所 | suǒ | place; (measure word for houses, schools); that which (formal) | 3 |
+| 27 | 连 | lián | even (连…都); to link; to connect; in a row | 3 |
 
 ## Adverbial adjectives (8)
 
@@ -1068,7 +1068,7 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 |---|---|---|---|---|
 | 12 | 所有 | suǒ yǒu | all; to have; to possess | 2 |
 | 12 | 女 | nǚ | female; woman; daughter | 1 |
-| 14 | 男 | nán | male; baron, the lowest of the five ranks of nobility 五等爵位 | 1 |
+| 14 | 男 | nán | male; man | 1 |
 | 19 | 真正 | zhēn zhèng | genuine; real; really; indeed | 2 |
 | 25 | 南 | nán | south | 1 |
 | 27 | 同样 | tóng yàng | same; equal; similarly; also | 2 |
@@ -1105,7 +1105,7 @@ Mark anything to drop in `scripts/config/exclude.ts`.
 
 | Day | Word | Pinyin | Meaning | HSK |
 |---|---|---|---|---|
-| 20 | 毛 | máo | hair; feather; down | 1 |
+| 20 | 毛 | máo | hair; fur; feather; 10 cents (of a yuan) | 1 |
 
 ## Place names (1)
 

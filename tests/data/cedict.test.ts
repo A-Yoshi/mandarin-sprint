@@ -122,4 +122,31 @@ describe('pickEntry', () => {
       pickEntry(xing.get('行')!, { reading: 'xing2', hskReadings: ['hang2', 'xing2'] })?.pinyin,
     ).toBe('xing2');
   });
+
+  it('skips a variant spelling of the same word even when it has more senses', () => {
+    const nian = parseCedict(
+      '年 年 [nian2] /year/CL:個|个[ge4]/\n秊 年 [nian2] /grain/harvest (old)/variant of 年[nian2]/\n',
+    );
+    expect(pickEntry(nian.get('年')!)?.traditional).toBe('年');
+  });
+
+  it('keeps an entry that is a variant of a different character', () => {
+    const he = parseCedict('喝 喝 [he1] /to drink/variant of 嗬[he1]/\n喝 喝 [he4] /to shout/\n');
+    expect(pickEntry(he.get('喝')!)?.pinyin).toBe('he1');
+  });
+
+  it('skips sound words when an explicit reading matches several entries', () => {
+    const dang = parseCedict(
+      '噹 当 [dang1] /(onom.) dong/ding dong (bell)/\n當 当 [dang1] /to be/to act as/when/\n',
+    );
+    expect(pickEntry(dang.get('当')!, { reading: 'dang1' })?.traditional).toBe('當');
+  });
+});
+
+describe('inline measure words', () => {
+  it('moves "(CL:...)" out of the gloss and into measure words', () => {
+    const r = cleanGlosses(['person; people (CL:個|个[ge4],位[wei4],名[ming2])']);
+    expect(r.glosses).toEqual(['person; people']);
+    expect(r.measureWords).toEqual(['个', '位', '名']);
+  });
 });

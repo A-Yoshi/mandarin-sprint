@@ -70,7 +70,17 @@ export interface CleanGlosses {
 export function cleanGlosses(defs: string[], max = 3): CleanGlosses {
   const measureWords: string[] = [];
   const glosses: string[] = [];
-  for (const raw of defs) {
+  for (const def of defs) {
+    // An inline "(CL:...)" inside a sense holds measure words, not meaning.
+    let raw = def;
+    for (const cl of def.matchAll(/\s*\(CL:([^)]*)\)/g)) {
+      for (const m of cl[1]!.matchAll(/(?:[^,[|]+\|)?([^,[|]+)\[[^\]]*\]/g)) {
+        const mw = m[1]!.trim();
+        if (mw && !measureWords.includes(mw)) measureWords.push(mw);
+      }
+      raw = raw.replace(cl[0], '');
+    }
+    raw = raw.trim();
     if (raw.startsWith('CL:')) {
       for (const m of raw.slice(3).matchAll(/(?:[^,[|]+\|)?([^,[|]+)\[[^\]]*\]/g)) {
         const mw = m[1]!.trim();
@@ -139,19 +149,34 @@ export function pickEntry(entries: CedictEntry[], opts: PickOptions = {}): Cedic
   if (usable.length === 0) return null;
 
   if (opts.reading) {
-    const exact = usable.find((e) => normPinyin(e.pinyin) === normPinyin(opts.reading!));
-    if (exact) return exact;
+    const exact = usable.filter((e) => normPinyin(e.pinyin) === normPinyin(opts.reading!));
+    if (exact.length) return best(exact);
   }
   const hsk = (opts.hskReadings ?? []).map(normPinyin);
   const matches = hsk.length ? usable.filter((e) => hsk.includes(normPinyin(e.pinyin))) : [];
   const pool = matches.length ? matches : usable;
   if (opts.particle) {
-    const neutral = pool.find(isNeutral);
-    if (neutral) return neutral;
+    const neutral = pool.filter(isNeutral);
+    if (neutral.length) return best(neutral);
   }
-  // The reading with the most senses is usually the everyday one.
+  return best(pool);
+}
+
+/**
+ * Entries that point to another form (variant spellings such as 秊 for 年,
+ * sound words such as 噹 "ding dong" for 当) are never the everyday word.
+ */
+const VARIANT_OF = /variant of (?:[^\s[|]+\|)?([^\s[|]+)\[/i;
+const isSecondary = (e: CedictEntry) =>
+  /^\(onom\.\)/i.test(e.defs[0] ?? '') ||
+  e.defs.some((d) => VARIANT_OF.exec(d)?.[1] === e.simplified);
+
+/** Prefer main entries; among those, the reading with the most senses is usually the everyday one. */
+function best(pool: CedictEntry[]): CedictEntry {
   return [...pool].sort(
-    (a, b) => cleanGlosses(b.defs, 10).glosses.length - cleanGlosses(a.defs, 10).glosses.length,
+    (a, b) =>
+      Number(isSecondary(a)) - Number(isSecondary(b)) ||
+      cleanGlosses(b.defs, 10).glosses.length - cleanGlosses(a.defs, 10).glosses.length,
   )[0]!;
 }
 

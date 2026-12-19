@@ -267,3 +267,13 @@ Short entries: decision, why, alternatives.
   the meaning.
 - **Writing cards** are self-graded on paper until the stroke-order quizzes
   arrive in phase 7. Their FSRS state carries over.
+
+## Everyday meaning first
+
+The app shows a word's first gloss as its meaning, and CC-CEDICT orders senses
+roughly by history, not by how often they are used today. Rather than reorder
+by a heuristic, a short hand-written list (scripts/config/glosses.ts) gives the
+learner order for words where the dictionary's first sense misleads. It holds
+English only, so it isn't generated Chinese, but it is listed in
+docs/DATA_REPORT.md for review. The build refuses entries for words not in the
+list, so it can't drift from the frozen word list.

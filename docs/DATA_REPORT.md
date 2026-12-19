@@ -1,6 +1,6 @@
 # Data build report
 
-Built 2026-12-18.
+Built 2026-12-19.
 
 - Words: 1000 (811 are HSK 3.0 level 1–2)
 - Characters: 669, plus 285 component-only parts
@@ -124,6 +124,168 @@ The reading chosen for each (from scripts/config/readings.ts, part of speech, or
 - 俩 **liǎ** (also: liǎng)
 - 好处 **hǎo chu** (also: hǎo chǔ)
 - 精神 **jīng shén** (also: jīng shen)
+
+## Hand-ordered meanings (157)
+
+The dictionary lists these with an old or literal sense first, so scripts/config/glosses.ts puts the everyday meaning first. Worth a check.
+
+- 在 zài: to be at; in; (before a verb) in the middle of doing; to exist
+- 很 hěn: very; quite; (often just links a subject to an adjective)
+- 个 gè: (general measure word); individual
+- 给 gěi: to give; for; to (someone); (passive marker) by
+- 看 kàn: to look at; to see; to watch; to read; to visit
+- 着 zhe: (ongoing action or state) -ing
+- 点 diǎn: o'clock; a little; a bit; to order (food); to tap
+- 别 bié: don't ...!; other; another; to leave; to part
+- 太 tài: too; too much; very; extremely
+- 里 lǐ: inside; in; lining; interior
+- 跟 gēn: with; and; to follow; heel
+- 先生 xiān sheng: Mr.; sir; husband; teacher (old-fashioned)
+- 次 cì: time (occurrence); next in order; second
+- 干 gàn: to do; to work; main part; trunk
+- 话 huà: words; speech; language; dialect
+- 让 ràng: to let; to allow; to make (sb do sth); to yield
+- 叫 jiào: to be called (named); to call; to shout; to order
+- 东西 dōng xi: thing; stuff
+- 中 zhōng: middle; center; within; among; while; during
+- 打 dǎ: to hit; to strike; to play (ball games); to make (a call); to fight
+- 回 huí: to go back; to return; to reply; time (occurrence)
+- 钱 qián: money; coin
+- 行 xíng: OK; all right; capable; to walk; to go
+- 正 zhèng: just (now); exactly; straight; upright; proper
+- 老 lǎo: old; (friendly, before a surname) 老王 "old Wang"; always
+- 把 bǎ: (moves the object before the verb); to hold; to grasp; handle
+- 穿 chuān: to wear; to put on; to pass through; to pierce
+- 号 hào: number; day of the month; size
+- 才 cái: only then; not until; just now; only (a small amount)
+- 岁 suì: years old; year (of age)
+- 菜 cài: dish (of food); vegetable; (coll.) bad at; weak
+- 本 běn: (measure word for books); root; origin; this; one’s own
+- 站 zhàn: to stand; station; stop; to stop
+- 带 dài: to bring; to take along; to wear; to carry; belt; band
+- 当 dāng: to act as; to serve as; when; during; ought to
+- 花 huā: flower; to spend (money, time); pattern; fancy
+- 小姐 xiǎo jie: Miss; Ms.; young lady
+- 被 bèi: (passive marker) by; quilt; blanket; to cover
+- 热 rè: hot; to heat up; craze; fever
+- 意思 yì si: meaning; idea; opinion; fun; interest
+- 关 guān: to close; to shut; to turn off; mountain pass
+- 不错 bù cuò: not bad; pretty good; correct; right
+- 男 nán: male; man
+- 间 jiān: between; among; (measure word for rooms); within
+- 死 sǐ: to die; dead; extremely (…to death)
+- 大家 dà jiā: everyone; great expert
+- 分 fēn: minute; to divide; to share; point; cent
+- 真的 zhēn de: really; truly; real; true
+- 位 wèi: (polite measure word for people); position; place; digit
+- 二 èr: two; 2
+- 口 kǒu: mouth; (measure word for family members); mouthful
+- 日 rì: day; sun; day of the month
+- 左 zuǒ: left; (politics) the Left
+- 右 yòu: right; right-hand side
+- 子 zǐ: child; son; seed; (noun suffix in words like 桌子)
+- 成 chéng: to become; to turn into; to succeed; to finish
+- 条 tiáo: (measure word for long thin things); strip; item; article
+- 星期 xīng qī: week; day of the week
+- 包 bāo: bag; package; to wrap; to include
+- 楼 lóu: building (several floors); floor (of a building)
+- 场 chǎng: (measure word for games, films, shows); field; large place; scene
+- 刚 gāng: just; only a moment ago; barely; exactly
+- 当然 dāng rán: of course; certainly; only natural
+- 妹妹 mèi mei: younger sister
+- 份 fèn: (measure word for portions, copies, jobs); share; portion
+- 卖 mài: to sell
+- 差 chà: bad; poor (quality); to lack; to fall short; wrong
+- 周 zhōu: week; circle; cycle; all around
+- 队 duì: team; line (queue); squadron
+- 字 zì: character (written); word; letter; symbol
+- 所 suǒ: place; (measure word for houses, schools); that which (formal)
+- 并 bìng: and; also; (before a negative) actually not; to combine
+- 挺 tǐng: quite; rather; straight; erect; to stick out
+- 结果 jié guǒ: result; outcome; as a result; in the end
+- 班 bān: class (at school); shift (at work); team
+- 山 shān: mountain; hill
+- 或 huò: or; maybe; perhaps
+- 树 shù: tree
+- 毛 máo: hair; fur; feather; 10 cents (of a yuan)
+- 咱们 zán men: we; us (including you)
+- 常 cháng: often; always; ever
+- 酒 jiǔ: alcohol; liquor; wine
+- 发 fā: to send; to issue; to give out; to develop; to become
+- 种 zhǒng: kind; type; species; seed
+- 元 yuán: yuan (Chinese currency unit); first; original
+- 倒 dào: to pour; to turn upside down; contrary to expectations
+- 奶奶 nǎi nai: grandma (father’s mother)
+- 开车 kāi chē: to drive (a car)
+- 风 fēng: wind; style; custom; news
+- 饭 fàn: meal; cooked rice
+- 机场 jī chǎng: airport
+- 下来 xià lai: to come down; (after a verb) down; to continue; (completed action marker)
+- 装 zhuāng: to install; to load; to pretend; to pack; to dress up
+- 电 diàn: electricity; electric; lightning
+- 越 yuè: the more ... (越…越…); to exceed; to climb over
+- 张 zhāng: (measure word for flat things: paper, tables); to open up; to spread; sheet
+- 太太 tài tai: wife; Mrs.; married woman
+- 加油 jiā yóu: come on!; you can do it!; to refuel; to make an extra effort
+- 店 diàn: shop; store; inn
+- 些 xiē: some; a few
+- 感冒 gǎn mào: (common) cold; to catch a cold
+- 发烧 fā shāo: to have a fever
+- 遍 biàn: time (from start to finish); everywhere; all over
+- 克 kè: gram; to overcome; to be able to
+- 好看 hǎo kàn: good-looking; nice-looking; interesting (book, film)
+- 面 miàn: face; side; surface; noodles
+- 套 tào: set; suit (measure word); to cover; cover
+- 画 huà: to draw; to paint; picture; painting
+- 道 dào: (measure word for dishes, questions); road; path; way; reason
+- 一个 yī ge: one; a; an; the whole
+- 组 zǔ: group; to form; to organize
+- 猫 māo: cat
+- 卡 kǎ: card; to get stuck; to block; (coll.) slow; laggy
+- 边 biān: side; edge; (边…边…) while; at the same time
+- 词 cí: word; lyrics; statement
+- 赢 yíng: to win; to beat; to profit
+- 笔 bǐ: pen; writing tool; stroke (of a character); sum (of money)
+- 没事儿 méi shì r: it's nothing; never mind; to be free; to have nothing to do
+- 同学 tóng xué: classmate; fellow student; to study at the same school
+- 北 běi: north
+- 座 zuò: (measure word for buildings, mountains); seat; stand
+- 连 lián: even (连…都); to link; to connect; in a row
+- 米 mǐ: rice (uncooked); meter
+- 楼上 lóu shàng: upstairs
+- 鸡 jī: chicken; fowl
+- 在家 zài jiā: to be at home; (at work) to be in
+- 活动 huó dòng: activity; event; to exercise; to move about; movable
+- 马 mǎ: horse
+- 一般 yī bān: ordinary; general; so-so; same
+- 封 fēng: (measure word for letters); to seal; to confer
+- 奶 nǎi: milk; breast; to breastfeed
+- 宝贝 bǎo bèi: baby; darling; treasure
+- 广告 guǎng gào: advertisement; commercial; to advertise
+- 闻 wén: to smell; to hear; news
+- 推 tuī: to push; to put off; to postpone; to recommend
+- 鸟 niǎo: bird
+- 部 bù: part; section; department; ministry; (measure word for films, phones)
+- 女士 nǚ shì: lady; Ms.; madam
+- 酒店 jiǔ diàn: hotel; wine shop; pub
+- 饭店 fàn diàn: restaurant; hotel
+- 度 dù: degree; to spend (time); measure
+- 节 jié: festival; holiday; section; joint
+- 瓶 píng: bottle; (measure word for bottles)
+- 运动 yùn dòng: sports; exercise; to exercise; movement (political etc.)
+- 血 xuè: blood
+- 俩 liǎ: two (people); both
+- 心里 xīn li: in one’s heart; in one’s mind; chest
+- 海 hǎi: sea; ocean
+- 兄弟 xiōng dì: brothers; younger brother; buddy; bro
+- 层 céng: floor (of a building); story; layer; to pile up
+- 墙 qiáng: wall
+- 付 fù: to pay; to hand over; (measure word for pairs or sets)
+- 祝 zhù: to wish (someone well); to pray for
+- 蓝 lán: blue
+- 表 biǎo: watch (timepiece); table; form; to show
+- 光 guāng: light; bright; shiny; only; just
+- 按 àn: to press; to push; according to
 
 ## Words without a sentence (131)
 

@@ -10,6 +10,7 @@ import { suggestedDay } from '../src/data/plan';
 import type { Character, Mission, PinyinChart, Sentence, Word } from '../src/data/schema';
 import { EXCLUDE, EXCLUDE_POS } from './config/exclude';
 import { MISSIONS } from './config/missions';
+import { GLOSSES } from './config/glosses';
 import { READINGS } from './config/readings';
 import { cleanGlosses, isProperNoun, measureWordsOf, parseCedict, pickEntry } from './lib/cedict';
 import { directComponents, parseHanziDictionary } from './lib/hanzi';
@@ -192,7 +193,7 @@ const words: Word[] = order.map((w, i) => {
     pinyin: numberedToMarked(numbered.toLowerCase()),
     pinyinNumbered: syls.map((s) => `${s.base}${s.tone}`).join(' '),
     tones: syls.map((s) => s.tone as Tone),
-    glosses: cleanGlosses(entry.defs).glosses,
+    glosses: GLOSSES[w] ?? cleanGlosses(entry.defs).glosses,
     measureWords: measureWordsOf(cedict.get(w)!.filter((e) => !isProperNoun(e))),
     pos: c.freq?.pos ?? hsk.get(w)?.pos[0] ?? null,
     frequencyRank: c.freq?.rank ?? null,
@@ -437,6 +438,11 @@ for (const [name, ws] of [...groups.entries()].sort((a, b) => b[1].length - a[1]
 writeText(join(ROOT, 'docs/WORD_LIST.md'), list);
 
 const noSentence = words.filter((w) => w.sentenceIds.length === 0);
+const unknownGlosses = Object.keys(GLOSSES).filter((w) => !words.some((x) => x.simplified === w));
+if (unknownGlosses.length)
+  throw new Error(
+    `scripts/config/glosses.ts lists words not in the list: ${unknownGlosses.join(' ')}`,
+  );
 const polyphones = words.filter((w) => {
   const readings = new Set(
     (cedict.get(w.simplified) ?? [])
@@ -468,6 +474,12 @@ writeText(
         ].filter((p) => p !== w.pinyin);
         return `- ${w.simplified} **${w.pinyin}** (also: ${others.join(', ')})`;
       })
+      .join('\n') +
+    '\n\n' +
+    `## Hand-ordered meanings (${Object.keys(GLOSSES).length})\n\nThe dictionary lists these with an old or literal sense first, so scripts/config/glosses.ts puts the everyday meaning first. Worth a check.\n\n` +
+    words
+      .filter((w) => GLOSSES[w.simplified])
+      .map((w) => `- ${w.simplified} ${w.pinyin}: ${w.glosses.join('; ')}`)
       .join('\n') +
     '\n\n' +
     `## Words without a sentence (${noSentence.length})\n\nThese need a generated sentence (marked unreviewed) or will be taught on their own.\n\n` +
