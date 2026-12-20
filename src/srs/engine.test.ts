@@ -257,3 +257,20 @@ describe('forecast', () => {
     expect(f[2]!.unlocking).toBe(2);
   });
 });
+
+describe('paused card types', () => {
+  it('holds writing cards back from the queue and forecast without touching them', () => {
+    const log = new Log();
+    log.learn('w0001', at(1));
+    const s = log.state();
+    const opts = { now: at(6), dayEnd: dayEnd(6) };
+    const writing = (q: ReturnType<typeof buildQueue>) =>
+      ids(q).filter((id) => id.startsWith('writing:'));
+    expect(writing(buildQueue(s, opts))).not.toEqual([]);
+    const skipTypes = new Set(['writing'] as const);
+    expect(writing(buildQueue(s, { ...opts, skipTypes }))).toEqual([]);
+    expect(s.cards.get('writing:你')!.fsrs).toBeNull();
+    const unlocking = (f: ReturnType<typeof forecast>) => f.reduce((n, d) => n + d.unlocking, 0);
+    expect(unlocking(forecast(s, D0, 7, skipTypes))).toBeLessThan(unlocking(forecast(s, D0, 7)));
+  });
+});

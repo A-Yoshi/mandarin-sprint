@@ -7,6 +7,7 @@
 import { useMemo } from 'react';
 import { useDataset } from '../data/load';
 import { BOOTCAMP_DAYS, bootcampStatus } from '../srs/practice';
+import type { CardType } from '../srs/cards';
 import { buildDeck, type StudyDeck } from '../srs/deck';
 import { derive, type DerivedState } from '../srs/engine';
 import type { ProgressEvent } from '../srs/events';
@@ -49,6 +50,13 @@ export function latestState(deck: StudyDeck): DerivedState {
   return deriveFor(useProgress.getState().events, deck, useSettings.getState().targetRetention);
 }
 
+const WRITING_ONLY: ReadonlySet<CardType> = new Set(['writing']);
+
+/** Card types the learner's settings hold back right now. */
+export function skippedTypes(): ReadonlySet<CardType> | undefined {
+  return useSettings.getState().pauseWriting ? WRITING_ONLY : undefined;
+}
+
 /** End of the study day containing `now`. */
 export function dayEndFor(state: DerivedState, now: number): number {
   return dayStartMs(state.dayOf(now) + 1, localOffsetMinutes(now));
@@ -79,7 +87,8 @@ export interface Today {
 export function todayNumbers(state: DerivedState, now: number, perDay: number): Today {
   const today = state.dayOf(now);
   const jd = state.startDay === null ? 1 : journeyDay(today, state.startDay);
-  const opts = { now, dayEnd: dayEndFor(state, now) };
+  const skipTypes = skippedTypes();
+  const opts = { now, dayEnd: dayEndFor(state, now), skipTypes };
   const queue = buildQueue(state, opts);
   const due = dueCount(state, opts);
   const learnedToday = learnedOnDay(state, today);
@@ -103,7 +112,7 @@ export function todayNumbers(state: DerivedState, now: number, perDay: number): 
     listeningToday: queue.filter((i) => LISTENING_TYPES.has(i.card.spec.type)).length,
     newWords: newWordLimit({ journeyDay: jd, due, perDay, learnedToday }),
     learnedToday,
-    forecast: forecast(state, today),
+    forecast: forecast(state, today, 7, skipTypes),
     summary: summarize(state.effective, state.dayOf, today),
     bootcampDay: boot.complete ? null : Math.min(boot.unlockedThrough, BOOTCAMP_DAYS),
     leeches,

@@ -249,6 +249,18 @@ export function SettingsPage() {
           step={0.01}
           onChange={(v) => update({ targetRetention: v })}
         />
+        <Toggle
+          label="Pinyin on the front of cards"
+          hint="Shows pinyin under characters before you reveal the answer, so cards test meaning and sound while characters become familiar."
+          checked={s.pinyinOnFront}
+          onChange={(v) => update({ pinyinOnFront: v })}
+        />
+        <Toggle
+          label="Pause writing cards"
+          hint="Holds back character-writing cards. Nothing is deleted: turn this off and they come back where they left off."
+          checked={s.pauseWriting}
+          onChange={(v) => update({ pauseWriting: v })}
+        />
       </Card>
 
       <SpeakingSection />

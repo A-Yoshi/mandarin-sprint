@@ -21,6 +21,7 @@ export interface CardViewProps {
 /** One SRS card: the front, and the answer once revealed. Plays audio on its own where it helps. */
 export function CardView({ card, deck, revealed }: CardViewProps) {
   const showPinyin = useSettings((s) => s.showPinyin);
+  const pinyinOnFront = useSettings((s) => s.pinyinOnFront) && showPinyin;
   const text = cardAudio(card, deck);
   const autoplay = revealed ? !audioFirst(card) && card.spec.type !== 'writing' : audioFirst(card);
 
@@ -41,7 +42,9 @@ export function CardView({ card, deck, revealed }: CardViewProps) {
   const answer = (
     <div className={styles.answer}>
       {type !== 'recognition' && <Hanzi text={w.simplified} size="lg" />}
-      {showPinyin && <Pinyin text={w.pinyin} className={styles.bigPinyin} />}
+      {showPinyin && !(type === 'recognition' && pinyinOnFront) && (
+        <Pinyin text={w.pinyin} className={styles.bigPinyin} />
+      )}
       {type !== 'production' && <Glosses glosses={w.glosses} />}
       <WordMeta word={w} />
       <SpeakButton text={w.simplified} />
@@ -50,9 +53,14 @@ export function CardView({ card, deck, revealed }: CardViewProps) {
 
   return (
     <div className={styles.card}>
-      <p className={styles.eyebrow}>{CARD_PROMPTS[type]}</p>
+      <p className={styles.eyebrow}>
+        {type === 'recognition' && pinyinOnFront ? 'What does it mean?' : CARD_PROMPTS[type]}
+      </p>
       <div className={styles.face}>
         {type === 'recognition' && <Hanzi text={w.simplified} size="lg" />}
+        {type === 'recognition' && pinyinOnFront && (
+          <Pinyin text={w.pinyin} className={styles.bigPinyin} />
+        )}
         {type === 'listening' && <SpeakButton text={w.simplified} />}
         {type === 'production' && (
           <>
@@ -92,6 +100,7 @@ function SentenceCard({
   revealed: boolean;
 }) {
   const showPinyin = useSettings((s) => s.showPinyin);
+  const pinyinOnFront = useSettings((s) => s.pinyinOnFront);
   const forWords = (deck.sentenceFor.get(sentence.id) ?? [])
     .map((id) => deck.wordsById.get(id)?.simplified)
     .filter((s): s is string => !!s);
@@ -101,7 +110,7 @@ function SentenceCard({
       <div className={styles.face}>
         <SentenceView
           sentence={sentence}
-          showPinyin={revealed && showPinyin}
+          showPinyin={(revealed || pinyinOnFront) && showPinyin}
           highlight={revealed ? forWords : []}
         />
         <SpeakButton text={sentence.hanzi} />

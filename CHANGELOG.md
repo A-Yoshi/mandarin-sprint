@@ -4,6 +4,12 @@
 
 ### Added
 
+- **Pinyin on the front of cards** (Settings → Study plan, on by default):
+  word and sentence cards show pinyin before you reveal the answer, so early
+  reviews test meaning and sound while characters become familiar.
+- **Pause writing cards** (Settings → Study plan, on by default): writing
+  cards are held back from sessions and the forecast. Nothing is deleted;
+  turning it off brings them back with their progress.
 - **Phase 6: listening, shadowing and speaking.**
   - **Listening mode** (Practice → Listening): up to 15 learned sentences
     with the text hidden. Reveal pinyin, then characters, then English, and

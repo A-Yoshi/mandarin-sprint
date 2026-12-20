@@ -347,3 +347,11 @@ Recording starts when speech synthesis reports the end of the sentence, and
 stops after 1.2 s of silence (pauses at commas are shorter than that) or a
 time limit based on the sentence's length. Each take opens and closes the
 microphone, so it is never left on between sentences.
+
+## Characters are recognised first, written later
+
+Speaking and reading are the goals; handwriting is the costliest skill and the
+least needed early on (typing uses pinyin). So by default cards show pinyin on
+the front and writing cards are paused. Both are settings, not deletions:
+paused cards are only filtered out of the queue and forecast, so turning the
+setting off brings them back with their history intact.

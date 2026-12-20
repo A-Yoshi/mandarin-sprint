@@ -5,6 +5,7 @@
  */
 import type { CardRecord, DerivedState } from './engine';
 import { isNew, siblingBuried } from './engine';
+import type { CardType } from './cards';
 import { CardState } from './scheduler';
 
 /** Learning cards due within this window can be shown early, so a session doesn't stall. */
@@ -31,11 +32,19 @@ export interface QueueOptions {
   now: number;
   /** End of the current study day (ms). Review cards due before it are due today. */
   dayEnd: number;
+  /** Card types held back by a setting (e.g. paused writing cards). */
+  skipTypes?: ReadonlySet<CardType>;
 }
 
-function eligible(state: DerivedState, card: CardRecord, today: number): boolean {
+function eligible(
+  state: DerivedState,
+  card: CardRecord,
+  today: number,
+  skipTypes?: ReadonlySet<CardType>,
+): boolean {
   return (
     !card.suspended &&
+    !skipTypes?.has(card.spec.type) &&
     card.buriedDay !== today &&
     card.spec.availableDay <= today &&
     !siblingBuried(state, card, today)
@@ -47,11 +56,14 @@ function eligible(state: DerivedState, card: CardRecord, today: number): boolean
  * in progress for that group today). Order: learning cards due now, then
  * reviews (most overdue first), then new cards in the order they became available.
  */
-export function buildQueue(state: DerivedState, { now, dayEnd }: QueueOptions): QueueItem[] {
+export function buildQueue(
+  state: DerivedState,
+  { now, dayEnd, skipTypes }: QueueOptions,
+): QueueItem[] {
   const today = state.dayOf(now);
   const items: QueueItem[] = [];
   for (const card of state.cards.values()) {
-    if (!eligible(state, card, today)) continue;
+    if (!eligible(state, card, today, skipTypes)) continue;
     const f = card.fsrs;
     if (isNew(card)) {
       items.push({ card, kind: 'new', due: card.spec.availableDay });
@@ -147,14 +159,19 @@ export interface ForecastDay {
  * Review forecast for the next `days` study days, from the cards that exist
  * now. It doesn't include words not yet learned, so later days are a floor.
  */
-export function forecast(state: DerivedState, today: number, days = 7): ForecastDay[] {
+export function forecast(
+  state: DerivedState,
+  today: number,
+  days = 7,
+  skipTypes?: ReadonlySet<CardType>,
+): ForecastDay[] {
   const out: ForecastDay[] = Array.from({ length: days }, (_, i) => ({
     day: today + i,
     reviews: 0,
     unlocking: 0,
   }));
   for (const card of state.cards.values()) {
-    if (card.suspended) continue;
+    if (card.suspended || skipTypes?.has(card.spec.type)) continue;
     if (isNew(card)) {
       const i = Math.max(0, card.spec.availableDay - today);
       if (card.spec.availableDay > today && i < days) out[i]!.unlocking++;

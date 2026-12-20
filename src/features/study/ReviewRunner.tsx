@@ -9,7 +9,7 @@ import { buildQueue, type QueueItem } from '../../srs/queue';
 import { formatInterval, pickNext, previewIntervals, type CardFilter } from '../../srs/session';
 import { useProgress } from '../../state/progress';
 import { useSettings } from '../../state/settings';
-import { dayEndFor, latestState } from '../../state/study';
+import { dayEndFor, latestState, skippedTypes } from '../../state/study';
 import { Button } from '../../ui/Button';
 import { Card } from '../../ui/Card';
 import { Kbd } from '../../ui/Kbd';
@@ -42,7 +42,8 @@ const RATINGS: { rating: Rating; label: string; variant: 'secondary' | 'primary'
 function nextItem(deck: StudyDeck, filter: CardFilter, avoid: string | null): QueueItem | null {
   const now = Date.now();
   const state = latestState(deck);
-  return pickNext(buildQueue(state, { now, dayEnd: dayEndFor(state, now) }), now, {
+  const opts = { now, dayEnd: dayEndFor(state, now), skipTypes: skippedTypes() };
+  return pickNext(buildQueue(state, opts), now, {
     avoid,
     filter,
   });

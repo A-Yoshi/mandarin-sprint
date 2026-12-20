@@ -29,6 +29,10 @@ export interface Settings {
   sessionMinutes: 15 | 30 | 45;
   /** Check speaking with the browser's speech recognition (sends audio to Apple/Google). */
   useRecognition: boolean;
+  /** Show pinyin on the front of word and sentence cards (training wheels for characters). */
+  pinyinOnFront: boolean;
+  /** Hold back character-writing cards until turned off. Nothing is deleted. */
+  pauseWriting: boolean;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -48,6 +52,8 @@ export const DEFAULT_SETTINGS: Settings = {
   knownLanguages: [],
   sessionMinutes: 30,
   useRecognition: false,
+  pinyinOnFront: true,
+  pauseWriting: true,
 };
 
 interface SettingsStore extends Settings {
@@ -90,6 +96,8 @@ export const useSettings = create<SettingsStore>()(
         knownLanguages: s.knownLanguages,
         sessionMinutes: s.sessionMinutes,
         useRecognition: s.useRecognition,
+        pinyinOnFront: s.pinyinOnFront,
+        pauseWriting: s.pauseWriting,
       }),
     },
   ),
