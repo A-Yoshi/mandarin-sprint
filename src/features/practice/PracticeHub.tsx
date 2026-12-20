@@ -29,6 +29,11 @@ const ITEMS = [
     title: 'Speaking',
     text: 'See a meaning, say the word out loud, then check it.',
   },
+  {
+    to: '/practice/characters',
+    title: 'Characters',
+    text: 'What each character is built from, its stroke order, and optional writing practice.',
+  },
   { to: '/practice/chart', title: 'Pinyin chart', text: 'Every syllable, every tone, with audio.' },
 ];
 

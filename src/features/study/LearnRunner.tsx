@@ -16,6 +16,7 @@ import { Kbd } from '../../ui/Kbd';
 import { Pinyin } from '../../ui/Pinyin';
 import { SpeakButton } from '../../ui/SpeakButton';
 import { posName } from './cardText';
+import { CharacterHooks } from '../characters/CharacterBreakdown';
 import { Glosses } from './Glosses';
 import { meaningOptions } from './learnCheck';
 import { SentenceCredit, SentenceView, UnreviewedBadge } from './SentenceView';
@@ -148,31 +149,7 @@ function LearnWord({
                 </p>
                 <SpeakButton text={word.simplified} />
               </div>
-              {chars.length > 0 && (
-                <ul className={styles.chars} aria-label="Characters">
-                  {chars.map((c) => (
-                    <li key={c.char}>
-                      <span className={styles.charGlyph} lang="zh-Hans">
-                        {c.char}
-                      </span>
-                      <span>
-                        <strong>{c.gloss || '—'}</strong>
-                        {c.components.length > 0 && (
-                          <span className={styles.meta}>
-                            {' '}
-                            · <span lang="zh-Hans">{c.components.join(' + ')}</span>
-                          </span>
-                        )}
-                        {c.hint && (
-                          <span className={styles.note} style={{ display: 'block' }}>
-                            {c.hint}
-                          </span>
-                        )}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              )}
+              <CharacterHooks chars={chars} charsByChar={deck.charsByChar} />
             </>
           )}
 

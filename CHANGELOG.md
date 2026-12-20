@@ -4,6 +4,22 @@
 
 ### Added
 
+- **Phase 7: characters.**
+  - **Memory hooks everywhere:** the new-word screen and every word card's
+    answer show each character's parts with their meanings (好 = 女 woman +
+    子 child) and its origin story. Sound-meaning characters say which part
+    gives the meaning and which gives the sound, and how close that sound
+    still is (妈: 女 for the meaning, 马 mǎ for the sound).
+  - **Characters page** (Practice → Characters): every character from your
+    learned words, plus the building blocks they're made of. Each character
+    has its own page: parts assembling into the whole, pinyin and audio,
+    stroke-order animation, an optional draw-it-yourself quiz (a hint after
+    two misses), the words you know with it, and the characters it's part of.
+  - **Writing cards** (still paused by default) now have the stroke quiz on
+    the front, a suggested rating from your slips, and the breakdown on the
+    back.
+  - Stroke-shaped parts get plain names (乛 "hook stroke", 丨 "vertical line")
+    instead of their dictionary glosses.
 - **Pinyin on the front of cards** (Settings → Study plan, on by default):
   word and sentence cards show pinyin before you reveal the answer, so early
   reviews test meaning and sound while characters become familiar.

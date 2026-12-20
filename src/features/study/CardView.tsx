@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { tts } from '../../audio/tts';
 import type { Sentence, Word } from '../../data/schema';
 import type { StudyDeck } from '../../srs/deck';
@@ -7,6 +7,8 @@ import { useSettings } from '../../state/settings';
 import { Hanzi } from '../../ui/Hanzi';
 import { Pinyin } from '../../ui/Pinyin';
 import { SpeakButton } from '../../ui/SpeakButton';
+import { CharacterAssembly, CharacterHooks } from '../characters/CharacterBreakdown';
+import { StrokeWriter, type StrokeWriterHandle } from '../characters/StrokeWriter';
 import { Glosses } from './Glosses';
 import { SentenceCredit, SentenceView, UnreviewedBadge } from './SentenceView';
 import styles from './study.module.css';
@@ -48,6 +50,12 @@ export function CardView({ card, deck, revealed }: CardViewProps) {
       {type !== 'production' && <Glosses glosses={w.glosses} />}
       <WordMeta word={w} />
       <SpeakButton text={w.simplified} />
+      <CharacterHooks
+        chars={w.characters
+          .map((ch) => deck.charsByChar.get(ch))
+          .filter((c): c is NonNullable<typeof c> => !!c)}
+        charsByChar={deck.charsByChar}
+      />
     </div>
   );
 
@@ -137,24 +145,46 @@ function WritingCard({
   revealed: boolean;
 }) {
   const c = deck.charsByChar.get(char);
+  const writer = useRef<StrokeWriterHandle>(null);
+  const [result, setResult] = useState<string | null>(null);
+  useEffect(() => {
+    if (revealed) writer.current?.reveal();
+  }, [revealed]);
   return (
     <div className={styles.card}>
       <p className={styles.eyebrow}>{CARD_PROMPTS.writing}</p>
       <div className={styles.face}>
         <p className={styles.prompt}>{c?.gloss || 'this character'}</p>
         {c && c.pinyin[0] && <Pinyin text={c.pinyin[0]} className={styles.bigPinyin} />}
-        {c?.strokeCount && <p className={styles.meta}>{c.strokeCount} strokes</p>}
+        <StrokeWriter
+          key={char}
+          ref={writer}
+          char={char}
+          size={200}
+          startQuiz
+          onQuizDone={(s) =>
+            setResult(
+              s.mistakes === 0
+                ? 'No slips: Good or Easy.'
+                : s.mistakes <= 2
+                  ? 'A couple of slips: Hard or Good.'
+                  : 'Several slips: Again or Hard.',
+            )
+          }
+        />
+        {!revealed && (
+          <p className={styles.meta}>
+            Draw it here or on paper{c?.strokeCount ? ` · ${c.strokeCount} strokes` : ''}
+          </p>
+        )}
+        {result && <p className={styles.note}>{result}</p>}
       </div>
-      {revealed && (
+      {revealed && c && (
         <div className={styles.answer}>
-          <Hanzi text={char} size="lg" />
-          {c && c.components.length > 0 && (
-            <p className={styles.meta}>
-              Parts: <span lang="zh-Hans">{c.components.join(' + ')}</span>
-            </p>
-          )}
-          {c?.hint && <p className={styles.note}>{c.hint}</p>}
-          <p className={styles.note}>Stroke-order quizzes arrive with the characters phase.</p>
+          <CharacterAssembly char={c} charsByChar={deck.charsByChar} />
+          <button type="button" className="link-button" onClick={() => writer.current?.animate()}>
+            Watch the strokes
+          </button>
         </div>
       )}
     </div>

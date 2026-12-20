@@ -6,10 +6,10 @@ a week-long pinyin and tones bootcamp, then ~33 new words a day taught inside
 short, useful sentences, with spaced repetition (FSRS), listening and
 shadowing, speaking practice, missions and reading.
 
-> Status: **phase 6**: daily sessions (new words in sentences, FSRS reviews,
+> Status: **phase 7**: daily sessions (new words in sentences, FSRS reviews,
 > listening cards, shadowing, tone drills), the 7-day pinyin & tones bootcamp,
-> a tone trainer with a live pitch contour, a pinyin chart, and listening,
-> shadowing and speaking practice.
+> a tone trainer with a live pitch contour, a pinyin chart, listening,
+> shadowing and speaking practice, and character breakdowns with stroke order.
 > See `CHANGELOG.md`.
 > Try the component playground at `/#/lab`.
 
@@ -85,6 +85,9 @@ reviews** and **Just listening** are quick modes.
 - Practice → **Speaking**: see a meaning, say the word, then check it by
   recording and comparing, or (if you turn it on) with the browser's speech
   recognition, which sends audio to Apple or Google.
+- Practice → **Characters**: each character's parts and origin, stroke-order
+  animation and an optional writing quiz. New words and card answers show the
+  same breakdown as a memory hook.
 - Keys: Space plays audio (Shift+Space slowly), Enter reveals, 1–4 rate
   (Again, Hard, Good, Easy), Z undoes the last rating, ? lists everything.
 

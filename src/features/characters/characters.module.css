@@ -1,0 +1,190 @@
+.writerWrap {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+}
+
+/* A light 米 grid behind the character, like practice paper. */
+.writer {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background:
+    linear-gradient(var(--border), var(--border)) center / 100% 1px no-repeat,
+    linear-gradient(var(--border), var(--border)) center / 1px 100% no-repeat,
+    var(--surface);
+  touch-action: none;
+}
+
+.writerStatus {
+  margin: 0;
+  min-height: 1.4em;
+  color: var(--text-dim);
+  font-size: var(--text-sm);
+}
+
+/* Parts slide together into the character. */
+.assembly {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+}
+
+.parts {
+  display: flex;
+  gap: var(--space-3);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.part {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  min-width: 72px;
+  padding: var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  animation: part-in 500ms ease-out both;
+}
+
+.part:nth-child(2) {
+  animation-delay: 120ms;
+}
+.part:nth-child(3) {
+  animation-delay: 240ms;
+}
+
+.partGlyph {
+  font-family: var(--font-han);
+  font-size: 34px;
+  line-height: 1.1;
+}
+
+.partGloss {
+  font-size: var(--text-sm);
+  color: var(--text-dim);
+  text-align: center;
+}
+
+.role {
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent, var(--tone-1));
+}
+
+.equals {
+  font-size: var(--text-lg);
+  color: var(--text-dim);
+  animation: part-in 400ms 380ms ease-out both;
+}
+
+.whole {
+  font-family: var(--font-han);
+  font-size: var(--hanzi-lg);
+  line-height: 1.1;
+  animation: whole-in 500ms 480ms ease-out both;
+}
+
+.story {
+  margin: 0;
+  max-width: 34ch;
+  text-align: center;
+}
+
+@keyframes part-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes whole-in {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+}
+
+/* Compact list of a word's characters (learn screen, card answers). */
+.hooks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  border-top: 1px solid var(--border);
+}
+
+.hooks li {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: var(--space-3);
+  align-items: start;
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+.hookGlyph {
+  font-family: var(--font-han);
+  font-size: 38px;
+  line-height: 1;
+  text-align: center;
+  color: inherit;
+  text-decoration: none;
+}
+
+.hookParts {
+  display: block;
+  font-size: var(--text-sm);
+  color: var(--text-dim);
+}
+
+.hookStory {
+  display: block;
+  font-size: var(--text-sm);
+  margin-top: 2px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+  gap: var(--space-2);
+}
+
+.tile {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: var(--space-2) var(--space-1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: inherit;
+  text-decoration: none;
+  min-height: var(--touch-min);
+}
+
+.tile:hover {
+  border-color: var(--border-strong);
+}
+
+.tileGlyph {
+  font-family: var(--font-han);
+  font-size: 30px;
+  line-height: 1.15;
+}
+
+.tileGloss {
+  font-size: var(--text-xs);
+  color: var(--text-dim);
+  max-width: 100%;
+  text-align: center;
+  line-height: 1.25;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}

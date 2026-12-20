@@ -355,3 +355,13 @@ least needed early on (typing uses pinyin). So by default cards show pinyin on
 the front and writing cards are paused. Both are settings, not deletions:
 paused cards are only filtered out of the queue and forecast, so turning the
 setting off brings them back with their history intact.
+
+## Character explanations come from the data, not invented stories
+
+Breakdowns use Make Me a Hanzi's decomposition and etymology only. For
+sound-meaning characters the stored hint is just the meaning part's gloss, so
+the app builds the line itself: which part gives the meaning, which gives the
+sound, and whether that sound still matches (same, tone differs, similar, or
+drifted), computed from the course's own pinyin. No new Chinese is generated.
+Components are shown before the whole character on every learn screen, which
+is how "components first" is taught without a separate lesson.

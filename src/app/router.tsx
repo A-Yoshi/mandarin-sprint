@@ -64,6 +64,20 @@ export const routes = [
           })),
       },
       {
+        path: 'practice/characters',
+        lazy: () =>
+          import('../features/characters/CharactersPage').then((m) => ({
+            Component: m.CharactersPage,
+          })),
+      },
+      {
+        path: 'practice/characters/:char',
+        lazy: () =>
+          import('../features/characters/CharactersPage').then((m) => ({
+            Component: m.CharacterDetailPage,
+          })),
+      },
+      {
         path: 'practice/chart',
         lazy: () =>
           import('../features/practice/PinyinChartPage').then((m) => ({
