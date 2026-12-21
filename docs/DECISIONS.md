@@ -415,3 +415,13 @@ phase adds a "Toward HSK" set:
   are in characters only.
 - Optional per learner: the set starts after the 30-day plan, or can be
   switched on in Settings.
+- Before it ships, the new words and sentences get the same checks as the
+  main list:
+  - `npm run data:check`: schema, word days, sentence sources, review list.
+  - `npm run data:audit`: each meaning against its Tatoeba translations.
+  - Readings cross-checked with pypinyin; polyphones and tone changes
+    (一, 不, 只, 长…) reviewed by hand.
+  - Meanings against a second dictionary source; a check that existing word
+    ids, order and saved progress are unchanged.
+  - Then unit tests, end-to-end and accessibility tests, and phone-size
+    screenshots.
