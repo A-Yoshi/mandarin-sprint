@@ -16,6 +16,9 @@
 
 ### Added
 
+- **Works offline.** Once opened, the app and the course data stay on your
+  device, so you can study with no connection. New versions still wait for
+  you to tap Reload; they never switch mid-session.
 - **Remembered words** on Today and Stats: words you recalled on a later day
   and haven't forgotten since. Three new achievements for 100, 250 and 500.
 

@@ -323,6 +323,7 @@ returns to the front (at most once a minute), and offers a Reload when it is
 newer. Reload re-fetches the page with the cache bypassed and opens it at a new
 `?v=` URL so the old copy can't come back. A service worker would add offline
 use but also the risk of a stale app that never updates, so it waits for later.
+_Phase 10 adds one; see "Offline, without a stale app" below._
 
 ## Listening answers feed the sentence card only when it's due
 
@@ -457,6 +458,34 @@ Again, a reason to rate generously, which makes FSRS schedule worse.
   minutes (15 min ≈ 5, 30 ≈ 10, 45 ≈ 15 a day). 33/day needs about two hours
   a day by week three. The new-words setting stays as the ceiling; Settings,
   Stats and the journey now show the pace the session length supports.
+
+## Offline, without a stale app (phase 10)
+
+A service worker (vite-plugin-pwa, generateSW) now keeps the app, the course
+data and the fonts and stroke files already used, so the home-screen app
+opens and studies with no connection. Progress stays in IndexedDB as before;
+the worker never reads or clears it.
+
+- **It never updates itself mid-session.** `registerType: 'prompt'`: a new
+  worker installs in the background and waits; the update banner appears (from
+  the worker or from `version.json`), and **Reload** tells the waiting worker to
+  take over, then loads the new page.
+- **No way to get stuck.** If Reload finds no waiting worker (it hasn't seen
+  the new build yet), it unregisters this app's worker and deletes only this
+  app's precache, so the reload comes from the network, and the next visit
+  installs the new worker. Only caches named `mandarin-sprint…` are touched,
+  since other projects can share the GitHub Pages origin.
+- **What's cached:** JS, CSS, HTML, icons and `data/*.json` (about 2.4 MB) are
+  precached by content hash, so the data always matches the app version. Font
+  subsets (hashed, so cache-first) and stroke files (stale-while-revalidate)
+  are cached as they're used. `version.json` is never cached.
+- **Not offline:** speech recognition may need a connection, depending on the
+  device. Text-to-speech uses the device's own voices.
+- e2e tests block service workers (they would answer requests tests count),
+  except `e2e/offline.spec.ts`, which goes offline after the first visit.
+- `npm audit` reports moderate issues in glob/minimatch pulled in by
+  workbox-build. They run only at build time on our own files, never in the
+  app.
 
 ## 2026-12-21: HSK bonus words (planned, after phase 10)
 

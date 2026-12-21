@@ -1,6 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './app/App';
+import { registerServiceWorker } from './app/updates';
 import '@fontsource-variable/inter/index.css';
 import '@fontsource-variable/newsreader/opsz.css';
 import '@fontsource/noto-serif-sc/500.css';
@@ -16,3 +17,5 @@ createRoot(root).render(
     <App />
   </StrictMode>,
 );
+
+void registerServiceWorker();

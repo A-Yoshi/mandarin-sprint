@@ -17,6 +17,9 @@ export default defineConfig({
   use: {
     baseURL: 'http://localhost:4173',
     trace: 'off',
+    // The offline service worker would answer requests that tests mock or
+    // count; only e2e/offline.spec.ts turns it on.
+    serviceWorkers: 'block',
   },
   projects: [
     {
