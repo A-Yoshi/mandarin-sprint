@@ -107,10 +107,46 @@ export const PinyinChartSchema = z.object({
   ),
 });
 
+/** A line of course Chinese written for a mission or reading passage. */
+export const AuthoredLineSchema = z.object({
+  hanzi: z.string().min(1),
+  /** Segmented tokens; "＿" is a slot for the learner's own name. */
+  tokens: z.array(z.string()).min(1),
+  /** Pinyin per token, tokens separated by " | " (as in sentences). */
+  pinyin: z.string().min(1),
+  english: z.string().min(1),
+  wordIds: z.array(z.string()),
+  /** "tatoeba" when the line exactly matches a real Tatoeba sentence. */
+  source: z.enum(['tatoeba', 'generated']),
+  reviewed: z.boolean(),
+  tatoeba: z.object({ id: z.number().int(), author: z.string() }).nullable(),
+});
+
+export const DialogueLineSchema = AuthoredLineSchema.extend({
+  /** The learner plays B. */
+  who: z.enum(['A', 'B']),
+});
+
 export const MissionSchema = z.object({
   id: z.string(),
   title: z.string(),
   unlockDay: z.number().int().positive(),
+  wordIds: z.array(z.string()).min(1),
+  /** Who the learner talks to ("a waiter"). */
+  partner: z.string().min(1),
+  dialogue: z.array(DialogueLineSchema).min(2),
+});
+
+export const PassageSchema = z.object({
+  id: z.string(),
+  title: z.string(),
+  unlockDay: z.number().int().positive(),
+  lines: z.array(AuthoredLineSchema).min(1),
+  /** English questions; the first option is right (the app shuffles them). */
+  questions: z.array(
+    z.object({ q: z.string().min(1), options: z.array(z.string().min(1)).length(3) }),
+  ),
+  /** Every word the passage uses. */
   wordIds: z.array(z.string()).min(1),
 });
 
@@ -135,4 +171,7 @@ export type Character = z.infer<typeof CharacterSchema>;
 export type Sentence = z.infer<typeof SentenceSchema>;
 export type PinyinChart = z.infer<typeof PinyinChartSchema>;
 export type Mission = z.infer<typeof MissionSchema>;
+export type AuthoredLine = z.infer<typeof AuthoredLineSchema>;
+export type DialogueLine = z.infer<typeof DialogueLineSchema>;
+export type Passage = z.infer<typeof PassageSchema>;
 export type DataMeta = z.infer<typeof MetaSchema>;

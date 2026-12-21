@@ -85,6 +85,26 @@ export const routes = [
           })),
       },
       {
+        path: 'missions',
+        lazy: () =>
+          import('../features/missions/MissionsPage').then((m) => ({ Component: m.MissionsPage })),
+      },
+      {
+        path: 'missions/:id',
+        lazy: () =>
+          import('../features/missions/MissionsPage').then((m) => ({ Component: m.MissionPage })),
+      },
+      {
+        path: 'reading',
+        lazy: () =>
+          import('../features/missions/ReadingPage').then((m) => ({ Component: m.ReadingPage })),
+      },
+      {
+        path: 'reading/:id',
+        lazy: () =>
+          import('../features/missions/ReadingPage').then((m) => ({ Component: m.PassagePage })),
+      },
+      {
         path: 'bootcamp',
         lazy: () =>
           import('../features/bootcamp/BootcampHome').then((m) => ({ Component: m.BootcampHome })),

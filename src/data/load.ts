@@ -3,13 +3,14 @@
  * Each file is fetched once and cached for the session.
  */
 import { useEffect, useState } from 'react';
-import type { Character, Mission, PinyinChart, Sentence, Word } from './schema';
+import type { Character, Mission, Passage, PinyinChart, Sentence, Word } from './schema';
 
 export interface Datasets {
   words: Word[];
   characters: Character[];
   sentences: Sentence[];
   missions: Mission[];
+  passages: Passage[];
   pinyin: PinyinChart;
 }
 

@@ -5,6 +5,16 @@ import styles from './practice.module.css';
 
 const ITEMS = [
   {
+    to: '/missions',
+    title: 'Missions',
+    text: 'Real-life conversations: hear them, then play your part out loud.',
+  },
+  {
+    to: '/reading',
+    title: 'Reading',
+    text: 'Short everyday texts using only words you know, with questions.',
+  },
+  {
     to: '/bootcamp',
     title: 'Pinyin & tones bootcamp',
     text: 'Week 1: sounds, tones and daily tests.',

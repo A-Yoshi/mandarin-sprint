@@ -39,8 +39,7 @@ export function BootcampCard() {
             Bootcamp complete ✓
           </h2>
           <p className={styles.dim}>
-            Daily word sessions arrive in the next update. Keep your tones sharp in the tone trainer
-            meanwhile.
+            Keep your tones sharp in the tone trainer, and try missions and reading as they open.
           </p>
           <div style={{ marginTop: 'var(--space-4)' }}>
             <ButtonLink to="/practice/tones">Tone trainer</ButtonLink>

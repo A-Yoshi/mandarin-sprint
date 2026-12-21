@@ -1,5 +1,12 @@
 /** Cross-file integrity rules for public/data. Pure: returns a list of problems. */
-import type { Character, Mission, Sentence, Word } from '../../src/data/schema';
+import type {
+  AuthoredLine,
+  Character,
+  Mission,
+  Passage,
+  Sentence,
+  Word,
+} from '../../src/data/schema';
 import { firstIndexOfDay } from '../../src/data/plan';
 
 export interface DataSet {
@@ -7,7 +14,10 @@ export interface DataSet {
   characters: Character[];
   sentences: Sentence[];
   missions: Mission[];
+  passages: Passage[];
   attribution: string;
+  /** docs/REVIEW_GENERATED.md: must list every generated line. */
+  reviewDoc: string;
   /** Characters that have stroke data available. */
   hasStrokes: (ch: string) => boolean;
 }
@@ -105,6 +115,47 @@ export function checkData(d: DataSet): string[] {
       else if (w.learnOrder >= cutoff)
         problems.push(`${m.id}: "${w.simplified}" is taught after unlock day ${m.unlockDay}`);
     }
+  }
+
+  // First cells of the review doc's tables (prettier pads them).
+  const listed = new Set(
+    d.reviewDoc.split('\n').map((r) => r.match(/^\|\s*([^|]*?)\s*\|/)?.[1] ?? ''),
+  );
+  // Course-written lines: only words taught by the unlock day, honest sources.
+  const checkLine = (where: string, day: number, l: AuthoredLine) => {
+    const label = `${where} (${l.hanzi})`;
+    if (l.tokens.join('') !== l.hanzi) problems.push(`${label}: tokens don't spell the line`);
+    if (l.pinyin.split(' | ').length !== l.tokens.length)
+      problems.push(`${label}: pinyin/token count mismatch`);
+    for (const id of l.wordIds) {
+      const w = wordById.get(id);
+      if (!w) problems.push(`${label}: unknown word ${id}`);
+      else if (w.day > day)
+        problems.push(`${label}: uses "${w.simplified}" (day ${w.day}) before day ${day}`);
+    }
+    if (l.source === 'tatoeba' && (!l.tatoeba || !l.reviewed))
+      problems.push(`${label}: Tatoeba line without attribution`);
+    if (l.source === 'generated') {
+      if (l.tatoeba || l.reviewed) problems.push(`${label}: generated line marked reviewed`);
+      if (!listed.has(l.hanzi))
+        problems.push(`${label}: generated line missing from docs/REVIEW_GENERATED.md`);
+    }
+  };
+  for (const m of d.missions) {
+    if (!m.dialogue.some((l) => l.who === 'B')) problems.push(`${m.id}: no lines for the learner`);
+    for (const l of m.dialogue) checkLine(m.id, m.unlockDay, l);
+  }
+  const passageIds = new Set<string>();
+  for (const p of d.passages) {
+    if (passageIds.has(p.id)) problems.push(`Duplicate passage id ${p.id}`);
+    passageIds.add(p.id);
+    for (const l of p.lines) checkLine(p.id, p.unlockDay, l);
+    const used = new Set(p.lines.flatMap((l) => l.wordIds));
+    if (used.size !== p.wordIds.length || p.wordIds.some((id) => !used.has(id)))
+      problems.push(`${p.id}: wordIds don't match its lines`);
+    for (const q of p.questions)
+      if (new Set(q.options).size !== q.options.length)
+        problems.push(`${p.id}: duplicate options in "${q.q}"`);
   }
 
   for (const text of REQUIRED_ATTRIBUTION)

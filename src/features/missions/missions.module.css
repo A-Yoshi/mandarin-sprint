@@ -1,0 +1,173 @@
+/* Missions and reading. */
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.itemLink {
+  color: inherit;
+  text-decoration: none;
+  display: block;
+}
+
+.itemHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-3);
+}
+
+.itemHead h2 {
+  font-size: var(--text-lg);
+  margin: 0;
+}
+
+.locked {
+  border-style: dashed;
+  box-shadow: none;
+}
+
+/* Dialogue as a conversation: the partner on the left, you on the right. */
+.chat {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.bubble {
+  max-width: min(92%, 34rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  padding: var(--space-2) var(--space-3);
+  display: grid;
+  gap: var(--space-1);
+}
+
+.bubbleA {
+  justify-self: start;
+}
+
+.bubbleB {
+  justify-self: end;
+  background: var(--surface-2);
+  border-color: var(--border-strong);
+}
+
+.bubbleActive {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+.who {
+  font-size: var(--text-xs);
+  color: var(--text-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.lineEnglish {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: var(--text-sm);
+}
+
+.slot {
+  color: var(--text-faint);
+}
+
+.tokenButton {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.tokenButton:hover {
+  background: var(--surface-2);
+}
+
+.tokenSelected {
+  background: var(--surface-2);
+  box-shadow: inset 0 -2px 0 var(--text);
+}
+
+.wordPanel {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  border-top: 1px solid var(--border);
+  padding-top: var(--space-3);
+}
+
+.passageLine {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.passageLine:last-child {
+  border-bottom: none;
+}
+
+.lineActive {
+  background: var(--surface-2);
+}
+
+.lineTools {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.segmented {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.segmented button {
+  font: inherit;
+  font-size: var(--text-sm);
+  padding: 4px 10px;
+  border: none;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.segmented button[aria-pressed='true'] {
+  background: var(--text);
+  color: var(--bg);
+}
+
+/* A word and the punctuation after it wrap together. */
+.group {
+  display: inline-flex;
+  align-items: flex-end;
+}
+
+/* Mission steps: four equal tabs. */
+.stepper {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.stepper button {
+  width: 100%;
+  height: 100%;
+}

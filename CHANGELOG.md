@@ -4,6 +4,30 @@
 
 ### Added
 
+- **Phase 8: missions and reading.**
+  - **Missions** (Practice → Missions, and on Today when one is ready): 11
+    everyday conversations, from introducing yourself to ordering food,
+    bubble tea, directions, shopping, plans, a taxi, the doctor, a classmate
+    and swapping contacts. Each opens once you've learned its words. Four
+    steps: key phrases; listen to the whole conversation (the partner gets a
+    second voice, or a higher pitch if your device has only one Mandarin
+    voice); role-play, where the app says the partner's lines and you say
+    yours (hints: pinyin, then characters, then audio; speech recognition
+    checks you if it's on); and a final run by ear with English prompts only.
+    ＿＿ is where you say your own name.
+  - **Reading** (Practice → Reading): 8 short everyday texts (a new friend,
+    milk tea, a little brother, the weekend, the commute, a cold, a
+    classmate, a birthday) that use only words you've learned. Tap any word
+    for its pinyin, meaning and audio; pinyin over all words, only words
+    learned in the last 7 days, or none; English on demand; "Read it to me"
+    highlights each sentence; two comprehension questions with shuffled
+    answers.
+  - All of this Chinese was written for the course, so it is marked
+    **Unreviewed** in the app and listed with pinyin and English in
+    `docs/REVIEW_GENERATED.md`. The build checks that every line uses only
+    words taught by its unlock day, credits any line that matches a real
+    Tatoeba sentence (11 do), and the readings were cross-checked with an
+    independent pinyin library.
 - **Phase 7: characters.**
   - **Memory hooks everywhere:** the new-word screen and every word card's
     answer show each character's parts with their meanings (好 = 女 woman +

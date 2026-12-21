@@ -1,0 +1,1611 @@
+[
+  {
+    "id": "p01-new-friend",
+    "title": "A new friend",
+    "unlockDay": 11,
+    "lines": [
+      {
+        "hanzi": "我有一个新朋友。",
+        "tokens": [
+          "我",
+          "有",
+          "一",
+          "个",
+          "新",
+          "朋友",
+          "。"
+        ],
+        "pinyin": "wǒ | yǒu | yī | gè | xīn | péng you | 。",
+        "english": "I have a new friend.",
+        "wordIds": [
+          "w0001",
+          "w0010",
+          "w0020",
+          "w0028",
+          "w0165",
+          "w0122"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "hanzi": "他在大学学习中文。",
+        "tokens": [
+          "他",
+          "在",
+          "大学",
+          "学习",
+          "中文",
+          "。"
+        ],
+        "pinyin": "tā | zài | dà xué | xué xí | zhōng wén | 。",
+        "english": "He studies Chinese at university.",
+        "wordIds": [
+          "w0007",
+          "w0006",
+          "w0150",
+          "w0152",
+          "w0156"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "hanzi": "他说中文很难，但是很有意思。",
+        "tokens": [
+          "他",
+          "说",
+          "中文",
+          "很",
+          "难",
+          "，",
+          "但是",
+          "很",
+          "有意思",
+          "。"
+        ],
+        "pinyin": "tā | shuō | zhōng wén | hěn | nán | ， | dàn shì | hěn | yǒu yì si | 。",
+        "english": "He says Chinese is hard, but very interesting.",
+        "wordIds": [
+          "w0007",
+          "w0017",
+          "w0156",
+          "w0021",
+          "w0148",
+          "w0170",
+          "w0154"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "hanzi": "我们有时间就一起吃东西、喝茶。",
+        "tokens": [
+          "我们",
+          "有",
+          "时间",
+          "就",
+          "一起",
+          "吃",
+          "东西",
+          "、",
+          "喝",
+          "茶",
+          "。"
+        ],
+        "pinyin": "wǒ men | yǒu | shí jiān | jiù | yī qǐ | chī | dōng xi | 、 | hē | chá | 。",
+        "english": "When we have time, we eat and drink tea together.",
+        "wordIds": [
+          "w0008",
+          "w0010",
+          "w0107",
+          "w0012",
+          "w0102",
+          "w0115",
+          "w0091",
+          "w0188",
+          "w0220"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "hanzi": "他很喜欢喝茶，我也喜欢。",
+        "tokens": [
+          "他",
+          "很",
+          "喜欢",
+          "喝",
+          "茶",
+          "，",
+          "我",
+          "也",
+          "喜欢",
+          "。"
+        ],
+        "pinyin": "tā | hěn | xǐ huan | hē | chá | ， | wǒ | yě | xǐ huan | 。",
+        "english": "He really likes tea, and so do I.",
+        "wordIds": [
+          "w0007",
+          "w0021",
+          "w0074",
+          "w0188",
+          "w0220",
+          "w0001",
+          "w0036"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      }
+    ],
+    "questions": [
+      {
+        "q": "What does the friend study?",
+        "options": [
+          "Chinese",
+          "Medicine",
+          "English"
+        ]
+      },
+      {
+        "q": "What do they drink together?",
+        "options": [
+          "Tea",
+          "Coffee",
+          "Milk tea"
+        ]
+      }
+    ],
+    "wordIds": [
+      "w0001",
+      "w0010",
+      "w0020",
+      "w0028",
+      "w0165",
+      "w0122",
+      "w0007",
+      "w0006",
+      "w0150",
+      "w0152",
+      "w0156",
+      "w0017",
+      "w0021",
+      "w0148",
+      "w0170",
+      "w0154",
+      "w0008",
+      "w0107",
+      "w0012",
+      "w0102",
+      "w0115",
+      "w0091",
+      "w0188",
+      "w0220",
+      "w0074",
+      "w0036"
+    ]
+  },
+  {
+    "id": "p02-milk-tea",
+    "title": "Milk tea",
+    "unlockDay": 14,
+    "lines": [
+      {
+        "hanzi": "我很喜欢喝奶茶。",
+        "tokens": [
+          "我",
+          "很",
+          "喜欢",
+          "喝",
+          "奶茶",
+          "。"
+        ],
+        "pinyin": "wǒ | hěn | xǐ huan | hē | nǎi chá | 。",
+        "english": "I really like milk tea.",
+        "wordIds": [
+          "w0001",
+          "w0021",
+          "w0074",
+          "w0188",
+          "w0288"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "hanzi": "我一天喝两杯！",
+        "tokens": [
+          "我",
+          "一",
+          "天",
+          "喝",
+          "两",
+          "杯",
+          "！"
+        ],
+        "pinyin": "wǒ | yī | tiān | hē | liǎng | bēi | ！",
+        "english": "I drink two cups a day!",
+        "wordIds": [
+          "w0001",
+          "w0020",
+          "w0069",
+          "w0188",
+          "w0095",
+          "w0258"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "hanzi": "我的朋友说奶茶有很多糖，不好。",
+        "tokens": [
+          "我",
+          "的",
+          "朋友",
+          "说",
+          "奶茶",
+          "有",
+          "很",
+          "多",
+          "糖",
+          "，",
+          "不",
+          "好",
+          "。"
+        ],
+        "pinyin": "wǒ | de | péng you | shuō | nǎi chá | yǒu | hěn | duō | táng | ， | bù | hǎo | 。",
+        "english": "My friend says milk tea has a lot of sugar and isn’t good for you.",
+        "wordIds": [
+          "w0001",
+          "w0000",
+          "w0122",
+          "w0017",
+          "w0288",
+          "w0010",
+          "w0021",
+          "w0063",
+          "w0286",
+          "w0005",
+          "w0009"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "hanzi": "所以我现在要半糖，少冰。",
+        "tokens": [
+          "所以",
+          "我",
+          "现在",
+          "要",
+          "半",
+          "糖",
+          "，",
+          "少",
+          "冰",
+          "。"
+        ],
+        "pinyin": "suǒ yǐ | wǒ | xiàn zài | yào | bàn | táng | ， | shǎo | bīng | 。",
+        "english": "So now I order half sugar and less ice.",
+        "wordIds": [
+          "w0201",
+          "w0001",
+          "w0049",
+          "w0015",
+          "w0315",
+          "w0286",
+          "w0283",
+          "w0287"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "hanzi": "我觉得半糖的也很好喝。",
+        "tokens": [
+          "我",
+          "觉得",
+          "半",
+          "糖",
+          "的",
+          "也",
+          "很",
+          "好",
+          "喝",
+          "。"
+        ],
+        "pinyin": "wǒ | jué de | bàn | táng | de | yě | hěn | hǎo | hē | 。",
+        "english": "I think half sugar tastes good too.",
+        "wordIds": [
+          "w0001",
+          "w0068",
+          "w0315",
+          "w0286",
+          "w0000",
+          "w0036",
+          "w0021",
+          "w0009",
+          "w0188"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      }
+    ],
+    "questions": [
+      {
+        "q": "How many cups does the writer drink a day?",
+        "options": [
+          "Two",
+          "One",
+          "Three"
+        ]
+      },
+      {
+        "q": "What does the friend say?",
+        "options": [
+          "It has a lot of sugar",
+          "It’s too expensive",
+          "It’s too cold"
+        ]
+      }
+    ],
+    "wordIds": [
+      "w0001",
+      "w0021",
+      "w0074",
+      "w0188",
+      "w0288",
+      "w0020",
+      "w0069",
+      "w0095",
+      "w0258",
+      "w0000",
+      "w0122",
+      "w0017",
+      "w0010",
+      "w0063",
+      "w0286",
+      "w0005",
+      "w0009",
+      "w0201",
+      "w0049",
+      "w0015",
+      "w0315",
+      "w0283",
+      "w0287",
+      "w0068",
+      "w0036"
+    ]
+  },
+  {
+    "id": "p03-little-brother",
+    "title": "My little brother",
+    "unlockDay": 17,
+    "lines": [
+      {
+        "hanzi": "我有一个弟弟，他六岁。",
+        "tokens": [
+          "我",
+          "有",
+          "一",
+          "个",
+          "弟弟",
+          "，",
+          "他",
+          "六",
+          "岁",
+          "。"
+        ],
+        "pinyin": "wǒ | yǒu | yī | gè | dì di | ， | tā | liù | suì | 。",
+        "english": "I have a little brother. He’s six.",
+        "wordIds": [
+          "w0001",
+          "w0010",
+          "w0020",
+          "w0028",
+          "w0395",
+          "w0007",
+          "w0361",
+          "w0206"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "hanzi": "他很爱笑。",
+        "tokens": [
+          "他",
+          "很",
+          "爱",
+          "笑",
+          "。"
+        ],
+        "pinyin": "tā | hěn | ài | xiào | 。",
+        "english": "He laughs a lot.",
+        "wordIds": [
+          "w0007",
+          "w0021",
+          "w0106",
+          "w0278"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "hanzi": "他喜欢狗，可是我们家没有狗。",
+        "tokens": [
+          "他",
+          "喜欢",
+          "狗",
+          "，",
+          "可是",
+          "我们",
+          "家",
+          "没有",
+          "狗",
+          "。"
+        ],
+        "pinyin": "tā | xǐ huan | gǒu | ， | kě shì | wǒ men | jiā | méi yǒu | gǒu | 。",
+        "english": "He likes dogs, but we don’t have a dog.",
+        "wordIds": [
+          "w0007",
+          "w0074",
+          "w0371",
+          "w0372",
+          "w0008",
+          "w0117",
+          "w0043"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "hanzi": "我妈妈说狗太大了，房子太小了。",
+        "tokens": [
+          "我",
+          "妈妈",
+          "说",
+          "狗",
+          "太",
+          "大",
+          "了",
+          "，",
+          "房子",
+          "太",
+          "小",
+          "了",
+          "。"
+        ],
+        "pinyin": "wǒ | mā ma | shuō | gǒu | tài | dà | le | ， | fáng zi | tài | xiǎo | le | 。",
+        "english": "My mom says dogs are too big and the house is too small.",
+        "wordIds": [
+          "w0001",
+          "w0123",
+          "w0017",
+          "w0371",
+          "w0054",
+          "w0075",
+          "w0004",
+          "w0249",
+          "w0098"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "hanzi": "弟弟听了很不高兴。",
+        "tokens": [
+          "弟弟",
+          "听",
+          "了",
+          "很",
+          "不",
+          "高兴",
+          "。"
+        ],
+        "pinyin": "dì di | tīng | le | hěn | bù | gāo xìng | 。",
+        "english": "My brother was very unhappy to hear that.",
+        "wordIds": [
+          "w0395",
+          "w0059",
+          "w0004",
+          "w0021",
+          "w0005",
+          "w0085"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      }
+    ],
+    "questions": [
+      {
+        "q": "How old is the brother?",
+        "options": [
+          "Six",
+          "Two",
+          "Ten"
+        ]
+      },
+      {
+        "q": "Why don’t they have a dog?",
+        "options": [
+          "The house is too small",
+          "Mom is afraid of dogs",
+          "Dogs are expensive"
+        ]
+      }
+    ],
+    "wordIds": [
+      "w0001",
+      "w0010",
+      "w0020",
+      "w0028",
+      "w0395",
+      "w0007",
+      "w0361",
+      "w0206",
+      "w0021",
+      "w0106",
+      "w0278",
+      "w0074",
+      "w0371",
+      "w0372",
+      "w0008",
+      "w0117",
+      "w0043",
+      "w0123",
+      "w0017",
+      "w0054",
+      "w0075",
+      "w0004",
+      "w0249",
+      "w0098",
+      "w0059",
+      "w0005",
+      "w0085"
+    ]
+  },
+  {
+    "id": "p04-weekend",
+    "title": "This weekend",
+    "unlockDay": 19,
+    "lines": [
+      {
+        "hanzi": "这个周末我有空。",
+        "tokens": [
+          "这个",
+          "周末",
+          "我",
+          "有空",
+          "。"
+        ],
+        "pinyin": "zhè ge | zhōu mò | wǒ | yǒu kòng | 。",
+        "english": "I’m free this weekend.",
+        "wordIds": [
+          "w0418",
+          "w0484",
+          "w0001",
+          "w0485"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "hanzi": "星期六我想跟朋友一起去看电影。",
+        "tokens": [
+          "星期",
+          "六",
+          "我",
+          "想",
+          "跟",
+          "朋友",
+          "一起",
+          "去",
+          "看",
+          "电影",
+          "。"
+        ],
+        "pinyin": "xīng qī | liù | wǒ | xiǎng | gēn | péng you | yī qǐ | qù | kàn | diàn yǐng | 。",
+        "english": "On Saturday I want to see a movie with a friend.",
+        "wordIds": [
+          "w0365",
+          "w0361",
+          "w0001",
+          "w0019",
+          "w0056",
+          "w0122",
+          "w0102",
+          "w0030",
+          "w0044",
+          "w0262"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "hanzi": "星期天我打算在家休息。",
+        "tokens": [
+          "星期",
+          "天",
+          "我",
+          "打算",
+          "在",
+          "家",
+          "休息",
+          "。"
+        ],
+        "pinyin": "xīng qī | tiān | wǒ | dǎ suàn | zài | jiā | xiū xi | 。",
+        "english": "On Sunday I plan to rest at home.",
+        "wordIds": [
+          "w0365",
+          "w0069",
+          "w0001",
+          "w0478",
+          "w0006",
+          "w0117",
+          "w0344"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "hanzi": "我还要给妈妈打电话。",
+        "tokens": [
+          "我",
+          "还",
+          "要",
+          "给",
+          "妈妈",
+          "打电话",
+          "。"
+        ],
+        "pinyin": "wǒ | hái | yào | gěi | mā ma | dǎ diàn huà | 。",
+        "english": "I also need to call my mom.",
+        "wordIds": [
+          "w0001",
+          "w0037",
+          "w0015",
+          "w0039",
+          "w0123",
+          "w0209"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "hanzi": "周末真好！",
+        "tokens": [
+          "周末",
+          "真",
+          "好",
+          "！"
+        ],
+        "pinyin": "zhōu mò | zhēn | hǎo | ！",
+        "english": "Weekends are great!",
+        "wordIds": [
+          "w0484",
+          "w0045",
+          "w0009"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      }
+    ],
+    "questions": [
+      {
+        "q": "What will the writer do on Saturday?",
+        "options": [
+          "See a movie with a friend",
+          "Rest at home",
+          "Call mom"
+        ]
+      },
+      {
+        "q": "Who will the writer call?",
+        "options": [
+          "Mom",
+          "A teacher",
+          "A classmate"
+        ]
+      }
+    ],
+    "wordIds": [
+      "w0418",
+      "w0484",
+      "w0001",
+      "w0485",
+      "w0365",
+      "w0361",
+      "w0019",
+      "w0056",
+      "w0122",
+      "w0102",
+      "w0030",
+      "w0044",
+      "w0262",
+      "w0069",
+      "w0478",
+      "w0006",
+      "w0117",
+      "w0344",
+      "w0037",
+      "w0015",
+      "w0039",
+      "w0123",
+      "w0209",
+      "w0045",
+      "w0009"
+    ]
+  },
+  {
+    "id": "p05-commute",
+    "title": "Getting to work",
+    "unlockDay": 21,
+    "lines": [
+      {
+        "hanzi": "我在一家公司上班。",
+        "tokens": [
+          "我",
+          "在",
+          "一",
+          "家",
+          "公司",
+          "上班",
+          "。"
+        ],
+        "pinyin": "wǒ | zài | yī | jiā | gōng sī | shàng bān | 。",
+        "english": "I work at a company.",
+        "wordIds": [
+          "w0001",
+          "w0006",
+          "w0020",
+          "w0117",
+          "w0407",
+          "w0489"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "hanzi": "公司离我家很远。",
+        "tokens": [
+          "公司",
+          "离",
+          "我",
+          "家",
+          "很",
+          "远",
+          "。"
+        ],
+        "pinyin": "gōng sī | lí | wǒ | jiā | hěn | yuǎn | 。",
+        "english": "The company is far from my home.",
+        "wordIds": [
+          "w0407",
+          "w0527",
+          "w0001",
+          "w0117",
+          "w0021",
+          "w0280"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "hanzi": "我早上坐地铁去上班，要一个多小时。",
+        "tokens": [
+          "我",
+          "早上",
+          "坐",
+          "地铁",
+          "去",
+          "上班",
+          "，",
+          "要",
+          "一",
+          "个",
+          "多",
+          "小时",
+          "。"
+        ],
+        "pinyin": "wǒ | zǎo shang | zuò | dì tiě | qù | shàng bān | ， | yào | yī | gè | duō | xiǎo shí | 。",
+        "english": "In the morning I take the subway to work. It takes over an hour.",
+        "wordIds": [
+          "w0001",
+          "w0327",
+          "w0186",
+          "w0354",
+          "w0030",
+          "w0489",
+          "w0015",
+          "w0020",
+          "w0028",
+          "w0063",
+          "w0200"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "hanzi": "有时候我开车，可是路上车太多了。",
+        "tokens": [
+          "有时候",
+          "我",
+          "开车",
+          "，",
+          "可是",
+          "路上",
+          "车",
+          "太",
+          "多",
+          "了",
+          "。"
+        ],
+        "pinyin": "yǒu shí hou | wǒ | kāi chē | ， | kě shì | lù shang | chē | tài | duō | le | 。",
+        "english": "Sometimes I drive, but there are too many cars on the road.",
+        "wordIds": [
+          "w0465",
+          "w0001",
+          "w0533",
+          "w0372",
+          "w0470",
+          "w0130",
+          "w0054",
+          "w0063",
+          "w0004"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "hanzi": "所以我觉得坐地铁最快。",
+        "tokens": [
+          "所以",
+          "我",
+          "觉得",
+          "坐",
+          "地铁",
+          "最",
+          "快",
+          "。"
+        ],
+        "pinyin": "suǒ yǐ | wǒ | jué de | zuò | dì tiě | zuì | kuài | 。",
+        "english": "So I think the subway is fastest.",
+        "wordIds": [
+          "w0201",
+          "w0001",
+          "w0068",
+          "w0186",
+          "w0354",
+          "w0073",
+          "w0061"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      }
+    ],
+    "questions": [
+      {
+        "q": "How does the writer usually get to work?",
+        "options": [
+          "By subway",
+          "By car",
+          "On foot"
+        ]
+      },
+      {
+        "q": "How long does it take?",
+        "options": [
+          "Over an hour",
+          "Half an hour",
+          "Ten minutes"
+        ]
+      }
+    ],
+    "wordIds": [
+      "w0001",
+      "w0006",
+      "w0020",
+      "w0117",
+      "w0407",
+      "w0489",
+      "w0527",
+      "w0021",
+      "w0280",
+      "w0327",
+      "w0186",
+      "w0354",
+      "w0030",
+      "w0015",
+      "w0028",
+      "w0063",
+      "w0200",
+      "w0465",
+      "w0533",
+      "w0372",
+      "w0470",
+      "w0130",
+      "w0054",
+      "w0004",
+      "w0201",
+      "w0068",
+      "w0073",
+      "w0061"
+    ]
+  },
+  {
+    "id": "p06-a-cold",
+    "title": "A cold",
+    "unlockDay": 23,
+    "lines": [
+      {
+        "hanzi": "昨天我感冒了。",
+        "tokens": [
+          "昨天",
+          "我",
+          "感冒",
+          "了",
+          "。"
+        ],
+        "pinyin": "zuó tiān | wǒ | gǎn mào | le | 。",
+        "english": "Yesterday I caught a cold.",
+        "wordIds": [
+          "w0335",
+          "w0001",
+          "w0617",
+          "w0004"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "hanzi": "头疼，还有一点发烧。",
+        "tokens": [
+          "头",
+          "疼",
+          "，",
+          "还有",
+          "一",
+          "点",
+          "发烧",
+          "。"
+        ],
+        "pinyin": "tóu | téng | ， | hái yǒu | yī | diǎn | fā shāo | 。",
+        "english": "I had a headache and a slight fever.",
+        "wordIds": [
+          "w0375",
+          "w0616",
+          "w0097",
+          "w0020",
+          "w0050",
+          "w0618"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "hanzi": "我没去上班，在家里休息。",
+        "tokens": [
+          "我",
+          "没",
+          "去",
+          "上班",
+          "，",
+          "在",
+          "家里",
+          "休息",
+          "。"
+        ],
+        "pinyin": "wǒ | méi | qù | shàng bān | ， | zài | jiā lǐ | xiū xi | 。",
+        "english": "I didn’t go to work; I rested at home.",
+        "wordIds": [
+          "w0001",
+          "w0031",
+          "w0030",
+          "w0489",
+          "w0006",
+          "w0334",
+          "w0344"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "hanzi": "妈妈给我做了饭。",
+        "tokens": [
+          "妈妈",
+          "给",
+          "我",
+          "做",
+          "了",
+          "饭",
+          "。"
+        ],
+        "pinyin": "mā ma | gěi | wǒ | zuò | le | fàn | 。",
+        "english": "My mom made food for me.",
+        "wordIds": [
+          "w0123",
+          "w0039",
+          "w0001",
+          "w0038",
+          "w0004",
+          "w0538"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "hanzi": "我喝了很多水，睡了一天。",
+        "tokens": [
+          "我",
+          "喝",
+          "了",
+          "很",
+          "多",
+          "水",
+          "，",
+          "睡",
+          "了",
+          "一",
+          "天",
+          "。"
+        ],
+        "pinyin": "wǒ | hē | le | hěn | duō | shuǐ | ， | shuì | le | yī | tiān | 。",
+        "english": "I drank lots of water and slept all day.",
+        "wordIds": [
+          "w0001",
+          "w0188",
+          "w0004",
+          "w0021",
+          "w0063",
+          "w0218",
+          "w0252",
+          "w0020",
+          "w0069"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "hanzi": "今天我觉得好多了。",
+        "tokens": [
+          "今天",
+          "我",
+          "觉得",
+          "好",
+          "多",
+          "了",
+          "。"
+        ],
+        "pinyin": "jīn tiān | wǒ | jué de | hǎo | duō | le | 。",
+        "english": "Today I feel much better.",
+        "wordIds": [
+          "w0127",
+          "w0001",
+          "w0068",
+          "w0009",
+          "w0063",
+          "w0004"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      }
+    ],
+    "questions": [
+      {
+        "q": "How did the writer feel yesterday?",
+        "options": [
+          "Headache and a slight fever",
+          "A sore leg",
+          "Very hungry"
+        ]
+      },
+      {
+        "q": "Who made food?",
+        "options": [
+          "Mom",
+          "A friend",
+          "The writer"
+        ]
+      }
+    ],
+    "wordIds": [
+      "w0335",
+      "w0001",
+      "w0617",
+      "w0004",
+      "w0375",
+      "w0616",
+      "w0097",
+      "w0020",
+      "w0050",
+      "w0618",
+      "w0031",
+      "w0030",
+      "w0489",
+      "w0006",
+      "w0334",
+      "w0344",
+      "w0123",
+      "w0039",
+      "w0038",
+      "w0538",
+      "w0188",
+      "w0021",
+      "w0063",
+      "w0218",
+      "w0252",
+      "w0069",
+      "w0127",
+      "w0068",
+      "w0009"
+    ]
+  },
+  {
+    "id": "p07-classmate",
+    "title": "My classmate",
+    "unlockDay": 26,
+    "lines": [
+      {
+        "hanzi": "我有一个同学，她是我的好朋友。",
+        "tokens": [
+          "我",
+          "有",
+          "一个",
+          "同学",
+          "，",
+          "她",
+          "是",
+          "我",
+          "的",
+          "好",
+          "朋友",
+          "。"
+        ],
+        "pinyin": "wǒ | yǒu | yī ge | tóng xué | ， | tā | shì | wǒ | de | hǎo | péng you | 。",
+        "english": "I have a classmate who is a good friend of mine.",
+        "wordIds": [
+          "w0001",
+          "w0010",
+          "w0659",
+          "w0702",
+          "w0018",
+          "w0003",
+          "w0000",
+          "w0009",
+          "w0122"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "hanzi": "我们住在一个宿舍。",
+        "tokens": [
+          "我们",
+          "住",
+          "在",
+          "一个",
+          "宿舍",
+          "。"
+        ],
+        "pinyin": "wǒ men | zhù | zài | yī ge | sù shè | 。",
+        "english": "We live in the same dorm.",
+        "wordIds": [
+          "w0008",
+          "w0147",
+          "w0006",
+          "w0659",
+          "w0684"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "hanzi": "她学习非常认真，作业总是写得很好。",
+        "tokens": [
+          "她",
+          "学习",
+          "非常",
+          "认真",
+          "，",
+          "作业",
+          "总是",
+          "写",
+          "得",
+          "很",
+          "好",
+          "。"
+        ],
+        "pinyin": "tā | xué xí | fēi cháng | rèn zhēn | ， | zuò yè | zǒng shì | xiě | de | hěn | hǎo | 。",
+        "english": "She studies very seriously, and her homework is always well done.",
+        "wordIds": [
+          "w0018",
+          "w0152",
+          "w0118",
+          "w0415",
+          "w0683",
+          "w0676",
+          "w0190",
+          "w0101",
+          "w0021",
+          "w0009"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "hanzi": "考试以前，我们经常一起学习。",
+        "tokens": [
+          "考试",
+          "以前",
+          "，",
+          "我们",
+          "经常",
+          "一起",
+          "学习",
+          "。"
+        ],
+        "pinyin": "kǎo shì | yǐ qián | ， | wǒ men | jīng cháng | yī qǐ | xué xí | 。",
+        "english": "Before exams, we often study together.",
+        "wordIds": [
+          "w0682",
+          "w0360",
+          "w0008",
+          "w0680",
+          "w0102",
+          "w0152"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "hanzi": "她说：“学习要努力，也要休息。”",
+        "tokens": [
+          "她",
+          "说",
+          "：",
+          "“",
+          "学习",
+          "要",
+          "努力",
+          "，",
+          "也",
+          "要",
+          "休息",
+          "。",
+          "”"
+        ],
+        "pinyin": "tā | shuō | ： | “ | xué xí | yào | nǔ lì | ， | yě | yào | xiū xi | 。 | ”",
+        "english": "She says: “Study hard, but rest too.”",
+        "wordIds": [
+          "w0018",
+          "w0017",
+          "w0152",
+          "w0015",
+          "w0513",
+          "w0036",
+          "w0344"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      }
+    ],
+    "questions": [
+      {
+        "q": "Where do they live?",
+        "options": [
+          "In the same dorm",
+          "Near the school",
+          "At home"
+        ]
+      },
+      {
+        "q": "What does the classmate say?",
+        "options": [
+          "Study hard, but rest too",
+          "Exams are easy",
+          "Homework isn’t important"
+        ]
+      }
+    ],
+    "wordIds": [
+      "w0001",
+      "w0010",
+      "w0659",
+      "w0702",
+      "w0018",
+      "w0003",
+      "w0000",
+      "w0009",
+      "w0122",
+      "w0008",
+      "w0147",
+      "w0006",
+      "w0684",
+      "w0152",
+      "w0118",
+      "w0415",
+      "w0683",
+      "w0676",
+      "w0190",
+      "w0101",
+      "w0021",
+      "w0682",
+      "w0360",
+      "w0680",
+      "w0102",
+      "w0017",
+      "w0015",
+      "w0513",
+      "w0036",
+      "w0344"
+    ]
+  },
+  {
+    "id": "p08-birthday",
+    "title": "A birthday dinner",
+    "unlockDay": 29,
+    "lines": [
+      {
+        "hanzi": "今天是我姐姐的生日。",
+        "tokens": [
+          "今天",
+          "是",
+          "我",
+          "姐姐",
+          "的",
+          "生日",
+          "。"
+        ],
+        "pinyin": "jīn tiān | shì | wǒ | jiě jie | de | shēng rì | 。",
+        "english": "Today is my older sister’s birthday.",
+        "wordIds": [
+          "w0127",
+          "w0003",
+          "w0001",
+          "w0445",
+          "w0000",
+          "w0368"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "hanzi": "晚上我们一家人在家吃晚饭。",
+        "tokens": [
+          "晚上",
+          "我们",
+          "一",
+          "家人",
+          "在家",
+          "吃",
+          "晚饭",
+          "。"
+        ],
+        "pinyin": "wǎn shang | wǒ men | yī | jiā rén | zài jiā | chī | wǎn fàn | 。",
+        "english": "In the evening our whole family has dinner at home.",
+        "wordIds": [
+          "w0229",
+          "w0008",
+          "w0020",
+          "w0433",
+          "w0745",
+          "w0115",
+          "w0567"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "hanzi": "妈妈做了很多菜，有鱼，有鸡，还有面。",
+        "tokens": [
+          "妈妈",
+          "做",
+          "了",
+          "很",
+          "多",
+          "菜",
+          "，",
+          "有",
+          "鱼",
+          "，",
+          "有",
+          "鸡",
+          "，",
+          "还有",
+          "面",
+          "。"
+        ],
+        "pinyin": "mā ma | zuò | le | hěn | duō | cài | ， | yǒu | yú | ， | yǒu | jī | ， | hái yǒu | miàn | 。",
+        "english": "Mom made lots of dishes: fish, chicken and noodles.",
+        "wordIds": [
+          "w0123",
+          "w0038",
+          "w0004",
+          "w0021",
+          "w0063",
+          "w0219",
+          "w0010",
+          "w0793",
+          "w0739",
+          "w0097",
+          "w0640"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "hanzi": "我给姐姐买了一个礼物。",
+        "tokens": [
+          "我",
+          "给",
+          "姐姐",
+          "买",
+          "了",
+          "一个",
+          "礼物",
+          "。"
+        ],
+        "pinyin": "wǒ | gěi | jiě jie | mǎi | le | yī ge | lǐ wù | 。",
+        "english": "I bought my sister a present.",
+        "wordIds": [
+          "w0001",
+          "w0039",
+          "w0445",
+          "w0176",
+          "w0004",
+          "w0659",
+          "w0632"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "hanzi": "她说：“谢谢！我非常喜欢！”",
+        "tokens": [
+          "她",
+          "说",
+          "：",
+          "“",
+          "谢谢",
+          "！",
+          "我",
+          "非常",
+          "喜欢",
+          "！",
+          "”"
+        ],
+        "pinyin": "tā | shuō | ： | “ | xiè xie | ！ | wǒ | fēi cháng | xǐ huan | ！ | ”",
+        "english": "She said: “Thank you! I love it!”",
+        "wordIds": [
+          "w0018",
+          "w0017",
+          "w0067",
+          "w0001",
+          "w0118",
+          "w0074"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "hanzi": "我们吃得很开心。",
+        "tokens": [
+          "我们",
+          "吃",
+          "得",
+          "很",
+          "开心",
+          "。"
+        ],
+        "pinyin": "wǒ men | chī | de | hěn | kāi xīn | 。",
+        "english": "We had a lovely meal.",
+        "wordIds": [
+          "w0008",
+          "w0115",
+          "w0101",
+          "w0021",
+          "w0522"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      }
+    ],
+    "questions": [
+      {
+        "q": "Whose birthday is it?",
+        "options": [
+          "The older sister’s",
+          "Mom’s",
+          "The writer’s"
+        ]
+      },
+      {
+        "q": "Where do they have dinner?",
+        "options": [
+          "At home",
+          "At a restaurant",
+          "At school"
+        ]
+      }
+    ],
+    "wordIds": [
+      "w0127",
+      "w0003",
+      "w0001",
+      "w0445",
+      "w0000",
+      "w0368",
+      "w0229",
+      "w0008",
+      "w0020",
+      "w0433",
+      "w0745",
+      "w0115",
+      "w0567",
+      "w0123",
+      "w0038",
+      "w0004",
+      "w0021",
+      "w0063",
+      "w0219",
+      "w0010",
+      "w0793",
+      "w0739",
+      "w0097",
+      "w0640",
+      "w0039",
+      "w0176",
+      "w0659",
+      "w0632",
+      "w0018",
+      "w0017",
+      "w0067",
+      "w0118",
+      "w0074",
+      "w0101",
+      "w0522"
+    ]
+  }
+]

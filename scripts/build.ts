@@ -1,14 +1,23 @@
 /**
  * Build public/data from data-raw. Run "npm run data:fetch" first.
  * Writes: words.json, characters.json, sentences.json, missions.json,
- * pinyin.json, meta.json, ATTRIBUTION.md, plus review docs in docs/.
+ * passages.json, pinyin.json, meta.json, ATTRIBUTION.md, plus review docs in docs/.
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { numberedToMarked, parseMarked, parseNumbered, type Tone } from '../src/lib/pinyin';
 import { suggestedDay } from '../src/data/plan';
-import type { Character, Mission, PinyinChart, Sentence, Word } from '../src/data/schema';
+import type {
+  AuthoredLine,
+  Character,
+  Mission,
+  Passage,
+  PinyinChart,
+  Sentence,
+  Word,
+} from '../src/data/schema';
 import { EXCLUDE, EXCLUDE_POS } from './config/exclude';
+import { DIALOGUES, PASSAGES } from './config/dialogues';
 import { MISSIONS } from './config/missions';
 import { CHAR_GLOSSES, GLOSSES, MEASURE_WORDS } from './config/glosses';
 import { READINGS } from './config/readings';
@@ -32,6 +41,7 @@ import {
 import { characterDays, orderWithMissions } from './lib/order';
 import { isHan, isSimplified, traditionalOnlyChars } from './lib/script';
 import { segment } from './lib/segment';
+import { SLOT, analyse, type WordInfo } from './lib/authored';
 import {
   exampleSentences,
   matchSentences,
@@ -316,13 +326,72 @@ const characters: Character[] = [...days.entries()]
     };
   });
 
-// ---------------------------------------------------------------- missions
-const missions: Mission[] = MISSIONS.map((m) => ({
-  id: m.id,
-  title: m.title,
-  unlockDay: m.unlockDay,
-  wordIds: m.words.map((w) => idOf.get(w)).filter((x): x is string => !!x),
-}));
+// ---------------------------------------------------------------- missions + passages
+// Lines written for the course. One that exactly matches a real Tatoeba
+// sentence is credited to it; the rest are "generated" and unreviewed.
+const wordInfo = new Map<string, WordInfo>(
+  words.map((w) => [
+    w.simplified,
+    { id: w.id, simplified: w.simplified, pinyin: w.pinyin, day: w.day },
+  ]),
+);
+const tatoebaByText = new Map<string, { id: number; author: string }>();
+for (const s of [...cmn.values()].sort((a, b) => a.id - b.id))
+  if (!tatoebaByText.has(s.text)) tatoebaByText.set(s.text, { id: s.id, author: s.author });
+const authoredProblems: string[] = [];
+const generatedLines: { where: string; line: AuthoredLine }[] = [];
+function authored(where: string, day: number, zh: string, en: string): AuthoredLine {
+  const a = analyse(zh, day, wordInfo);
+  for (const p of a.problems) authoredProblems.push(`${where}: ${zh}: ${p}`);
+  const match = tatoebaByText.get(zh) ?? null;
+  const line: AuthoredLine = {
+    hanzi: zh,
+    tokens: a.tokens,
+    pinyin: a.pinyin,
+    english: en,
+    wordIds: a.wordIds,
+    source: match ? 'tatoeba' : 'generated',
+    reviewed: !!match,
+    tatoeba: match,
+  };
+  if (!match) generatedLines.push({ where, line });
+  return line;
+}
+
+const missions: Mission[] = MISSIONS.map((m) => {
+  const d = DIALOGUES.find((x) => x.missionId === m.id);
+  if (!d) throw new Error(`No dialogue for mission ${m.id} in scripts/config/dialogues.ts`);
+  return {
+    id: m.id,
+    title: m.title,
+    unlockDay: m.unlockDay,
+    wordIds: m.words.map((w) => idOf.get(w)).filter((x): x is string => !!x),
+    partner: d.partner,
+    dialogue: d.lines.map((l) => ({
+      who: l.who,
+      ...authored(`${m.id} (${m.title})`, m.unlockDay, l.zh, l.en),
+    })),
+  };
+});
+for (const d of DIALOGUES)
+  if (!MISSIONS.some((m) => m.id === d.missionId))
+    throw new Error(`Dialogue for unknown mission ${d.missionId}`);
+
+const passages: Passage[] = PASSAGES.map((p) => {
+  const lines = p.lines.map((l) => authored(`${p.id} (${p.title})`, p.unlockDay, l.zh, l.en));
+  return {
+    id: p.id,
+    title: p.title,
+    unlockDay: p.unlockDay,
+    lines,
+    questions: p.questions.map((q) => ({ q: q.q, options: [...q.options] })),
+    wordIds: [...new Set(lines.flatMap((l) => l.wordIds))],
+  };
+});
+if (authoredProblems.length)
+  throw new Error(
+    `Dialogues/passages use words not taught by their day:\n  ${authoredProblems.join('\n  ')}`,
+  );
 
 // ---------------------------------------------------------------- pinyin chart
 const FINALS = [
@@ -400,6 +469,7 @@ writeJsonLines(join(OUT, 'words.json'), words);
 writeJsonLines(join(OUT, 'characters.json'), characters);
 writeJsonLines(join(OUT, 'sentences.json'), sentences);
 writeJson(join(OUT, 'missions.json'), missions);
+writeJson(join(OUT, 'passages.json'), passages);
 writeJson(join(OUT, 'pinyin.json'), pinyinChart);
 writeJson(join(OUT, 'meta.json'), {
   schemaVersion: 1,
@@ -411,6 +481,8 @@ writeJson(join(OUT, 'meta.json'), {
     sentences: sentences.length,
     wordsWithSentence: words.filter((w) => w.sentenceIds.length).length,
     missions: missions.length,
+    passages: passages.length,
+    generatedLines: generatedLines.length,
     syllables: syllableRows.length,
   },
   sources: manifest.map(({ id, url, license, commit, sha256, fetchedAt }) => ({
@@ -515,11 +587,28 @@ writeText(
     noSentence.map((w) => `${w.simplified}`).join(' ') +
     '\n',
 );
-if (!existsSync(join(ROOT, 'docs/REVIEW_GENERATED.md')))
-  writeText(
-    join(ROOT, 'docs/REVIEW_GENERATED.md'),
-    '# Generated Chinese text for review\n\nNo generated sentences yet. Every generated sentence, dialogue line and passage will be listed here with hanzi, pinyin and English until a native speaker approves it.\n',
-  );
+const pinyinText = (l: AuthoredLine) =>
+  l.pinyin
+    .split(' | ')
+    .filter((p, i) => p !== l.tokens[i] || p === SLOT)
+    .join(' ');
+writeText(
+  join(ROOT, 'docs/REVIEW_GENERATED.md'),
+  `# Generated Chinese text for review\n\nGenerated by \`npm run data:build\`. Every line of Chinese written for this course (not taken from Tatoeba) is listed here until a native speaker approves it. The app marks these lines "unreviewed".\n\n` +
+    `Each line uses only words taught by its unlock day; tokens and pinyin come from the word list. ＿ is a slot for the learner's name.\n\n` +
+    `${generatedLines.length} generated lines; ${missions.flatMap((m) => m.dialogue).length + passages.flatMap((p) => p.lines).length - generatedLines.length} lines exactly match a Tatoeba sentence and are credited to it.\n\n` +
+    [...new Set(generatedLines.map((g) => g.where))]
+      .map(
+        (where) =>
+          `## ${where}\n\n| Hanzi | Pinyin | English |\n|---|---|---|\n` +
+          generatedLines
+            .filter((g) => g.where === where)
+            .map((g) => `| ${g.line.hanzi} | ${pinyinText(g.line)} | ${g.line.english} |`)
+            .join('\n'),
+      )
+      .join('\n\n') +
+    '\n',
+);
 
 log(
   `Wrote ${words.length} words, ${characters.length} characters, ${sentences.length} sentences to public/data`,

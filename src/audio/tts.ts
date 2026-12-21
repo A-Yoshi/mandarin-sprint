@@ -97,6 +97,23 @@ export type SpeakResult = 'done' | 'cancelled' | 'error' | 'unsupported';
 
 export interface SpeakOptions {
   rate?: number;
+  /** Speak as a second person (a mission's partner): another voice, or a higher pitch. */
+  partner?: boolean;
+}
+
+/**
+ * A second speaker for dialogues: a different Mandarin voice if there is
+ * one, else the main voice at a higher pitch so the two still sound apart.
+ */
+export function partnerVoice<V extends VoiceLike>(
+  voices: readonly V[],
+  main: V | null,
+): { voice: V | null; pitch: number } {
+  // Mainland voices only: a Taiwan accent for one speaker would be confusing.
+  const other = mandarinVoices(voices).find(
+    (v) => v.voiceURI !== main?.voiceURI && scoreVoice(v) >= 100,
+  );
+  return other ? { voice: other, pitch: 1 } : { voice: main, pitch: 1.35 };
 }
 
 type Listener = (speaking: boolean) => void;
@@ -207,21 +224,24 @@ export class TtsEngine {
     const now = this.synth.getVoices();
     if (now.length) this.voices = now;
     else void this.loadVoices(); // for next time; speak now by language alone
-    const voice = pickVoice(this.voices, this.preferredVoiceURI);
-    return this.run(spokenText(text), voice, opts, gen);
+    const main = pickVoice(this.voices, this.preferredVoiceURI);
+    const { voice, pitch } = opts.partner
+      ? partnerVoice(this.voices, main)
+      : { voice: main, pitch: 1 };
+    return this.run(spokenText(text), voice, { ...opts, pitch }, gen);
   }
 
   private async run(
     text: string,
     voice: SpeechSynthesisVoice | null,
-    opts: SpeakOptions,
+    opts: SpeakOptions & { pitch: number },
     gen: number,
   ): Promise<SpeakResult> {
     const chunks = splitForSpeech(text);
     this.setSpeaking(true);
     try {
       for (const chunk of chunks) {
-        const result = await this.speakOne(chunk, voice, opts.rate ?? NORMAL_RATE, gen);
+        const result = await this.speakOne(chunk, voice, opts.rate ?? NORMAL_RATE, opts.pitch, gen);
         if (result !== 'done') return result;
       }
       return 'done';
@@ -234,6 +254,7 @@ export class TtsEngine {
     text: string,
     voice: SpeechSynthesisVoice | null,
     rate: number,
+    pitch: number,
     gen: number,
   ): Promise<SpeakResult> {
     const synth = this.synth!;
@@ -243,6 +264,7 @@ export class TtsEngine {
       u.lang = voice?.lang ?? 'zh-CN';
       if (voice) u.voice = voice;
       u.rate = rate;
+      if (pitch !== 1) u.pitch = pitch;
       u.volume = this.volume;
       u.onend = () => resolve(gen === this.generation ? 'done' : 'cancelled');
       u.onerror = (e) => {

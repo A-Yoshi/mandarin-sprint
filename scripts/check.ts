@@ -9,6 +9,7 @@ import {
   CharacterSchema,
   MetaSchema,
   MissionSchema,
+  PassageSchema,
   PinyinChartSchema,
   SentenceSchema,
   WordSchema,
@@ -37,19 +38,24 @@ const words = load('words.json', z.array(WordSchema));
 const characters = load('characters.json', z.array(CharacterSchema));
 const sentences = load('sentences.json', z.array(SentenceSchema));
 const missions = load('missions.json', z.array(MissionSchema));
+const passages = load('passages.json', z.array(PassageSchema));
 load('pinyin.json', PinyinChartSchema);
 const meta = load('meta.json', MetaSchema);
 const attributionPath = join(OUT, 'ATTRIBUTION.md');
 const attribution = existsSync(attributionPath) ? readFileSync(attributionPath, 'utf8') : '';
+const reviewPath = join(OUT, '../../docs/REVIEW_GENERATED.md');
+const reviewDoc = existsSync(reviewPath) ? readFileSync(reviewPath, 'utf8') : '';
 
-if (words && characters && sentences && missions) {
+if (words && characters && sentences && missions && passages) {
   problems.push(
     ...checkData({
       words,
       characters,
       sentences,
       missions,
+      passages,
       attribution,
+      reviewDoc,
       hasStrokes: (ch) => existsSync(strokeFile(ch)),
     }),
   );
@@ -65,5 +71,5 @@ if (problems.length) {
 const generated = sentences.filter((s) => s.source === 'generated');
 console.log(
   `✓ public/data is valid: ${words.length} words, ${characters.length} characters, ${sentences.length} sentences ` +
-    `(${generated.length} generated, ${generated.filter((s) => !s.reviewed).length} unreviewed), ${missions.length} missions`,
+    `(${generated.length} generated, ${generated.filter((s) => !s.reviewed).length} unreviewed), ${missions.length} missions, ${passages.length} passages`,
 );

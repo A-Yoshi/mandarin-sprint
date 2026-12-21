@@ -1,6 +1,6 @@
 # Data build report
 
-Built 2026-12-19.
+Built 2026-12-21.
 
 - Words: 1000 (811 are HSK 3.0 level 1–2)
 - Characters: 669, plus 285 component-only parts

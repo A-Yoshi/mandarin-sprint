@@ -1,5 +1,5 @@
 import { REQUIRED_ATTRIBUTION, checkData, type DataSet } from '../../scripts/lib/checks';
-import type { Character, Sentence, Word } from '../../src/data/schema';
+import type { AuthoredLine, Character, Mission, Sentence, Word } from '../../src/data/schema';
 
 const word = (
   id: string,
@@ -67,13 +67,52 @@ const sentence = (
   ...extra,
 });
 
+const line = (
+  hanzi: string,
+  wordIds: string[],
+  extra: Partial<AuthoredLine> = {},
+): AuthoredLine => ({
+  hanzi,
+  tokens: [...hanzi],
+  pinyin: [...hanzi].map(() => 'x').join(' | '),
+  english: 'e',
+  wordIds,
+  source: 'generated',
+  reviewed: false,
+  tatoeba: null,
+  ...extra,
+});
+
+const mission = (unlockDay: number, wordIds: string[]): Mission => ({
+  id: 'm',
+  title: 'M',
+  unlockDay,
+  wordIds,
+  partner: 'p',
+  dialogue: [
+    { who: 'A', ...line('女', ['w0000']) },
+    { who: 'B', ...line('女', ['w0000']) },
+  ],
+});
+
 function valid(): DataSet {
   return {
     words: [word('w0000', '女', 0), word('w0001', '好', 1)],
     characters: [char('女', 1), char('子', 1, [], true), char('好', 1, ['女', '子'])],
     sentences: [sentence('s1', 'w0001', ['w0000', 'w0001'])],
-    missions: [{ id: 'm', title: 'M', unlockDay: 2, wordIds: ['w0000'] }],
+    missions: [mission(2, ['w0000'])],
+    passages: [
+      {
+        id: 'p',
+        title: 'P',
+        unlockDay: 1,
+        lines: [line('女好', ['w0000', 'w0001'])],
+        questions: [{ q: 'q', options: ['a', 'b', 'c'] }],
+        wordIds: ['w0000', 'w0001'],
+      },
+    ],
     attribution: REQUIRED_ATTRIBUTION.join('\n'),
+    reviewDoc: '| 女 | x | e |\n| 女好 | x | e |',
     hasStrokes: () => true,
   };
 }
@@ -105,7 +144,7 @@ describe('checkData', () => {
 
   it('rejects a mission word taught after the unlock day', () => {
     const d = valid();
-    d.missions = [{ id: 'm', title: 'M', unlockDay: 1, wordIds: ['w0001'] }];
+    d.missions = [mission(1, ['w0001'])];
     expect(checkData(d).join()).toMatch(/taught after unlock day 1/);
   });
 
@@ -113,6 +152,21 @@ describe('checkData', () => {
     const d = valid();
     d.sentences = [sentence('s1', 'w0001', ['w0001'], { tatoeba: null })];
     expect(checkData(d).join()).toMatch(/without attribution/);
+  });
+
+  it('rejects a passage line that uses a word before its unlock day', () => {
+    const d = valid();
+    d.words = [word('w0000', '女', 0), word('w0001', '好', 1, { day: 2 })];
+    expect(checkData(d).join()).toMatch(/uses "好" \(day 2\) before day 1/);
+  });
+
+  it('rejects generated lines that are marked reviewed or not listed for review', () => {
+    const d = valid();
+    d.reviewDoc = '| 女 | x | e |';
+    d.passages[0]!.lines[0]!.reviewed = true;
+    const problems = checkData(d).join();
+    expect(problems).toMatch(/generated line marked reviewed/);
+    expect(problems).toMatch(/missing from docs\/REVIEW_GENERATED.md/);
   });
 
   it('rejects missing attribution text', () => {

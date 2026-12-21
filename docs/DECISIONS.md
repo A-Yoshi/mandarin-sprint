@@ -365,3 +365,37 @@ sound, and whether that sound still matches (same, tone differs, similar, or
 drifted), computed from the course's own pinyin. No new Chinese is generated.
 Components are shown before the whole character on every learn screen, which
 is how "components first" is taught without a separate lesson.
+
+## Missions and passages are written for the course, and checked by the build
+
+Real Tatoeba sentences rarely form a coherent conversation, so mission
+dialogues and reading passages are written for the course
+(`scripts/config/dialogues.ts`). To keep that safe:
+
+- The build segments each line using only words taught by its unlock day and
+  fails if a line needs anything else. Tokens and pinyin come from the word
+  list, so they match what the learner was taught.
+- A line that exactly matches a Tatoeba sentence is credited to its author;
+  every other line is `source: "generated", reviewed: false`, shown as
+  "Unreviewed" in the app, and listed in `docs/REVIEW_GENERATED.md`, which
+  `data:check` verifies.
+- Readings were cross-checked with pypinyin; the only differences were
+  pypinyin's own error (多长时间 is cháng) and the 哪儿 erhua spelling.
+
+Missions and passages unlock when every word they use is learned, not on a
+calendar day, so a slower pace never opens content the learner can't follow.
+They can still be opened early from a direct link, with a note.
+
+## The mission partner gets a second voice
+
+Two speakers are easier to follow than one. The partner uses another
+mainland Mandarin voice when the device has one, otherwise the same voice at a
+higher pitch. A Taiwan-accented voice is never used for the partner, so the
+learner doesn't hear two accents in one conversation.
+
+## Role-play is graded by the learner, helped by recognition when it's on
+
+As with speaking practice, recognition is opt-in and hears words rather than
+tones, so the learner always confirms the grade. Lines with the name slot are
+never sent to recognition (it can't know the learner's name). Each hint used
+lowers that line's score a little; only the final run is saved.

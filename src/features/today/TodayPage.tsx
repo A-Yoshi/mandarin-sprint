@@ -13,6 +13,7 @@ import { Card } from '../../ui/Card';
 import { ProgressRing } from '../../ui/ProgressRing';
 import { XPBar } from '../../ui/XPBar';
 import { BootcampCard } from './BootcampCard';
+import { ContentCard } from './ContentCard';
 import { ExportReminder } from './ExportReminder';
 import styles from './TodayPage.module.css';
 
@@ -88,6 +89,8 @@ export function TodayPage() {
           </div>
         </Card>
       )}
+
+      {state && <ContentCard state={state} />}
 
       {t && <Forecast t={t} />}
 

@@ -1,4 +1,11 @@
-import { TtsEngine, mandarinVoices, pickVoice, scoreVoice, splitForSpeech } from './tts';
+import {
+  TtsEngine,
+  mandarinVoices,
+  partnerVoice,
+  pickVoice,
+  scoreVoice,
+  splitForSpeech,
+} from './tts';
 
 const voice = (name: string, lang: string) => ({
   name,
@@ -37,6 +44,21 @@ describe('voice selection', () => {
 
   it('returns null when no Mandarin voice is installed', () => {
     expect(pickVoice([voice('Samantha', 'en-US')])).toBeNull();
+  });
+});
+
+describe('partnerVoice', () => {
+  it('uses another mainland voice when there is one', () => {
+    const a = voice('Tingting', 'zh-CN');
+    const b = voice('Lili', 'zh-CN');
+    expect(partnerVoice([a, b], a)).toEqual({ voice: b, pitch: 1 });
+  });
+
+  it('raises the pitch of the main voice otherwise (never a Taiwan voice)', () => {
+    const a = voice('Tingting', 'zh-CN');
+    const tw = voice('Meijia', 'zh-TW');
+    expect(partnerVoice([a, tw], a)).toEqual({ voice: a, pitch: 1.35 });
+    expect(partnerVoice([], null)).toEqual({ voice: null, pitch: 1.35 });
   });
 });
 

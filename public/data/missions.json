@@ -17,6 +17,219 @@
       "w0084",
       "w0089",
       "w0023"
+    ],
+    "partner": "someone you’ve just met",
+    "dialogue": [
+      {
+        "who": "A",
+        "hanzi": "你好！",
+        "tokens": [
+          "你好",
+          "！"
+        ],
+        "pinyin": "nǐ hǎo | ！",
+        "english": "Hello!",
+        "wordIds": [
+          "w0090"
+        ],
+        "source": "tatoeba",
+        "reviewed": true,
+        "tatoeba": {
+          "id": 4869782,
+          "author": "zvzuibqx"
+        }
+      },
+      {
+        "who": "B",
+        "hanzi": "你好！",
+        "tokens": [
+          "你好",
+          "！"
+        ],
+        "pinyin": "nǐ hǎo | ！",
+        "english": "Hello!",
+        "wordIds": [
+          "w0090"
+        ],
+        "source": "tatoeba",
+        "reviewed": true,
+        "tatoeba": {
+          "id": 4869782,
+          "author": "zvzuibqx"
+        }
+      },
+      {
+        "who": "A",
+        "hanzi": "你叫什么名字？",
+        "tokens": [
+          "你",
+          "叫",
+          "什么",
+          "名字",
+          "？"
+        ],
+        "pinyin": "nǐ | jiào | shén me | míng zi | ？",
+        "english": "What’s your name?",
+        "wordIds": [
+          "w0002",
+          "w0083",
+          "w0016",
+          "w0086"
+        ],
+        "source": "tatoeba",
+        "reviewed": true,
+        "tatoeba": {
+          "id": 346883,
+          "author": "fucongcong"
+        }
+      },
+      {
+        "who": "B",
+        "hanzi": "我叫＿。",
+        "tokens": [
+          "我",
+          "叫",
+          "＿",
+          "。"
+        ],
+        "pinyin": "wǒ | jiào | ＿ | 。",
+        "english": "My name is ___.",
+        "wordIds": [
+          "w0001",
+          "w0083"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "A",
+        "hanzi": "很高兴认识你！",
+        "tokens": [
+          "很",
+          "高兴",
+          "认识",
+          "你",
+          "！"
+        ],
+        "pinyin": "hěn | gāo xìng | rèn shi | nǐ | ！",
+        "english": "Nice to meet you!",
+        "wordIds": [
+          "w0021",
+          "w0085",
+          "w0087",
+          "w0002"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "B",
+        "hanzi": "我也很高兴认识你。",
+        "tokens": [
+          "我",
+          "也",
+          "很",
+          "高兴",
+          "认识",
+          "你",
+          "。"
+        ],
+        "pinyin": "wǒ | yě | hěn | gāo xìng | rèn shi | nǐ | 。",
+        "english": "Nice to meet you too.",
+        "wordIds": [
+          "w0001",
+          "w0036",
+          "w0021",
+          "w0085",
+          "w0087",
+          "w0002"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "A",
+        "hanzi": "你是学生吗？",
+        "tokens": [
+          "你",
+          "是",
+          "学生",
+          "吗",
+          "？"
+        ],
+        "pinyin": "nǐ | shì | xué sheng | ma | ？",
+        "english": "Are you a student?",
+        "wordIds": [
+          "w0002",
+          "w0003",
+          "w0088",
+          "w0014"
+        ],
+        "source": "tatoeba",
+        "reviewed": true,
+        "tatoeba": {
+          "id": 352933,
+          "author": "zhouj1955"
+        }
+      },
+      {
+        "who": "B",
+        "hanzi": "是，我是学生。你呢？",
+        "tokens": [
+          "是",
+          "，",
+          "我",
+          "是",
+          "学生",
+          "。",
+          "你",
+          "呢",
+          "？"
+        ],
+        "pinyin": "shì | ， | wǒ | shì | xué sheng | 。 | nǐ | ne | ？",
+        "english": "Yes, I’m a student. And you?",
+        "wordIds": [
+          "w0003",
+          "w0001",
+          "w0088",
+          "w0002",
+          "w0051"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "A",
+        "hanzi": "我不是学生，我工作了。",
+        "tokens": [
+          "我",
+          "不",
+          "是",
+          "学生",
+          "，",
+          "我",
+          "工作",
+          "了",
+          "。"
+        ],
+        "pinyin": "wǒ | bù | shì | xué sheng | ， | wǒ | gōng zuò | le | 。",
+        "english": "I’m not a student. I work now.",
+        "wordIds": [
+          "w0001",
+          "w0005",
+          "w0003",
+          "w0088",
+          "w0111",
+          "w0004"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      }
     ]
   },
   {
@@ -35,6 +248,199 @@
       "w0154",
       "w0127",
       "w0149"
+    ],
+    "partner": "a new friend",
+    "dialogue": [
+      {
+        "who": "A",
+        "hanzi": "你学习什么专业？",
+        "tokens": [
+          "你",
+          "学习",
+          "什么",
+          "专业",
+          "？"
+        ],
+        "pinyin": "nǐ | xué xí | shén me | zhuān yè | ？",
+        "english": "What’s your major?",
+        "wordIds": [
+          "w0002",
+          "w0152",
+          "w0016",
+          "w0155"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "B",
+        "hanzi": "我学习中文。",
+        "tokens": [
+          "我",
+          "学习",
+          "中文",
+          "。"
+        ],
+        "pinyin": "wǒ | xué xí | zhōng wén | 。",
+        "english": "I study Chinese.",
+        "wordIds": [
+          "w0001",
+          "w0152",
+          "w0156"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "A",
+        "hanzi": "中文难吗？",
+        "tokens": [
+          "中文",
+          "难",
+          "吗",
+          "？"
+        ],
+        "pinyin": "zhōng wén | nán | ma | ？",
+        "english": "Is Chinese hard?",
+        "wordIds": [
+          "w0156",
+          "w0148",
+          "w0014"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "B",
+        "hanzi": "有点难，但是很有意思。",
+        "tokens": [
+          "有",
+          "点",
+          "难",
+          "，",
+          "但是",
+          "很",
+          "有意思",
+          "。"
+        ],
+        "pinyin": "yǒu | diǎn | nán | ， | dàn shì | hěn | yǒu yì si | 。",
+        "english": "A bit hard, but very interesting.",
+        "wordIds": [
+          "w0010",
+          "w0050",
+          "w0148",
+          "w0170",
+          "w0021",
+          "w0154"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "A",
+        "hanzi": "你今天有课吗？",
+        "tokens": [
+          "你",
+          "今天",
+          "有",
+          "课",
+          "吗",
+          "？"
+        ],
+        "pinyin": "nǐ | jīn tiān | yǒu | kè | ma | ？",
+        "english": "Do you have class today?",
+        "wordIds": [
+          "w0002",
+          "w0127",
+          "w0010",
+          "w0153",
+          "w0014"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "B",
+        "hanzi": "今天没有，明天有。",
+        "tokens": [
+          "今天",
+          "没有",
+          "，",
+          "明天",
+          "有",
+          "。"
+        ],
+        "pinyin": "jīn tiān | méi yǒu | ， | míng tiān | yǒu | 。",
+        "english": "Not today. Tomorrow I do.",
+        "wordIds": [
+          "w0127",
+          "w0043",
+          "w0149",
+          "w0010"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "A",
+        "hanzi": "你喜欢你的老师吗？",
+        "tokens": [
+          "你",
+          "喜欢",
+          "你",
+          "的",
+          "老师",
+          "吗",
+          "？"
+        ],
+        "pinyin": "nǐ | xǐ huan | nǐ | de | lǎo shī | ma | ？",
+        "english": "Do you like your teachers?",
+        "wordIds": [
+          "w0002",
+          "w0074",
+          "w0000",
+          "w0151",
+          "w0014"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "B",
+        "hanzi": "喜欢，我的老师都很好。",
+        "tokens": [
+          "喜欢",
+          "，",
+          "我",
+          "的",
+          "老师",
+          "都",
+          "很",
+          "好",
+          "。"
+        ],
+        "pinyin": "xǐ huan | ， | wǒ | de | lǎo shī | dōu | hěn | hǎo | 。",
+        "english": "Yes, my teachers are all great.",
+        "wordIds": [
+          "w0074",
+          "w0001",
+          "w0000",
+          "w0151",
+          "w0027",
+          "w0021",
+          "w0009"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      }
     ]
   },
   {
@@ -55,6 +461,246 @@
       "w0109",
       "w0067",
       "w0221"
+    ],
+    "partner": "a waiter",
+    "dialogue": [
+      {
+        "who": "A",
+        "hanzi": "你好！几个人？",
+        "tokens": [
+          "你好",
+          "！",
+          "几",
+          "个",
+          "人",
+          "？"
+        ],
+        "pinyin": "nǐ hǎo | ！ | jǐ | gè | rén | ？",
+        "english": "Hi! How many of you?",
+        "wordIds": [
+          "w0090",
+          "w0133",
+          "w0028",
+          "w0023"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "B",
+        "hanzi": "两个人。",
+        "tokens": [
+          "两",
+          "个",
+          "人",
+          "。"
+        ],
+        "pinyin": "liǎng | gè | rén | 。",
+        "english": "Two.",
+        "wordIds": [
+          "w0095",
+          "w0028",
+          "w0023"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "A",
+        "hanzi": "请坐。你们要吃什么？",
+        "tokens": [
+          "请",
+          "坐",
+          "。",
+          "你们",
+          "要",
+          "吃",
+          "什么",
+          "？"
+        ],
+        "pinyin": "qǐng | zuò | 。 | nǐ men | yào | chī | shén me | ？",
+        "english": "Please sit down. What would you like to eat?",
+        "wordIds": [
+          "w0109",
+          "w0186",
+          "w0041",
+          "w0015",
+          "w0115",
+          "w0016"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "B",
+        "hanzi": "米饭多少钱一碗？",
+        "tokens": [
+          "米饭",
+          "多少",
+          "钱",
+          "一",
+          "碗",
+          "？"
+        ],
+        "pinyin": "mǐ fàn | duō shao | qián | yī | wǎn | ？",
+        "english": "How much is a bowl of rice?",
+        "wordIds": [
+          "w0222",
+          "w0216",
+          "w0113",
+          "w0020",
+          "w0221"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "A",
+        "hanzi": "两块一碗。",
+        "tokens": [
+          "两",
+          "块",
+          "一",
+          "碗",
+          "。"
+        ],
+        "pinyin": "liǎng | kuài | yī | wǎn | 。",
+        "english": "Two kuai a bowl.",
+        "wordIds": [
+          "w0095",
+          "w0217",
+          "w0020",
+          "w0221"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "B",
+        "hanzi": "好，我们要两碗米饭和一个菜。",
+        "tokens": [
+          "好",
+          "，",
+          "我们",
+          "要",
+          "两",
+          "碗",
+          "米饭",
+          "和",
+          "一",
+          "个",
+          "菜",
+          "。"
+        ],
+        "pinyin": "hǎo | ， | wǒ men | yào | liǎng | wǎn | mǐ fàn | hé | yī | gè | cài | 。",
+        "english": "OK, we’d like two bowls of rice and one dish.",
+        "wordIds": [
+          "w0009",
+          "w0008",
+          "w0015",
+          "w0095",
+          "w0221",
+          "w0222",
+          "w0032",
+          "w0020",
+          "w0028",
+          "w0219"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "A",
+        "hanzi": "喝什么？",
+        "tokens": [
+          "喝",
+          "什么",
+          "？"
+        ],
+        "pinyin": "hē | shén me | ？",
+        "english": "Anything to drink?",
+        "wordIds": [
+          "w0188",
+          "w0016"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "B",
+        "hanzi": "有茶吗？",
+        "tokens": [
+          "有",
+          "茶",
+          "吗",
+          "？"
+        ],
+        "pinyin": "yǒu | chá | ma | ？",
+        "english": "Do you have tea?",
+        "wordIds": [
+          "w0010",
+          "w0220",
+          "w0014"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "A",
+        "hanzi": "有，茶不要钱。",
+        "tokens": [
+          "有",
+          "，",
+          "茶",
+          "不",
+          "要",
+          "钱",
+          "。"
+        ],
+        "pinyin": "yǒu | ， | chá | bù | yào | qián | 。",
+        "english": "Yes, tea is free.",
+        "wordIds": [
+          "w0010",
+          "w0220",
+          "w0005",
+          "w0015",
+          "w0113"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "B",
+        "hanzi": "太好了，谢谢！",
+        "tokens": [
+          "太",
+          "好",
+          "了",
+          "，",
+          "谢谢",
+          "！"
+        ],
+        "pinyin": "tài | hǎo | le | ， | xiè xie | ！",
+        "english": "Great, thanks!",
+        "wordIds": [
+          "w0054",
+          "w0009",
+          "w0004",
+          "w0067"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      }
     ]
   },
   {
@@ -72,6 +718,228 @@
       "w0286",
       "w0283",
       "w0281"
+    ],
+    "partner": "someone at a bubble tea counter",
+    "dialogue": [
+      {
+        "who": "A",
+        "hanzi": "你好，要喝什么？",
+        "tokens": [
+          "你好",
+          "，",
+          "要",
+          "喝",
+          "什么",
+          "？"
+        ],
+        "pinyin": "nǐ hǎo | ， | yào | hē | shén me | ？",
+        "english": "Hi, what would you like to drink?",
+        "wordIds": [
+          "w0090",
+          "w0015",
+          "w0188",
+          "w0016"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "B",
+        "hanzi": "我要一杯奶茶。",
+        "tokens": [
+          "我",
+          "要",
+          "一",
+          "杯",
+          "奶茶",
+          "。"
+        ],
+        "pinyin": "wǒ | yào | yī | bēi | nǎi chá | 。",
+        "english": "A milk tea, please.",
+        "wordIds": [
+          "w0001",
+          "w0015",
+          "w0020",
+          "w0258",
+          "w0288"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "A",
+        "hanzi": "大杯还是小杯？",
+        "tokens": [
+          "大",
+          "杯",
+          "还是",
+          "小",
+          "杯",
+          "？"
+        ],
+        "pinyin": "dà | bēi | hái shi | xiǎo | bēi | ？",
+        "english": "Large or small?",
+        "wordIds": [
+          "w0075",
+          "w0258",
+          "w0146",
+          "w0098"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "B",
+        "hanzi": "大杯。",
+        "tokens": [
+          "大",
+          "杯",
+          "。"
+        ],
+        "pinyin": "dà | bēi | 。",
+        "english": "Large.",
+        "wordIds": [
+          "w0075",
+          "w0258"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "A",
+        "hanzi": "要冰的还是热的？",
+        "tokens": [
+          "要",
+          "冰",
+          "的",
+          "还是",
+          "热",
+          "的",
+          "？"
+        ],
+        "pinyin": "yào | bīng | de | hái shi | rè | de | ？",
+        "english": "Iced or hot?",
+        "wordIds": [
+          "w0015",
+          "w0287",
+          "w0000",
+          "w0146",
+          "w0284"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "B",
+        "hanzi": "冰的，少冰。",
+        "tokens": [
+          "冰",
+          "的",
+          "，",
+          "少",
+          "冰",
+          "。"
+        ],
+        "pinyin": "bīng | de | ， | shǎo | bīng | 。",
+        "english": "Iced, with less ice.",
+        "wordIds": [
+          "w0287",
+          "w0000",
+          "w0283"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "A",
+        "hanzi": "糖呢？",
+        "tokens": [
+          "糖",
+          "呢",
+          "？"
+        ],
+        "pinyin": "táng | ne | ？",
+        "english": "And sugar?",
+        "wordIds": [
+          "w0286",
+          "w0051"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "B",
+        "hanzi": "半糖。",
+        "tokens": [
+          "半",
+          "糖",
+          "。"
+        ],
+        "pinyin": "bàn | táng | 。",
+        "english": "Half sugar.",
+        "wordIds": [
+          "w0315",
+          "w0286"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "A",
+        "hanzi": "好的。还要别的吗？",
+        "tokens": [
+          "好",
+          "的",
+          "。",
+          "还",
+          "要",
+          "别的",
+          "吗",
+          "？"
+        ],
+        "pinyin": "hǎo | de | 。 | hái | yào | bié de | ma | ？",
+        "english": "OK. Anything else?",
+        "wordIds": [
+          "w0009",
+          "w0000",
+          "w0037",
+          "w0015",
+          "w0295",
+          "w0014"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "B",
+        "hanzi": "不要了，谢谢。",
+        "tokens": [
+          "不要",
+          "了",
+          "，",
+          "谢谢",
+          "。"
+        ],
+        "pinyin": "bù yào | le | ， | xiè xie | 。",
+        "english": "No, that’s all, thanks.",
+        "wordIds": [
+          "w0281",
+          "w0004",
+          "w0067"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      }
     ]
   },
   {
@@ -92,6 +960,216 @@
       "w0354",
       "w0227",
       "w0353"
+    ],
+    "partner": "someone on the street",
+    "dialogue": [
+      {
+        "who": "B",
+        "hanzi": "你好，地铁站在哪儿？",
+        "tokens": [
+          "你好",
+          "，",
+          "地铁",
+          "站",
+          "在",
+          "哪儿",
+          "？"
+        ],
+        "pinyin": "nǐ hǎo | ， | dì tiě | zhàn | zài | nǎ r | ？",
+        "english": "Hi, where’s the subway station?",
+        "wordIds": [
+          "w0090",
+          "w0354",
+          "w0227",
+          "w0006",
+          "w0183"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "A",
+        "hanzi": "地铁站？就在附近。",
+        "tokens": [
+          "地铁",
+          "站",
+          "？",
+          "就",
+          "在",
+          "附近",
+          "。"
+        ],
+        "pinyin": "dì tiě | zhàn | ？ | jiù | zài | fù jìn | 。",
+        "english": "The subway station? It’s nearby.",
+        "wordIds": [
+          "w0354",
+          "w0227",
+          "w0012",
+          "w0006",
+          "w0353"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "B",
+        "hanzi": "怎么走？",
+        "tokens": [
+          "怎么",
+          "走",
+          "？"
+        ],
+        "pinyin": "zěn me | zǒu | ？",
+        "english": "How do I get there?",
+        "wordIds": [
+          "w0048",
+          "w0053"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "A",
+        "hanzi": "先向前走，然后向左走。",
+        "tokens": [
+          "先",
+          "向",
+          "前",
+          "走",
+          "，",
+          "然后",
+          "向",
+          "左",
+          "走",
+          "。"
+        ],
+        "pinyin": "xiān | xiàng | qián | zǒu | ， | rán hòu | xiàng | zuǒ | zǒu | 。",
+        "english": "Go straight ahead first, then turn left.",
+        "wordIds": [
+          "w0174",
+          "w0313",
+          "w0124",
+          "w0053",
+          "w0231",
+          "w0348"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "B",
+        "hanzi": "远吗？",
+        "tokens": [
+          "远",
+          "吗",
+          "？"
+        ],
+        "pinyin": "yuǎn | ma | ？",
+        "english": "Is it far?",
+        "wordIds": [
+          "w0280",
+          "w0014"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "A",
+        "hanzi": "不远，很近。",
+        "tokens": [
+          "不",
+          "远",
+          "，",
+          "很",
+          "近",
+          "。"
+        ],
+        "pinyin": "bù | yuǎn | ， | hěn | jìn | 。",
+        "english": "Not far, it’s close.",
+        "wordIds": [
+          "w0005",
+          "w0280",
+          "w0021",
+          "w0350"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "B",
+        "hanzi": "是在那边吗？",
+        "tokens": [
+          "是",
+          "在",
+          "那边",
+          "吗",
+          "？"
+        ],
+        "pinyin": "shì | zài | nà bian | ma | ？",
+        "english": "Is it over there?",
+        "wordIds": [
+          "w0003",
+          "w0006",
+          "w0279",
+          "w0014"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "A",
+        "hanzi": "对，就在那边，学校后面。",
+        "tokens": [
+          "对",
+          "，",
+          "就",
+          "在",
+          "那边",
+          "，",
+          "学校",
+          "后面",
+          "。"
+        ],
+        "pinyin": "duì | ， | jiù | zài | nà bian | ， | xué xiào | hòu mian | 。",
+        "english": "Yes, right over there, behind the school.",
+        "wordIds": [
+          "w0035",
+          "w0012",
+          "w0006",
+          "w0279",
+          "w0259",
+          "w0351"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "B",
+        "hanzi": "谢谢！",
+        "tokens": [
+          "谢谢",
+          "！"
+        ],
+        "pinyin": "xiè xie | ！",
+        "english": "Thanks!",
+        "wordIds": [
+          "w0067"
+        ],
+        "source": "tatoeba",
+        "reviewed": true,
+        "tatoeba": {
+          "id": 4878949,
+          "author": "musclegirlxyp"
+        }
+      }
     ]
   },
   {
@@ -110,6 +1188,219 @@
       "w0125",
       "w0263",
       "w0054"
+    ],
+    "partner": "a shop assistant",
+    "dialogue": [
+      {
+        "who": "A",
+        "hanzi": "欢迎！你想买什么？",
+        "tokens": [
+          "欢迎",
+          "！",
+          "你",
+          "想",
+          "买",
+          "什么",
+          "？"
+        ],
+        "pinyin": "huān yíng | ！ | nǐ | xiǎng | mǎi | shén me | ？",
+        "english": "Welcome! What would you like to buy?",
+        "wordIds": [
+          "w0440",
+          "w0002",
+          "w0019",
+          "w0176",
+          "w0016"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "B",
+        "hanzi": "我想看看衣服。",
+        "tokens": [
+          "我",
+          "想",
+          "看",
+          "看",
+          "衣服",
+          "。"
+        ],
+        "pinyin": "wǒ | xiǎng | kàn | kàn | yī fu | 。",
+        "english": "I’d like to look at some clothes.",
+        "wordIds": [
+          "w0001",
+          "w0019",
+          "w0044",
+          "w0250"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "B",
+        "hanzi": "这件多少钱？",
+        "tokens": [
+          "这",
+          "件",
+          "多少",
+          "钱",
+          "？"
+        ],
+        "pinyin": "zhè | jiàn | duō shao | qián | ？",
+        "english": "How much is this one?",
+        "wordIds": [
+          "w0011",
+          "w0297",
+          "w0216",
+          "w0113"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "A",
+        "hanzi": "六十块。",
+        "tokens": [
+          "六",
+          "十",
+          "块",
+          "。"
+        ],
+        "pinyin": "liù | shí | kuài | 。",
+        "english": "Sixty kuai.",
+        "wordIds": [
+          "w0361",
+          "w0379",
+          "w0217"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "B",
+        "hanzi": "太贵了！便宜一点，可以吗？",
+        "tokens": [
+          "太",
+          "贵",
+          "了",
+          "！",
+          "便宜",
+          "一",
+          "点",
+          "，",
+          "可以",
+          "吗",
+          "？"
+        ],
+        "pinyin": "tài | guì | le | ！ | pián yi | yī | diǎn | ， | kě yǐ | ma | ？",
+        "english": "That’s too expensive! Could you make it a bit cheaper?",
+        "wordIds": [
+          "w0054",
+          "w0417",
+          "w0004",
+          "w0420",
+          "w0020",
+          "w0050",
+          "w0125",
+          "w0014"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "A",
+        "hanzi": "五十块吧。",
+        "tokens": [
+          "五",
+          "十",
+          "块",
+          "吧",
+          "。"
+        ],
+        "pinyin": "wǔ | shí | kuài | ba | 。",
+        "english": "Fifty, then.",
+        "wordIds": [
+          "w0303",
+          "w0379",
+          "w0217",
+          "w0024"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "B",
+        "hanzi": "可以试试吗？",
+        "tokens": [
+          "可以",
+          "试",
+          "试",
+          "吗",
+          "？"
+        ],
+        "pinyin": "kě yǐ | shì | shì | ma | ？",
+        "english": "Can I try it on?",
+        "wordIds": [
+          "w0125",
+          "w0263",
+          "w0014"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "A",
+        "hanzi": "当然可以。",
+        "tokens": [
+          "当然",
+          "可以",
+          "。"
+        ],
+        "pinyin": "dāng rán | kě yǐ | 。",
+        "english": "Of course.",
+        "wordIds": [
+          "w0401",
+          "w0125"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "B",
+        "hanzi": "很漂亮！我要这件。",
+        "tokens": [
+          "很",
+          "漂亮",
+          "！",
+          "我",
+          "要",
+          "这",
+          "件",
+          "。"
+        ],
+        "pinyin": "hěn | piào liang | ！ | wǒ | yào | zhè | jiàn | 。",
+        "english": "It’s lovely! I’ll take this one.",
+        "wordIds": [
+          "w0021",
+          "w0388",
+          "w0001",
+          "w0015",
+          "w0011",
+          "w0297"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      }
     ]
   },
   {
@@ -127,6 +1418,200 @@
       "w0112",
       "w0229",
       "w0107"
+    ],
+    "partner": "a friend",
+    "dialogue": [
+      {
+        "who": "A",
+        "hanzi": "你这个周末有空吗？",
+        "tokens": [
+          "你",
+          "这个",
+          "周末",
+          "有空",
+          "吗",
+          "？"
+        ],
+        "pinyin": "nǐ | zhè ge | zhōu mò | yǒu kòng | ma | ？",
+        "english": "Are you free this weekend?",
+        "wordIds": [
+          "w0002",
+          "w0418",
+          "w0484",
+          "w0485",
+          "w0014"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "B",
+        "hanzi": "有空。怎么了？",
+        "tokens": [
+          "有空",
+          "。",
+          "怎么",
+          "了",
+          "？"
+        ],
+        "pinyin": "yǒu kòng | 。 | zěn me | le | ？",
+        "english": "Yes. What’s up?",
+        "wordIds": [
+          "w0485",
+          "w0048",
+          "w0004"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "A",
+        "hanzi": "我们一起去看电影吧！",
+        "tokens": [
+          "我们",
+          "一起",
+          "去",
+          "看",
+          "电影",
+          "吧",
+          "！"
+        ],
+        "pinyin": "wǒ men | yī qǐ | qù | kàn | diàn yǐng | ba | ！",
+        "english": "Let’s go and see a movie together!",
+        "wordIds": [
+          "w0008",
+          "w0102",
+          "w0030",
+          "w0044",
+          "w0262",
+          "w0024"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "B",
+        "hanzi": "好啊！几点？",
+        "tokens": [
+          "好",
+          "啊",
+          "！",
+          "几点",
+          "？"
+        ],
+        "pinyin": "hǎo | a | ！ | jǐ diǎn | ？",
+        "english": "Sure! What time?",
+        "wordIds": [
+          "w0009",
+          "w0079",
+          "w0486"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "A",
+        "hanzi": "星期六晚上八点，怎么样？",
+        "tokens": [
+          "星期",
+          "六",
+          "晚上",
+          "八",
+          "点",
+          "，",
+          "怎么样",
+          "？"
+        ],
+        "pinyin": "xīng qī | liù | wǎn shang | bā | diǎn | ， | zěn me yàng | ？",
+        "english": "Saturday at eight in the evening, how about that?",
+        "wordIds": [
+          "w0365",
+          "w0361",
+          "w0229",
+          "w0503",
+          "w0050",
+          "w0277"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "B",
+        "hanzi": "行。我们在哪儿见？",
+        "tokens": [
+          "行",
+          "。",
+          "我们",
+          "在",
+          "哪儿",
+          "见",
+          "？"
+        ],
+        "pinyin": "xíng | 。 | wǒ men | zài | nǎ r | jiàn | ？",
+        "english": "OK. Where shall we meet?",
+        "wordIds": [
+          "w0121",
+          "w0008",
+          "w0006",
+          "w0183",
+          "w0112"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "A",
+        "hanzi": "在地铁站见吧。",
+        "tokens": [
+          "在",
+          "地铁",
+          "站",
+          "见",
+          "吧",
+          "。"
+        ],
+        "pinyin": "zài | dì tiě | zhàn | jiàn | ba | 。",
+        "english": "Let’s meet at the subway station.",
+        "wordIds": [
+          "w0006",
+          "w0354",
+          "w0227",
+          "w0112",
+          "w0024"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "B",
+        "hanzi": "好，星期六见！",
+        "tokens": [
+          "好",
+          "，",
+          "星期",
+          "六",
+          "见",
+          "！"
+        ],
+        "pinyin": "hǎo | ， | xīng qī | liù | jiàn | ！",
+        "english": "OK, see you on Saturday!",
+        "wordIds": [
+          "w0009",
+          "w0365",
+          "w0361",
+          "w0112"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      }
     ]
   },
   {
@@ -144,6 +1629,229 @@
       "w0364",
       "w0389",
       "w0200"
+    ],
+    "partner": "a taxi driver",
+    "dialogue": [
+      {
+        "who": "A",
+        "hanzi": "你好，去哪儿？",
+        "tokens": [
+          "你好",
+          "，",
+          "去",
+          "哪儿",
+          "？"
+        ],
+        "pinyin": "nǐ hǎo | ， | qù | nǎ r | ？",
+        "english": "Hi, where to?",
+        "wordIds": [
+          "w0090",
+          "w0030",
+          "w0183"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "B",
+        "hanzi": "去机场。",
+        "tokens": [
+          "去",
+          "机场",
+          "。"
+        ],
+        "pinyin": "qù | jī chǎng | 。",
+        "english": "To the airport.",
+        "wordIds": [
+          "w0030",
+          "w0550"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "B",
+        "hanzi": "到机场要多长时间？",
+        "tokens": [
+          "到",
+          "机场",
+          "要",
+          "多",
+          "长",
+          "时间",
+          "？"
+        ],
+        "pinyin": "dào | jī chǎng | yào | duō | cháng | shí jiān | ？",
+        "english": "How long does it take to get to the airport?",
+        "wordIds": [
+          "w0034",
+          "w0550",
+          "w0015",
+          "w0063",
+          "w0364",
+          "w0107"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "A",
+        "hanzi": "一个多小时。",
+        "tokens": [
+          "一",
+          "个",
+          "多",
+          "小时",
+          "。"
+        ],
+        "pinyin": "yī | gè | duō | xiǎo shí | 。",
+        "english": "A little over an hour.",
+        "wordIds": [
+          "w0020",
+          "w0028",
+          "w0063",
+          "w0200"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "B",
+        "hanzi": "我十点的飞机，没问题吧？",
+        "tokens": [
+          "我",
+          "十",
+          "点",
+          "的",
+          "飞机",
+          "，",
+          "没",
+          "问题",
+          "吧",
+          "？"
+        ],
+        "pinyin": "wǒ | shí | diǎn | de | fēi jī | ， | méi | wèn tí | ba | ？",
+        "english": "My flight is at ten. That’s OK, right?",
+        "wordIds": [
+          "w0001",
+          "w0379",
+          "w0050",
+          "w0000",
+          "w0325",
+          "w0031",
+          "w0215",
+          "w0024"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "A",
+        "hanzi": "没问题。",
+        "tokens": [
+          "没",
+          "问题",
+          "。"
+        ],
+        "pinyin": "méi | wèn tí | 。",
+        "english": "No problem.",
+        "wordIds": [
+          "w0031",
+          "w0215"
+        ],
+        "source": "tatoeba",
+        "reviewed": true,
+        "tatoeba": {
+          "id": 343630,
+          "author": "fucongcong"
+        }
+      },
+      {
+        "who": "A",
+        "hanzi": "到了。",
+        "tokens": [
+          "到",
+          "了",
+          "。"
+        ],
+        "pinyin": "dào | le | 。",
+        "english": "Here we are.",
+        "wordIds": [
+          "w0034",
+          "w0004"
+        ],
+        "source": "tatoeba",
+        "reviewed": true,
+        "tatoeba": {
+          "id": 13983110,
+          "author": "LeviHighway"
+        }
+      },
+      {
+        "who": "B",
+        "hanzi": "多少钱？",
+        "tokens": [
+          "多少",
+          "钱",
+          "？"
+        ],
+        "pinyin": "duō shao | qián | ？",
+        "english": "How much is it?",
+        "wordIds": [
+          "w0216",
+          "w0113"
+        ],
+        "source": "tatoeba",
+        "reviewed": true,
+        "tatoeba": {
+          "id": 3697906,
+          "author": "katshi94"
+        }
+      },
+      {
+        "who": "A",
+        "hanzi": "八十块。",
+        "tokens": [
+          "八",
+          "十",
+          "块",
+          "。"
+        ],
+        "pinyin": "bā | shí | kuài | 。",
+        "english": "Eighty kuai.",
+        "wordIds": [
+          "w0503",
+          "w0379",
+          "w0217"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "B",
+        "hanzi": "好，谢谢！",
+        "tokens": [
+          "好",
+          "，",
+          "谢谢",
+          "！"
+        ],
+        "pinyin": "hǎo | ， | xiè xie | ！",
+        "english": "OK, thanks!",
+        "wordIds": [
+          "w0009",
+          "w0067"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      }
     ]
   },
   {
@@ -161,6 +1869,215 @@
       "w0579",
       "w0617",
       "w0344"
+    ],
+    "partner": "a doctor",
+    "dialogue": [
+      {
+        "who": "A",
+        "hanzi": "你怎么了？",
+        "tokens": [
+          "你",
+          "怎么",
+          "了",
+          "？"
+        ],
+        "pinyin": "nǐ | zěn me | le | ？",
+        "english": "What’s wrong?",
+        "wordIds": [
+          "w0002",
+          "w0048",
+          "w0004"
+        ],
+        "source": "tatoeba",
+        "reviewed": true,
+        "tatoeba": {
+          "id": 7771865,
+          "author": "jiangche"
+        }
+      },
+      {
+        "who": "B",
+        "hanzi": "我不舒服，头疼。",
+        "tokens": [
+          "我",
+          "不",
+          "舒服",
+          "，",
+          "头",
+          "疼",
+          "。"
+        ],
+        "pinyin": "wǒ | bù | shū fu | ， | tóu | téng | 。",
+        "english": "I don’t feel well. I have a headache.",
+        "wordIds": [
+          "w0001",
+          "w0005",
+          "w0615",
+          "w0375",
+          "w0616"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "A",
+        "hanzi": "发烧吗？",
+        "tokens": [
+          "发烧",
+          "吗",
+          "？"
+        ],
+        "pinyin": "fā shāo | ma | ？",
+        "english": "Do you have a fever?",
+        "wordIds": [
+          "w0618",
+          "w0014"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "B",
+        "hanzi": "有一点。",
+        "tokens": [
+          "有",
+          "一",
+          "点",
+          "。"
+        ],
+        "pinyin": "yǒu | yī | diǎn | 。",
+        "english": "A little.",
+        "wordIds": [
+          "w0010",
+          "w0020",
+          "w0050"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "A",
+        "hanzi": "多久了？",
+        "tokens": [
+          "多久",
+          "了",
+          "？"
+        ],
+        "pinyin": "duō jiǔ | le | ？",
+        "english": "How long has it been?",
+        "wordIds": [
+          "w0605",
+          "w0004"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "B",
+        "hanzi": "两天了。",
+        "tokens": [
+          "两",
+          "天",
+          "了",
+          "。"
+        ],
+        "pinyin": "liǎng | tiān | le | 。",
+        "english": "Two days.",
+        "wordIds": [
+          "w0095",
+          "w0069",
+          "w0004"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "A",
+        "hanzi": "你感冒了。多喝水，多休息。",
+        "tokens": [
+          "你",
+          "感冒",
+          "了",
+          "。",
+          "多",
+          "喝",
+          "水",
+          "，",
+          "多",
+          "休息",
+          "。"
+        ],
+        "pinyin": "nǐ | gǎn mào | le | 。 | duō | hē | shuǐ | ， | duō | xiū xi | 。",
+        "english": "You have a cold. Drink plenty of water and get lots of rest.",
+        "wordIds": [
+          "w0002",
+          "w0617",
+          "w0004",
+          "w0063",
+          "w0188",
+          "w0218",
+          "w0344"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "A",
+        "hanzi": "这个药一天吃三次。",
+        "tokens": [
+          "这个",
+          "药",
+          "一",
+          "天",
+          "吃",
+          "三",
+          "次",
+          "。"
+        ],
+        "pinyin": "zhè ge | yào | yī | tiān | chī | sān | cì | 。",
+        "english": "Take this medicine three times a day.",
+        "wordIds": [
+          "w0418",
+          "w0579",
+          "w0020",
+          "w0069",
+          "w0115",
+          "w0168",
+          "w0076"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "B",
+        "hanzi": "好的，谢谢医生。",
+        "tokens": [
+          "好",
+          "的",
+          "，",
+          "谢谢",
+          "医生",
+          "。"
+        ],
+        "pinyin": "hǎo | de | ， | xiè xie | yī shēng | 。",
+        "english": "OK, thank you, doctor.",
+        "wordIds": [
+          "w0009",
+          "w0000",
+          "w0067",
+          "w0177"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      }
     ]
   },
   {
@@ -178,6 +2095,253 @@
       "w0471",
       "w0068",
       "w0277"
+    ],
+    "partner": "a classmate",
+    "dialogue": [
+      {
+        "who": "A",
+        "hanzi": "你住在哪儿？",
+        "tokens": [
+          "你",
+          "住",
+          "在",
+          "哪儿",
+          "？"
+        ],
+        "pinyin": "nǐ | zhù | zài | nǎ r | ？",
+        "english": "Where do you live?",
+        "wordIds": [
+          "w0002",
+          "w0147",
+          "w0006",
+          "w0183"
+        ],
+        "source": "tatoeba",
+        "reviewed": true,
+        "tatoeba": {
+          "id": 391063,
+          "author": "sysko"
+        }
+      },
+      {
+        "who": "B",
+        "hanzi": "我住在学校宿舍。你呢？",
+        "tokens": [
+          "我",
+          "住",
+          "在",
+          "学校",
+          "宿舍",
+          "。",
+          "你",
+          "呢",
+          "？"
+        ],
+        "pinyin": "wǒ | zhù | zài | xué xiào | sù shè | 。 | nǐ | ne | ？",
+        "english": "I live in the school dorm. And you?",
+        "wordIds": [
+          "w0001",
+          "w0147",
+          "w0006",
+          "w0259",
+          "w0684",
+          "w0002",
+          "w0051"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "A",
+        "hanzi": "我跟朋友住在学校附近。",
+        "tokens": [
+          "我",
+          "跟",
+          "朋友",
+          "住",
+          "在",
+          "学校",
+          "附近",
+          "。"
+        ],
+        "pinyin": "wǒ | gēn | péng you | zhù | zài | xué xiào | fù jìn | 。",
+        "english": "I live near the school with a friend.",
+        "wordIds": [
+          "w0001",
+          "w0056",
+          "w0122",
+          "w0147",
+          "w0006",
+          "w0259",
+          "w0353"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "A",
+        "hanzi": "你最近忙吗？",
+        "tokens": [
+          "你",
+          "最近",
+          "忙",
+          "吗",
+          "？"
+        ],
+        "pinyin": "nǐ | zuì jìn | máng | ma | ？",
+        "english": "Have you been busy lately?",
+        "wordIds": [
+          "w0002",
+          "w0542",
+          "w0246",
+          "w0014"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "B",
+        "hanzi": "很忙，作业太多了。",
+        "tokens": [
+          "很",
+          "忙",
+          "，",
+          "作业",
+          "太",
+          "多",
+          "了",
+          "。"
+        ],
+        "pinyin": "hěn | máng | ， | zuò yè | tài | duō | le | 。",
+        "english": "Very. There’s too much homework.",
+        "wordIds": [
+          "w0021",
+          "w0246",
+          "w0683",
+          "w0054",
+          "w0063",
+          "w0004"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "A",
+        "hanzi": "下个星期有考试，你准备好了吗？",
+        "tokens": [
+          "下",
+          "个",
+          "星期",
+          "有",
+          "考试",
+          "，",
+          "你",
+          "准备",
+          "好",
+          "了",
+          "吗",
+          "？"
+        ],
+        "pinyin": "xià | gè | xīng qī | yǒu | kǎo shì | ， | nǐ | zhǔn bèi | hǎo | le | ma | ？",
+        "english": "There’s an exam next week. Are you ready?",
+        "wordIds": [
+          "w0066",
+          "w0028",
+          "w0365",
+          "w0010",
+          "w0682",
+          "w0002",
+          "w0135",
+          "w0009",
+          "w0004",
+          "w0014"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "B",
+        "hanzi": "还没有。我觉得有点难。",
+        "tokens": [
+          "还",
+          "没有",
+          "。",
+          "我",
+          "觉得",
+          "有",
+          "点",
+          "难",
+          "。"
+        ],
+        "pinyin": "hái | méi yǒu | 。 | wǒ | jué de | yǒu | diǎn | nán | 。",
+        "english": "Not yet. I think it’s a bit hard.",
+        "wordIds": [
+          "w0037",
+          "w0043",
+          "w0001",
+          "w0068",
+          "w0010",
+          "w0050",
+          "w0148"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "A",
+        "hanzi": "明天我们一起学习，怎么样？",
+        "tokens": [
+          "明天",
+          "我们",
+          "一起",
+          "学习",
+          "，",
+          "怎么样",
+          "？"
+        ],
+        "pinyin": "míng tiān | wǒ men | yī qǐ | xué xí | ， | zěn me yàng | ？",
+        "english": "Let’s study together tomorrow. How about it?",
+        "wordIds": [
+          "w0149",
+          "w0008",
+          "w0102",
+          "w0152",
+          "w0277"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "B",
+        "hanzi": "好啊，太好了！",
+        "tokens": [
+          "好",
+          "啊",
+          "，",
+          "太",
+          "好",
+          "了",
+          "！"
+        ],
+        "pinyin": "hǎo | a | ， | tài | hǎo | le | ！",
+        "english": "Sure, great!",
+        "wordIds": [
+          "w0009",
+          "w0079",
+          "w0054",
+          "w0004"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      }
     ]
   },
   {
@@ -194,6 +2358,242 @@
       "w0100",
       "w0748",
       "w0110"
+    ],
+    "partner": "a new friend",
+    "dialogue": [
+      {
+        "who": "A",
+        "hanzi": "你有微信吗？",
+        "tokens": [
+          "你",
+          "有",
+          "微信",
+          "吗",
+          "？"
+        ],
+        "pinyin": "nǐ | yǒu | wēi xìn | ma | ？",
+        "english": "Do you have WeChat?",
+        "wordIds": [
+          "w0002",
+          "w0010",
+          "w0750",
+          "w0014"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "B",
+        "hanzi": "有。我加你吧。",
+        "tokens": [
+          "有",
+          "。",
+          "我",
+          "加",
+          "你",
+          "吧",
+          "。"
+        ],
+        "pinyin": "yǒu | 。 | wǒ | jiā | nǐ | ba | 。",
+        "english": "Yes. Let me add you.",
+        "wordIds": [
+          "w0010",
+          "w0001",
+          "w0566",
+          "w0002",
+          "w0024"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "B",
+        "hanzi": "你的手机号码是多少？",
+        "tokens": [
+          "你",
+          "的",
+          "手机",
+          "号码",
+          "是",
+          "多少",
+          "？"
+        ],
+        "pinyin": "nǐ | de | shǒu jī | hào mǎ | shì | duō shao | ？",
+        "english": "What’s your phone number?",
+        "wordIds": [
+          "w0002",
+          "w0000",
+          "w0377",
+          "w0749",
+          "w0003",
+          "w0216"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "A",
+        "hanzi": "我发给你。",
+        "tokens": [
+          "我",
+          "发",
+          "给",
+          "你",
+          "。"
+        ],
+        "pinyin": "wǒ | fā | gěi | nǐ | 。",
+        "english": "I’ll send it to you.",
+        "wordIds": [
+          "w0001",
+          "w0515",
+          "w0039",
+          "w0002"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "A",
+        "hanzi": "等一下……好了。",
+        "tokens": [
+          "等",
+          "一下",
+          "…",
+          "…",
+          "好",
+          "了",
+          "。"
+        ],
+        "pinyin": "děng | yī xià | … | … | hǎo | le | 。",
+        "english": "One moment… done.",
+        "wordIds": [
+          "w0100",
+          "w0748",
+          "w0009",
+          "w0004"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "B",
+        "hanzi": "收到了，谢谢！",
+        "tokens": [
+          "收到",
+          "了",
+          "，",
+          "谢谢",
+          "！"
+        ],
+        "pinyin": "shōu dào | le | ， | xiè xie | ！",
+        "english": "Got it, thanks!",
+        "wordIds": [
+          "w0586",
+          "w0004",
+          "w0067"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "A",
+        "hanzi": "有事给我打电话。",
+        "tokens": [
+          "有",
+          "事",
+          "给",
+          "我",
+          "打电话",
+          "。"
+        ],
+        "pinyin": "yǒu | shì | gěi | wǒ | dǎ diàn huà | 。",
+        "english": "Call me if anything comes up.",
+        "wordIds": [
+          "w0010",
+          "w0047",
+          "w0039",
+          "w0001",
+          "w0209"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "B",
+        "hanzi": "好，我回家以后给你发微信。",
+        "tokens": [
+          "好",
+          "，",
+          "我",
+          "回家",
+          "以后",
+          "给",
+          "你",
+          "发",
+          "微信",
+          "。"
+        ],
+        "pinyin": "hǎo | ， | wǒ | huí jiā | yǐ hòu | gěi | nǐ | fā | wēi xìn | 。",
+        "english": "OK, I’ll message you on WeChat when I get home.",
+        "wordIds": [
+          "w0009",
+          "w0001",
+          "w0233",
+          "w0438",
+          "w0039",
+          "w0002",
+          "w0515",
+          "w0750"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "A",
+        "hanzi": "好，再见！",
+        "tokens": [
+          "好",
+          "，",
+          "再见",
+          "！"
+        ],
+        "pinyin": "hǎo | ， | zài jiàn | ！",
+        "english": "OK, bye!",
+        "wordIds": [
+          "w0009",
+          "w0213"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "B",
+        "hanzi": "再见！",
+        "tokens": [
+          "再见",
+          "！"
+        ],
+        "pinyin": "zài jiàn | ！",
+        "english": "Bye!",
+        "wordIds": [
+          "w0213"
+        ],
+        "source": "tatoeba",
+        "reviewed": true,
+        "tatoeba": {
+          "id": 336477,
+          "author": "fucongcong"
+        }
+      }
     ]
   }
 ]
