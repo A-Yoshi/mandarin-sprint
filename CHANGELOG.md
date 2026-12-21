@@ -2,7 +2,22 @@
 
 ## Unreleased
 
+### Changed
+
+- **XP now follows study time** (about 10 XP a minute), and a card earns the
+  same XP whatever you rate it. Today's goal is your session length in XP
+  (150 / 300 / 450); a day counts for the streak at 100 XP (about ten
+  minutes). Journey stars: ★ studied, ★★ streak day, ★★★ a full session.
+  Levels and totals are recalculated on the new scale, so they are lower
+  than before; your saved progress is unchanged.
+- **Honest pace:** Settings, Stats and the journey show how many new words a
+  day your session length keeps up with (about one per three minutes),
+  instead of implying 33 a day fits in 30 minutes.
+
 ### Added
+
+- **Remembered words** on Today and Stats: words you recalled on a later day
+  and haven't forgotten since. Three new achievements for 100, 250 and 500.
 
 - **Phase 9: journey, achievements and stats.**
   - **Journey** (bottom nav): the 30 days as a winding path through five

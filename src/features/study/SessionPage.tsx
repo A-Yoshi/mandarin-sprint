@@ -5,7 +5,7 @@ import { useDataset } from '../../data/load';
 import type { Word } from '../../data/schema';
 import { BOOTCAMP } from '../bootcamp/curriculum';
 import type { StudyDeck } from '../../srs/deck';
-import { DAILY_GOAL_XP } from '../../srs/progress';
+import { dailyGoalXp } from '../../srs/progress';
 import { nextWords } from '../../srs/queue';
 import { planSession, stepSeconds, type SessionMode, type Step } from '../../srs/session';
 import { useSettings } from '../../state/settings';
@@ -82,7 +82,7 @@ function Session({ deck, mode }: { deck: StudyDeck; mode: SessionMode }) {
         bootcampDay: t.bootcampDay,
         shadowSentences: t.practiceSentences,
       }),
-      goalMetAtStart: t.summary.goalMet,
+      goalMetAtStart: t.summary.todayXp >= dailyGoalXp(minutes),
     };
   });
   const [index, setIndex] = useState(0);
@@ -296,9 +296,10 @@ function Summary({
   deck: StudyDeck;
 }) {
   const perDay = useSettings((s) => s.newWordsPerDay);
+  const goal = dailyGoalXp(useSettings((s) => s.sessionMinutes));
   const [info] = useState(() => {
     const t = todayNumbers(latestState(deck), Date.now(), perDay);
-    return { t, firstGoal: !goalMetAtStart && t.summary.goalMet };
+    return { t, firstGoal: !goalMetAtStart && t.summary.todayXp >= goal };
   });
   const { t, firstGoal } = info;
   const played = useRef(false);
@@ -329,7 +330,7 @@ function Summary({
         <li>
           <span>Today</span>
           <strong>
-            {t.summary.todayXp} / {DAILY_GOAL_XP} XP
+            {t.summary.todayXp} / {goal} XP
           </strong>
         </li>
         <li>

@@ -5,6 +5,7 @@ import { useMandarinVoices, voiceInstallHelp } from '../../audio/useVoices';
 import { formatUpdated } from '../../lib/formatUpdated';
 import { reloadToLatest, useUpdates } from '../../app/updates';
 import { useSettings, type Settings } from '../../state/settings';
+import { sustainableNewWords } from '../../srs/session';
 import { Button } from '../../ui/Button';
 import { Card } from '../../ui/Card';
 import { toast } from '../../ui/toast';
@@ -232,7 +233,7 @@ export function SettingsPage() {
         </h2>
         <Slider
           label="New words per day (after week 1)"
-          hint="33/day reaches about 850–900 words in 30 days. Higher means more daily reviews."
+          hint={`The most a day can bring. Sessions fit the length you pick on Today: ${s.sessionMinutes} minutes a day keeps up with about ${sustainableNewWords(s.sessionMinutes)} new words; 33 a day (850 words in 30 days) takes about 2 hours a day once reviews build up.`}
           value={s.newWordsPerDay}
           min={15}
           max={45}

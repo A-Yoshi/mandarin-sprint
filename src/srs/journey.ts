@@ -5,7 +5,7 @@
 import { PLAN } from '../data/plan';
 import type { DerivedState } from './engine';
 import { bootcampStatus } from './practice';
-import { DAILY_GOAL_XP, summarize } from './progress';
+import { STREAK_XP, summarize } from './progress';
 import { plannedWords } from './stats';
 import { journeyDay } from './time';
 
@@ -39,14 +39,15 @@ export interface JourneyNode {
 }
 
 /**
- * ★ studied that day · ★★ daily goal met · ★★★ goal met and the day's new
- * words learned (bootcamp days: that day's test passed instead).
+ * ★ studied that day · ★★ the day counted for the streak · ★★★ a full
+ * session's XP (`goalXp`), and on bootcamp days that day's test passed.
  */
 export function journeyNodes(
   state: Pick<DerivedState, 'learned' | 'startDay' | 'effective' | 'dayOf'>,
   today: number,
   perDay: number,
   totalWords: number,
+  goalXp: number,
 ): JourneyNode[] {
   const start = state.startDay ?? today;
   const current = journeyDay(today, start);
@@ -55,7 +56,6 @@ export function journeyNodes(
   const learnedOn = new Map<number, number>();
   for (const w of state.learned.values())
     learnedOn.set(w.learnedDay, (learnedOn.get(w.learnedDay) ?? 0) + 1);
-  const learnedTotal = state.learned.size;
 
   return Array.from({ length: PLAN.days }, (_, i) => {
     const day = i + 1;
@@ -64,11 +64,8 @@ export function journeyNodes(
     const wordsLearned = learnedOn.get(studyDay) ?? 0;
     const wordsPlanned =
       plannedWords(day, perDay, totalWords) - plannedWords(day - 1, perDay, totalWords);
-    const fullDay =
-      day <= PLAN.bootcampDays
-        ? boot.passed.has(day)
-        : wordsLearned >= wordsPlanned || learnedTotal >= totalWords;
-    const stars: JourneyNode['stars'] = xp <= 0 ? 0 : xp < DAILY_GOAL_XP ? 1 : fullDay ? 3 : 2;
+    const fullDay = xp >= goalXp && (day > PLAN.bootcampDays || boot.passed.has(day));
+    const stars: JourneyNode['stars'] = xp <= 0 ? 0 : xp < STREAK_XP ? 1 : fullDay ? 3 : 2;
     const status: NodeStatus =
       day > current ? 'locked' : day === current ? 'today' : stars > 0 ? 'done' : 'missed';
     const region = REGIONS.find((r) => day >= r.from && day <= r.to)!.name;

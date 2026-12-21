@@ -1,8 +1,9 @@
 import { useMemo } from 'react';
 import { useNow } from '../../app/useNow';
 import { useMandarinVoices, voiceInstallHelp } from '../../audio/useVoices';
-import { PLAN, PLAN_TOTAL_WORDS } from '../../data/plan';
-import { DAILY_GOAL_XP } from '../../srs/progress';
+import { PLAN } from '../../data/plan';
+import { dailyGoalXp, STREAK_XP } from '../../srs/progress';
+import { rememberedWords } from '../../srs/stats';
 import { SESSION_LENGTHS, SECONDS } from '../../srs/session';
 import { dayToIso } from '../../srs/time';
 import { useSettings } from '../../state/settings';
@@ -22,9 +23,11 @@ export function TodayPage() {
   const study = useStudy();
   const now = useNow();
   const perDay = useSettings((s) => s.newWordsPerDay);
+  const goal = dailyGoalXp(useSettings((s) => s.sessionMinutes));
   const state = study.status === 'ready' ? study.state : null;
   const t = useMemo(() => (state ? todayNumbers(state, now, perDay) : null), [state, now, perDay]);
   const learnedTotal = state?.learned.size ?? 0;
+  const remembered = useMemo(() => (state ? rememberedWords(state).size : 0), [state]);
 
   return (
     <div className={`${styles.page} anim-fade-in`}>
@@ -51,13 +54,13 @@ export function TodayPage() {
       {t && (
         <Card className={styles.stats} aria-label="Progress">
           <ProgressRing
-            value={t.summary.todayXp / DAILY_GOAL_XP}
+            value={t.summary.todayXp / goal}
             label="Today’s goal progress"
             color="var(--primary)"
           >
             <span className={styles.ringText}>
-              {Math.min(t.summary.todayXp, DAILY_GOAL_XP)}
-              <span className={styles.ringSub}>/ {DAILY_GOAL_XP} XP</span>
+              {Math.min(t.summary.todayXp, goal)}
+              <span className={styles.ringSub}>/ {goal} XP</span>
             </span>
           </ProgressRing>
           <div className={styles.statText}>
@@ -72,12 +75,18 @@ export function TodayPage() {
                       · {t.summary.freezes} freeze{t.summary.freezes > 1 ? 's' : ''}
                     </span>
                   )}
+                  {!t.summary.streakMet && (
+                    <span className={styles.sub}>
+                      {' '}
+                      · {STREAK_XP - t.summary.todayXp} XP to count today
+                    </span>
+                  )}
                 </dd>
               </div>
               <div>
                 <dt>Words</dt>
                 <dd>
-                  {learnedTotal} <span className={styles.sub}>/ {PLAN_TOTAL_WORDS}</span>
+                  {learnedTotal} <span className={styles.sub}>· {remembered} remembered</span>
                 </dd>
               </div>
             </dl>

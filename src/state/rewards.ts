@@ -17,7 +17,7 @@ import {
 import type { DerivedState } from '../srs/engine';
 import { bootcampStatus, toneAccuracy } from '../srs/practice';
 import { summarize, type ProgressSummary } from '../srs/progress';
-import { finished } from '../srs/stats';
+import { finished, rememberedWords } from '../srs/stats';
 import { useStudy } from './study';
 
 /** Characters in the words learned so far. */
@@ -46,6 +46,7 @@ export function achievementInput(args: {
   }).length;
   return {
     wordsLearned: state.learned.size,
+    wordsRemembered: rememberedWords(state).size,
     totalWords: args.wordsById.size,
     charactersKnown: knownCharacters(state, args.wordsById).size,
     bootcampPassed: bootcampStatus(state.effective).passed.size,

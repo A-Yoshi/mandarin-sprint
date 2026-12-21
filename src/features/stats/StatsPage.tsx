@@ -6,6 +6,7 @@ import type { AchievementStatus } from '../../srs/achievements';
 import type { CardType } from '../../srs/cards';
 import { toneAccuracy, weakest } from '../../srs/practice';
 import { forecast } from '../../srs/queue';
+import { sustainableNewWords } from '../../srs/session';
 import {
   learnedByDay,
   minutesByDay,
@@ -42,6 +43,8 @@ const TYPE_NAMES: Record<CardType, string> = {
 export function StatsPage() {
   const r = useRewards();
   const perDay = useSettings((s) => s.newWordsPerDay);
+  const minutesSetting = useSettings((s) => s.sessionMinutes);
+  const pace = Math.min(perDay, sustainableNewWords(minutesSetting));
   const retention = useSettings((s) => s.targetRetention);
 
   const data = useMemo(() => {
@@ -51,7 +54,7 @@ export function StatsPage() {
     const days = Math.max(PLAN.days, current);
     const learned = learnedByDay(state, days).slice(0, current);
     const target = Array.from({ length: days }, (_, i) =>
-      plannedWords(i + 1, perDay, wordsById.size),
+      plannedWords(i + 1, pace, wordsById.size),
     );
     const minutes = minutesByDay(state.effective, state.dayOf);
     const recent = Array.from({ length: 14 }, (_, i) => today - 13 + i);
@@ -85,7 +88,7 @@ export function StatsPage() {
       })),
       characters: knownCharacters(state, wordsById).size,
     };
-  }, [r, perDay]);
+  }, [r, pace]);
 
   if (r.status === 'error') return <Card role="alert">Couldn’t load your stats. {r.error}</Card>;
   if (r.status !== 'ready' || !data)
@@ -105,6 +108,7 @@ export function StatsPage() {
       <Card>
         <dl className={styles.tiles}>
           <Tile label="Words learned" value={input.wordsLearned} of={input.totalWords} />
+          <Tile label="Words remembered" value={input.wordsRemembered} />
           <Tile label="Characters known" value={data.characters} />
           <Tile
             label="Level"
@@ -128,15 +132,20 @@ export function StatsPage() {
         <LineWithTarget
           title="Words learned"
           unit="words"
-          columns={['Day', 'Learned', 'Plan']}
+          columns={['Day', 'Learned', 'Your pace']}
           xs={Array.from({ length: data.days }, (_, i) => `Day ${i + 1}`)}
           values={data.learned}
           target={data.target}
           valueName="learned"
-          targetName="Plan"
+          targetName="Your pace"
         />
         <p className={styles.note}>
-          The dashed line is the plan at {perDay} new words a day after the bootcamp week.
+          The dashed line is {pace} new words a day after the bootcamp week: what {minutesSetting}
+          -minute sessions keep up with
+          {pace < perDay ? ` (your setting allows ${perDay})` : ''}. That’s about{' '}
+          {plannedWords(PLAN.days, pace, wordsById.size)} words by day {PLAN.days}.{' '}
+          <strong>Remembered</strong> counts words you recalled on a later day and haven’t forgotten
+          since.
         </p>
       </Card>
 

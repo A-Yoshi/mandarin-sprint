@@ -24,6 +24,15 @@ export const SECONDS = {
 export const SHARES = { reviews: 0.45, learn: 0.25, listening: 0.15, practice: 0.15 } as const;
 
 export const SESSION_LENGTHS = [15, 30, 45] as const;
+
+/**
+ * New words a day that one session of this length keeps up with once reviews
+ * build up: about one per three minutes. From a 30-day simulation of this
+ * planner (12% of reviews forgotten): 15 min ≈ 5, 30 min ≈ 10, 45 min ≈ 15.
+ * Setting more new words a day than this doesn't make sessions longer; the
+ * extra words just wait.
+ */
+export const sustainableNewWords = (minutes: number) => Math.round(minutes / 3);
 export type SessionLength = (typeof SESSION_LENGTHS)[number];
 export type SessionMode = 'today' | 'reviews' | 'listening';
 

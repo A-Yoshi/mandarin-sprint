@@ -2,6 +2,8 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useNow } from '../../app/useNow';
 import { journeyNodes, REGIONS, type JourneyNode } from '../../srs/journey';
+import { dailyGoalXp, STREAK_XP } from '../../srs/progress';
+import { sustainableNewWords } from '../../srs/session';
 import { useSettings } from '../../state/settings';
 import { Card } from '../../ui/Card';
 import { contentStatus, type ContentStatus } from '../missions/content';
@@ -26,7 +28,11 @@ const nodeX = (day: number) => 50 + 26 * Math.sin((day - 1) * 0.85);
 export function JourneyPage() {
   const missions = useCourse('missions');
   const passages = useCourse('passages');
-  const perDay = useSettings((s) => s.newWordsPerDay);
+  const maxPerDay = useSettings((s) => s.newWordsPerDay);
+  const minutes = useSettings((s) => s.sessionMinutes);
+  const goalXp = dailyGoalXp(minutes);
+  // Planned words per day at the pace the session length keeps up with.
+  const perDay = Math.min(maxPerDay, sustainableNewWords(minutes));
   const now = useNow();
   const [selected, setSelected] = useState<number | null>(null);
   const todayRef = useRef<HTMLButtonElement>(null);
@@ -36,7 +42,7 @@ export function JourneyPage() {
     if (missions.status !== 'ready' || passages.status !== 'ready') return null;
     const state = missions.state;
     const today = state.dayOf(now);
-    const nodes = journeyNodes(state, today, perDay, missions.wordsById.size);
+    const nodes = journeyNodes(state, today, perDay, missions.wordsById.size, goalXp);
     const landmarks: Landmark[] = [
       ...missions.items.map((m) => ({
         kind: 'mission' as const,
@@ -54,7 +60,7 @@ export function JourneyPage() {
       })),
     ];
     return { nodes, landmarks };
-  }, [missions, passages, perDay, now]);
+  }, [missions, passages, perDay, goalXp, now]);
 
   const current = map?.nodes.find((n) => n.status === 'today')?.day ?? null;
   useEffect(() => {
@@ -111,8 +117,8 @@ export function JourneyPage() {
         {current !== null && current <= 30
           ? `Day ${current} of 30 · ${stars} of 90 stars`
           : `${stars} of 90 stars`}
-        . ★ you studied · ★★ daily goal · ★★★ goal and the day’s new words (in week 1, the day’s
-        test).
+        . ★ you studied · ★★ {STREAK_XP} XP (the streak counts) · ★★★ a full session, {goalXp} XP
+        (in week 1, also the day’s test).
       </p>
 
       <DayDetail node={show} landmarks={map.landmarks.filter((l) => l.day === show.day)} />

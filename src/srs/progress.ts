@@ -1,33 +1,48 @@
 /**
- * XP, levels and streaks, derived from the event log. A day counts toward the
- * streak once the learner earns DAILY_GOAL_XP. Every 7 days of streak earns a
- * freeze, which covers one missed day automatically.
+ * XP, levels and streaks, derived from the event log. XP tracks study time:
+ * about 10 XP per minute, whatever the answer, so there's nothing to gain by
+ * rating a card higher than it deserves. A day counts toward the streak once
+ * the learner earns STREAK_XP (about ten minutes); the daily goal on Today is
+ * the chosen session length in XP. Every 7 days of streak earns a freeze,
+ * which covers one missed day automatically.
  */
 import type { ProgressEvent } from './events';
 
+/** XP per minute of study, the scale every value below follows. */
+export const XP_PER_MINUTE = 10;
+
 export const XP = {
-  review: { 1: 2, 2: 6, 3: 8, 4: 10 },
-  learned: 15,
+  // ~12 s a card. The same for every rating, on purpose.
+  review: 2,
+  // ~60 s to meet a word: hear it, see it, write it.
+  learned: 10,
   activity: {
-    bootcamp: 20,
-    'tone-drill': 10,
-    // Per sentence or word practised (phase 6).
-    listening: 4,
-    shadowing: 8,
-    speaking: 6,
-    mission: 40,
-    reading: 30,
+    // Per lesson or test (~2.5 min).
+    bootcamp: 25,
+    // Per round (~2.5 min).
+    'tone-drill': 25,
+    // Per sentence or word practised.
+    listening: 2,
+    shadowing: 5,
+    speaking: 2,
+    // Per mission (~5 min) or passage (~4 min).
+    mission: 50,
+    reading: 40,
   },
 } as const;
 
-export const DAILY_GOAL_XP = 50;
+/** XP that makes a day count for the streak: about ten minutes of study. */
+export const STREAK_XP = 100;
+
+/** Today's goal: the chosen session length, in XP. */
+export const dailyGoalXp = (sessionMinutes: number) => sessionMinutes * XP_PER_MINUTE;
 export const FREEZE_EVERY = 7;
 export const MAX_FREEZES = 2;
 
 export function eventXp(e: ProgressEvent): number {
   switch (e.type) {
     case 'review':
-      return XP.review[e.rating];
+      return XP.review;
     case 'learned':
       return XP.learned;
     case 'activity': {
@@ -41,7 +56,7 @@ export function eventXp(e: ProgressEvent): number {
   }
 }
 
-/** XP needed to reach `level` (level 1 needs 0): 100, 300, 600, 1000, ... */
+/** XP needed to reach `level` (level 1 needs 0): 100, 300, 600, 1000, ... (level 10 ≈ 15 days of 30-minute sessions) */
 export const xpForLevel = (level: number) => (100 * (level - 1) * level) / 2;
 
 export function levelFor(xp: number): { level: number; into: number; span: number } {
@@ -62,8 +77,8 @@ export interface ProgressSummary {
   freezes: number;
   /** Days that a freeze covered. */
   frozenDays: number[];
-  /** Has today's goal been met? */
-  goalMet: boolean;
+  /** Has today counted for the streak yet? */
+  streakMet: boolean;
 }
 
 /** `events` must be effective events (undos applied). */
@@ -81,7 +96,7 @@ export function summarize(
     const d = dayOf(e.at);
     xpByDay.set(d, (xpByDay.get(d) ?? 0) + xp);
   }
-  const active = (d: number) => (xpByDay.get(d) ?? 0) >= DAILY_GOAL_XP;
+  const active = (d: number) => (xpByDay.get(d) ?? 0) >= STREAK_XP;
   const days = [...xpByDay.keys()];
   let streak = 0;
   let best = 0;
@@ -115,6 +130,6 @@ export function summarize(
     bestStreak: best,
     freezes,
     frozenDays,
-    goalMet: todayXp >= DAILY_GOAL_XP,
+    streakMet: todayXp >= STREAK_XP,
   };
 }

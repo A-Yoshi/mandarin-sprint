@@ -410,7 +410,8 @@ celebration may be skipped or repeated. A jump of more than three events at
 once (an import, first load) is recorded without celebrating.
 
 - **Stars:** ★ any XP that day, ★★ the daily goal (50 XP), ★★★ the goal plus
-  the day's planned new words (bootcamp days: that day's test passed). Days
+  the day's planned new words (bootcamp days: that day's test passed).
+  _Changed in phase 10, see "XP follows study time" below._ Days
   follow the learner's own start day, not the calendar.
 - **True retention** per card type: reviews at least one study day after the
   card's previous review, not rated Again. First sightings and same-day
@@ -421,10 +422,41 @@ once (an import, first load) is recorded without celebrating.
   page says "≈" and notes it.
 - **The daily goal stays in XP.** The spec allowed minutes instead, but time
   is partly estimated, and changing what counts as a goal day would rewrite
-  past streaks. Revisit if timing is added to every activity.
+  past streaks. Revisit if timing is added to every activity. _Phase 10 keeps
+  XP but makes it track time; see below._
 - **Charts** are hand-made SVG (no chart library): one data color validated
   for contrast and colour-blind separation on both themes, a dashed reference
   line for the plan, hover/touch/arrow-key readouts and a table view.
+
+## XP follows study time, and "remembered" sits beside "learned" (phase 10)
+
+The first XP table made the 50 XP goal take about a minute (four new words),
+reached level 45 in a month, and paid up to 5× more for a card rated Easy than
+Again, a reason to rate generously, which makes FSRS schedule worse.
+
+- **About 10 XP per minute** of study, using the same per-item times as the
+  session planner: a review 2 XP (any rating), a new word 10, a listening or
+  speaking item 2, a shadowed sentence 5, a tone round or bootcamp lesson 25,
+  a reading passage 40, a mission 50. Activities with a score still scale
+  from half to full XP.
+- **Today's goal is the session length** in XP (15 / 30 / 45 min → 150 / 300 /
+  450). The **streak** needs 100 XP (about ten minutes), a fixed bar, so
+  changing the session length never rewrites past streaks.
+- **Stars:** ★ studied, ★★ 100 XP (the streak counted), ★★★ a full session's
+  XP, and on bootcamp days that day's test too. "The day's planned words" is
+  dropped: the plan's 33/day isn't reachable in a normal session (below).
+- XP, levels and stars are recomputed from the log, so existing totals drop
+  to the new scale. Nothing saved changes; achievements already celebrated
+  stay celebrated.
+- **Remembered words:** a word counts once one of its cards is recalled (not
+  Again) on a later study day than its previous review, and leaves again if
+  its latest review is Again. Shown on Today and Stats; three new
+  achievements (100 / 250 / 500 remembered). The "learn N words" ones stay.
+- **Honest pace:** a 30-day simulation of the planner (12% of reviews
+  forgotten) shows a session keeps up with about one new word per three
+  minutes (15 min ≈ 5, 30 ≈ 10, 45 ≈ 15 a day). 33/day needs about two hours
+  a day by week three. The new-words setting stays as the ceiling; Settings,
+  Stats and the journey now show the pace the session length supports.
 
 ## 2026-12-21: HSK bonus words (planned, after phase 10)
 

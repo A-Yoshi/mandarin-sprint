@@ -49,7 +49,7 @@ test('daily session: learn a word, review it, undo, and it is all saved', async 
   await page.goto('/#/');
   await page.reload();
   const words = page.getByRole('group', { name: 'Progress' }).or(page.getByLabel('Progress'));
-  await expect(words.getByText(/^1\s*\/ 850/)).toBeVisible();
+  await expect(words.getByText(/^1\s*· 0 remembered/)).toBeVisible();
   await expect(page.getByText(/New words left/)).toBeVisible();
   expect(errors).toEqual([]);
 });

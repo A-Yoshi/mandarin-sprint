@@ -4,6 +4,8 @@
  */
 export interface AchievementInput {
   wordsLearned: number;
+  /** Words recalled on a later day and not lapsed since (see rememberedWords). */
+  wordsRemembered: number;
   totalWords: number;
   charactersKnown: number;
   bootcampPassed: number;
@@ -37,6 +39,14 @@ const words = (n: number, title: string): Achievement => ({
   target: () => n,
 });
 
+const remembered = (n: number, title: string): Achievement => ({
+  id: `remembered-${n}`,
+  title,
+  description: `Remember ${n} words: recalled on a later day, with no lapse since.`,
+  progress: (a) => a.wordsRemembered,
+  target: () => n,
+});
+
 export const ACHIEVEMENTS: readonly Achievement[] = [
   {
     id: 'first-word',
@@ -62,6 +72,9 @@ export const ACHIEVEMENTS: readonly Achievement[] = [
   words(100, 'First 100 words'),
   words(250, '250 words'),
   words(500, '500 words'),
+  remembered(100, 'They stuck: 100'),
+  remembered(250, 'They stuck: 250'),
+  remembered(500, 'They stuck: 500'),
   {
     id: 'words-plan',
     title: 'Month one',
@@ -121,14 +134,14 @@ export const ACHIEVEMENTS: readonly Achievement[] = [
   {
     id: 'streak-7',
     title: 'One week',
-    description: 'Meet your daily goal 7 days in a row.',
+    description: 'Study 10 minutes or more 7 days in a row.',
     progress: (a) => a.bestStreak,
     target: () => 7,
   },
   {
     id: 'streak-30',
     title: 'Thirty days',
-    description: 'Meet your daily goal 30 days in a row.',
+    description: 'Study 10 minutes or more 30 days in a row.',
     progress: (a) => a.bestStreak,
     target: () => 30,
   },

@@ -56,6 +56,28 @@ export function retentionByType(state: Pick<DerivedState, 'cards' | 'dayOf'>): R
   return order.map((t) => by.get(t)).filter((r): r is Retention => !!r);
 }
 
+/**
+ * Words that have stuck, not just been met: one of the word's cards was
+ * recalled (not Again) on a later study day than its previous review, and the
+ * word's most recent review wasn't Again. A lapse takes the word out until it
+ * is recalled again.
+ */
+export function rememberedWords(state: Pick<DerivedState, 'cards' | 'dayOf'>): Set<string> {
+  const recalled = new Set<string>();
+  const last = new Map<string, { at: number; rating: number }>();
+  for (const card of state.cards.values()) {
+    const h = card.history;
+    const id = card.spec.wordId;
+    for (let i = 1; i < h.length; i++)
+      if (h[i]!.rating > 1 && state.dayOf(h[i]!.at) > state.dayOf(h[i - 1]!.at)) recalled.add(id);
+    const end = h[h.length - 1];
+    if (end && (last.get(id)?.at ?? -Infinity) <= end.at)
+      last.set(id, { at: end.at, rating: end.rating });
+  }
+  for (const id of recalled) if ((last.get(id)?.rating ?? 1) <= 1) recalled.delete(id);
+  return recalled;
+}
+
 /** Seconds assumed for events that don't record their own time. */
 export const ESTIMATED_SECONDS: Record<'review' | 'learned' | ActivityEvent['kind'], number> = {
   review: 12,

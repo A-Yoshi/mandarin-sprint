@@ -8,6 +8,7 @@ import {
   learnedByDay,
   minutesByDay,
   plannedWords,
+  rememberedWords,
   retentionByType,
   weakestWords,
 } from './stats';
@@ -71,6 +72,45 @@ describe('retentionByType', () => {
   });
 });
 
+describe('rememberedWords', () => {
+  const learn = (w: string): [NewEvent, number] => [{ type: 'learned', wordId: w }, at(1)];
+  const rev = (w: string, rating: 1 | 3, n: number, min = 0): [NewEvent, number] => [
+    { type: 'review', cardId: `recognition:${w}`, rating },
+    at(n, min),
+  ];
+
+  it('needs a recall on a later day, and drops a word after a lapse', () => {
+    const s = state(
+      log([
+        learn('w0001'),
+        learn('w0002'),
+        learn('w0003'),
+        rev('w0001', 3, 1, 1),
+        rev('w0001', 3, 1, 5), // same day only: not yet
+        rev('w0002', 3, 1, 1),
+        rev('w0002', 3, 2), // next day: remembered
+        rev('w0003', 3, 1, 1),
+        rev('w0003', 3, 2),
+        rev('w0003', 1, 4), // lapsed since
+      ]),
+    );
+    expect([...rememberedWords(s)]).toEqual(['w0002']);
+  });
+
+  it('counts a word again once a lapse is recalled', () => {
+    const s = state(
+      log([
+        learn('w0003'),
+        rev('w0003', 3, 1, 1),
+        rev('w0003', 3, 2),
+        rev('w0003', 1, 4),
+        rev('w0003', 3, 4, 10),
+      ]),
+    );
+    expect([...rememberedWords(s)]).toEqual(['w0003']);
+  });
+});
+
 describe('time and weak words', () => {
   it('uses recorded time when there is one, else an estimate', () => {
     expect(eventSeconds(makeEvent({ type: 'review', cardId: 'x', rating: 3, ms: 30_000 }))).toBe(
@@ -126,16 +166,16 @@ describe('journeyNodes', () => {
       (_, i) => [{ type: 'review', cardId: 'x', rating: 4 }, at(n, i)] as [NewEvent, number],
     );
 
-  it('gives stars per day: studied, goal met, and the full day', () => {
+  it('gives stars per day: studied, streak day, and a full session', () => {
     const s = state(
       log([
-        ...reviews(1, 2), // 20 XP: one star
-        ...reviews(2, 5), // 50 XP: goal met, but day 2's test not passed
+        ...reviews(1, 2), // 4 XP: one star
+        ...reviews(2, 80), // 160 XP: a full session, but day 2's test not passed
         [{ type: 'activity', kind: 'bootcamp', ref: 'bootcamp-test-3', score: 1 }, at(3)],
-        ...reviews(3, 3), // 20 + 30 XP and test 3 passed: three stars
+        ...reviews(3, 70), // 25 + 140 XP and test 3 passed: three stars
       ]),
     );
-    const nodes = journeyNodes(s, D0 + 4, 33, 1000);
+    const nodes = journeyNodes(s, D0 + 4, 33, 1000, 150);
     expect(nodes).toHaveLength(30);
     expect(nodes.slice(0, 6).map((n) => [n.status, n.stars])).toEqual([
       ['done', 1],
@@ -150,8 +190,15 @@ describe('journeyNodes', () => {
     expect(nodes[7]!.wordsPlanned).toBe(33);
   });
 
+  it('gives a post-bootcamp day three stars for a full session alone', () => {
+    const s = state(log([...reviews(1, 1), ...reviews(8, 50), ...reviews(9, 75)]));
+    const nodes = journeyNodes(s, D0 + 10, 33, 1000, 150);
+    expect(nodes[7]!.stars).toBe(2); // 100 XP
+    expect(nodes[8]!.stars).toBe(3); // 150 XP
+  });
+
   it('starts at day 1 before anything is studied', () => {
-    const nodes = journeyNodes(state([]), D0, 33, 1000);
+    const nodes = journeyNodes(state([]), D0, 33, 1000, 150);
     expect(nodes[0]!.status).toBe('today');
     expect(nodes[1]!.status).toBe('locked');
   });
@@ -160,6 +207,7 @@ describe('journeyNodes', () => {
 describe('achievements', () => {
   const base: AchievementInput = {
     wordsLearned: 0,
+    wordsRemembered: 0,
     totalWords: 1000,
     charactersKnown: 0,
     bootcampPassed: 0,
