@@ -399,3 +399,19 @@ As with speaking practice, recognition is opt-in and hears words rather than
 tones, so the learner always confirms the grade. Lines with the name slot are
 never sent to recognition (it can't know the learner's name). Each hint used
 lowers that line's score a little; only the final run is saved.
+
+## 2026-12-21: HSK bonus words (planned, after phase 10)
+
+The 1,000-word list is frequency-based, so it covers about 85% of HSK 3.0
+level 1 and 65% of levels 1–2 (95% / 90% of HSK 2.0 levels 1 / 1–2). A later
+phase adds a "Toward HSK" set:
+
+- The missing HSK 3.0 level 1–2 words (about 445), level 1 first, then by
+  SUBTLEX-CH frequency. They are **appended** after w0999 (ids w1000 on), so
+  the existing ids, order and saved progress are untouched.
+- Sentences from Tatoeba as for the main list; any generated ones are marked
+  unreviewed and listed in docs/REVIEW_GENERATED.md.
+- A "no pinyin" reading/review mode, since HSK papers above the lowest levels
+  are in characters only.
+- Optional per learner: the set starts after the 30-day plan, or can be
+  switched on in Settings.
