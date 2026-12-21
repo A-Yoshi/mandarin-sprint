@@ -17,6 +17,10 @@
       content="Learn to speak and read Mandarin Chinese from zero, one sentence at a time."
     />
     <title>Mandarin Sprint</title>
+    <!-- Course data every page needs: start it with the app, not after it. -->
+    <link rel="preload" href="/data/words.json" as="fetch" crossorigin fetchpriority="low" />
+    <link rel="preload" href="/data/sentences.json" as="fetch" crossorigin fetchpriority="low" />
+    <link rel="preload" href="/data/characters.json" as="fetch" crossorigin fetchpriority="low" />
   </head>
   <body>
     <div id="root"></div>

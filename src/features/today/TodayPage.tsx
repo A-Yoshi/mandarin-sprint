@@ -49,61 +49,70 @@ export function TodayPage() {
         </Card>
       )}
 
-      <SessionCard t={t} />
+      {study.status === 'loading' ? (
+        // Holds the page's height while the data loads, so nothing jumps.
+        <div className={styles.loading} role="status">
+          <span className="visually-hidden">Loading today…</span>
+        </div>
+      ) : (
+        <>
+          <SessionCard t={t} />
 
-      {t && (
-        <Card className={styles.stats} aria-label="Progress">
-          <ProgressRing
-            value={t.summary.todayXp / goal}
-            label="Today’s goal progress"
-            color="var(--primary)"
-          >
-            <span className={styles.ringText}>
-              {Math.min(t.summary.todayXp, goal)}
-              <span className={styles.ringSub}>/ {goal} XP</span>
-            </span>
-          </ProgressRing>
-          <div className={styles.statText}>
-            <dl className={styles.facts}>
-              <div>
-                <dt>Streak</dt>
-                <dd>
-                  {t.summary.streak} day{t.summary.streak === 1 ? '' : 's'}
-                  {t.summary.freezes > 0 && (
-                    <span className={styles.sub}>
-                      {' '}
-                      · {t.summary.freezes} freeze{t.summary.freezes > 1 ? 's' : ''}
-                    </span>
-                  )}
-                  {!t.summary.streakMet && (
-                    <span className={styles.sub}>
-                      {' '}
-                      · {STREAK_XP - t.summary.todayXp} XP to count today
-                    </span>
-                  )}
-                </dd>
+          {t && (
+            <Card className={styles.stats} aria-label="Progress">
+              <ProgressRing
+                value={t.summary.todayXp / goal}
+                label="Today’s goal progress"
+                color="var(--primary)"
+              >
+                <span className={styles.ringText}>
+                  {Math.min(t.summary.todayXp, goal)}
+                  <span className={styles.ringSub}>/ {goal} XP</span>
+                </span>
+              </ProgressRing>
+              <div className={styles.statText}>
+                <dl className={styles.facts}>
+                  <div>
+                    <dt>Streak</dt>
+                    <dd>
+                      {t.summary.streak} day{t.summary.streak === 1 ? '' : 's'}
+                      {t.summary.freezes > 0 && (
+                        <span className={styles.sub}>
+                          {' '}
+                          · {t.summary.freezes} freeze{t.summary.freezes > 1 ? 's' : ''}
+                        </span>
+                      )}
+                      {!t.summary.streakMet && (
+                        <span className={styles.sub}>
+                          {' '}
+                          · {STREAK_XP - t.summary.todayXp} XP to count today
+                        </span>
+                      )}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Words</dt>
+                    <dd>
+                      {learnedTotal} <span className={styles.sub}>· {remembered} remembered</span>
+                    </dd>
+                  </div>
+                </dl>
+                <XPBar
+                  level={t.summary.level.level}
+                  current={t.summary.level.into}
+                  needed={t.summary.level.span}
+                />
               </div>
-              <div>
-                <dt>Words</dt>
-                <dd>
-                  {learnedTotal} <span className={styles.sub}>· {remembered} remembered</span>
-                </dd>
-              </div>
-            </dl>
-            <XPBar
-              level={t.summary.level.level}
-              current={t.summary.level.into}
-              needed={t.summary.level.span}
-            />
-          </div>
-        </Card>
+            </Card>
+          )}
+
+          {state && <ContentCard state={state} />}
+
+          {t && <Forecast t={t} />}
+
+          <BootcampCard />
+        </>
       )}
-
-      {state && <ContentCard state={state} />}
-
-      {t && <Forecast t={t} />}
-
-      <BootcampCard />
     </div>
   );
 }

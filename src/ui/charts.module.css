@@ -186,3 +186,11 @@
 .barNote {
   color: var(--text-faint);
 }
+
+@media (pointer: coarse) {
+  .table summary {
+    display: flex;
+    align-items: center;
+    min-height: var(--touch-min);
+  }
+}

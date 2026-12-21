@@ -71,6 +71,28 @@ const pwa = VitePWA({
 export default defineConfig({
   base: process.env.VITE_BASE ?? '/',
   plugins: [react(), versionFile, pwa],
+  css: {
+    postcss: {
+      plugins: [
+        {
+          // Fontsource lists a .woff fallback beside each .woff2. Every browser
+          // the app supports reads woff2, and the extra URLs nearly double the
+          // render-blocking CSS (the Chinese font has ~100 subsets).
+          postcssPlugin: 'woff2-only',
+          AtRule: {
+            'font-face': (rule) => {
+              rule.walkDecls('src', (d) => {
+                d.value = d.value
+                  .split(/,(?![^(]*\))/)
+                  .filter((part) => !/format\(["']?woff["']?\)/.test(part))
+                  .join(',');
+              });
+            },
+          },
+        },
+      ],
+    },
+  },
   test: {
     environment: 'jsdom',
     globals: true,

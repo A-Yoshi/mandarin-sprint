@@ -487,6 +487,34 @@ the worker never reads or clears it.
   workbox-build. They run only at build time on our own files, never in the
   app.
 
+## Performance and touch targets (phase 10)
+
+Lighthouse (mobile, simulated slow 4G, cold cache) went from 53 to 78;
+desktop 97; a return visit on mobile, served by the service worker, 100.
+Accessibility and best practices are 100.
+
+- **No layout shift:** Today holds its height while the data loads instead of
+  drawing the bootcamp card first and pushing it down (CLS 0.43 → 0).
+- **Smaller render-blocking CSS:** the Chinese font's ~100 `@font-face` rules
+  load after first paint (Chinese shows in the system font for a moment on a
+  first visit), and a small PostCSS step drops the `.woff` fallbacks every
+  supported browser ignores. The app's own CSS is now 4 KB gzipped.
+- **motion** is no longer in the first bundle (only the flip card uses it;
+  it already honours reduced motion itself). First-load JS is about
+  105 KB gzipped, under the 300 KB budget.
+- The three data files every page needs are preloaded at low priority, so
+  they start early without slowing the app's own code.
+- **What's left:** a first visit downloads about 260 KB of course data
+  (gzipped) before Today can be drawn, which caps the cold mobile score.
+  Splitting the sentence data so Today needs only an index would help; not
+  worth the risk to the core state code this phase, since every later visit
+  is served offline.
+- **Touch targets:** on touch screens small buttons, segmented controls,
+  back links, chart "Show as a table", journey landmarks and the header link
+  are at least 44px. Exceptions: pinyin chart cells (32px, a dense reference
+  grid; still above the 24px WCAG 2.2 AA minimum) and Settings checkboxes,
+  whose whole label row is the tap target.
+
 ## 2026-12-21: HSK bonus words (planned, after phase 10)
 
 The 1,000-word list is frequency-based, so it covers about 85% of HSK 3.0

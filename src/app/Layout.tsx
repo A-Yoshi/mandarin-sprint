@@ -3,7 +3,6 @@ import { Link, NavLink, Outlet } from 'react-router-dom';
 import { RewardWatcher } from './RewardWatcher';
 import { StorageBanner } from './StorageBanner';
 import { UpdateBanner } from './UpdateBanner';
-import { MotionConfig } from 'motion/react';
 import { sfx } from '../audio/sfx';
 import { useSettings } from '../state/settings';
 import { Button } from '../ui/Button';
@@ -38,7 +37,7 @@ export function Layout() {
   useHotkey('?', () => setShowKeys(true));
 
   return (
-    <MotionConfig reducedMotion="user">
+    <>
       <a
         href="#main"
         className={styles.skip}
@@ -99,6 +98,6 @@ export function Layout() {
       <ShortcutSheet open={showKeys} onClose={() => setShowKeys(false)} />
       <RewardWatcher />
       <ToastRegion />
-    </MotionConfig>
+    </>
   );
 }

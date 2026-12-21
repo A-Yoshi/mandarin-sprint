@@ -126,3 +126,12 @@ a {
   cursor: pointer;
   font: inherit;
 }
+
+/* Text-style buttons and back links get a full-size tap area on touch screens. */
+@media (pointer: coarse) {
+  .link-button {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-min);
+  }
+}

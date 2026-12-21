@@ -4,6 +4,9 @@
 
 ### Changed
 
+- **Faster first load and no jumping:** Today keeps its layout while loading,
+  the Chinese font no longer blocks the first paint, and the first download
+  is smaller. Buttons and links are at least 44px tall on touch screens.
 - **XP now follows study time** (about 10 XP a minute), and a card earns the
   same XP whatever you rate it. Today's goal is your session length in XP
   (150 / 300 / 450); a day counts for the streak at 100 XP (about ten

@@ -99,3 +99,10 @@
 .block {
   width: 100%;
 }
+
+/* Small buttons stay compact with a mouse but reach 44px on touch screens. */
+@media (pointer: coarse) {
+  .sm {
+    min-height: var(--touch-min);
+  }
+}
