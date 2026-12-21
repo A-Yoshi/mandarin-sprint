@@ -6,6 +6,7 @@ import {
   groupTokens,
   hasSlot,
   lineSyllables,
+  runMs,
   shuffled,
   spokenLine,
 } from './content';
@@ -88,5 +89,13 @@ describe('groupTokens', () => {
       [1, 2],
       [3, 4, 5, 6],
     ]);
+  });
+});
+
+describe('runMs', () => {
+  it('caps the saved time of a run', () => {
+    expect(runMs(1000, 61_000)).toBe(60_000);
+    expect(runMs(0, 3 * 3_600_000)).toBe(20 * 60_000);
+    expect(runMs(5000, 1000)).toBe(0);
   });
 });

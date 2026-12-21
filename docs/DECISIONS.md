@@ -400,6 +400,32 @@ tones, so the learner always confirms the grade. Lines with the name slot are
 never sent to recognition (it can't know the learner's name). Each hint used
 lowers that line's score a little; only the final run is saved.
 
+## Journey stars, achievements and stats are derived, never stored
+
+Stars, achievements, XP, levels and every stat are computed from the event
+log, so an import or an undo recomputes them. The only stored reward state is
+which achievements and level have already been _celebrated_
+(`mandarin-sprint.rewards` in localStorage); losing it just means a
+celebration may be skipped or repeated. A jump of more than three events at
+once (an import, first load) is recorded without celebrating.
+
+- **Stars:** ★ any XP that day, ★★ the daily goal (50 XP), ★★★ the goal plus
+  the day's planned new words (bootcamp days: that day's test passed). Days
+  follow the learner's own start day, not the calendar.
+- **True retention** per card type: reviews at least one study day after the
+  card's previous review, not rated Again. First sightings and same-day
+  relearning are excluded, as FSRS's "true retention" does.
+- **Time studied:** reviews record their time (capped at a minute per card),
+  and missions and reading runs now record theirs (capped at 20 minutes).
+  Everything else uses a per-activity estimate (`ESTIMATED_SECONDS`), so the
+  page says "≈" and notes it.
+- **The daily goal stays in XP.** The spec allowed minutes instead, but time
+  is partly estimated, and changing what counts as a goal day would rewrite
+  past streaks. Revisit if timing is added to every activity.
+- **Charts** are hand-made SVG (no chart library): one data color validated
+  for contrast and colour-blind separation on both themes, a dashed reference
+  line for the plan, hover/touch/arrow-key readouts and a table view.
+
 ## 2026-12-21: HSK bonus words (planned, after phase 10)
 
 The 1,000-word list is frequency-based, so it covers about 85% of HSK 3.0

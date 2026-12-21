@@ -77,3 +77,8 @@ export function groupTokens(tokens: readonly string[]): number[][] {
   });
   return groups;
 }
+
+/** Longest run time saved for a mission or passage, so a tab left open doesn't count. */
+export const MAX_RUN_MS = 20 * 60_000;
+export const runMs = (startedAt: number, now = Date.now()) =>
+  Math.max(0, Math.min(MAX_RUN_MS, now - startedAt));

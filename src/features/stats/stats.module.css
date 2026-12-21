@@ -1,0 +1,153 @@
+.page {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.dim {
+  color: var(--text-dim);
+}
+
+.note {
+  color: var(--text-faint);
+  font-size: var(--text-sm);
+  margin: var(--space-2) 0 0;
+}
+
+.section {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.section h2 {
+  font-size: var(--text-lg);
+  margin: 0;
+}
+
+.section h3 {
+  font-size: var(--text-md);
+  margin: var(--space-2) 0 0;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+  gap: var(--space-3) var(--space-4);
+  margin: 0 0 var(--space-4);
+}
+
+.tiles dt {
+  color: var(--text-faint);
+  font-size: var(--text-sm);
+}
+
+.tiles dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.sub {
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  color: var(--text-faint);
+}
+
+.words {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+}
+
+.words li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-3);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.hanzi {
+  font-family: var(--font-han);
+  font-size: 26px;
+}
+
+.lapses {
+  margin-left: auto;
+  font-size: var(--text-sm);
+  color: var(--text-dim);
+}
+
+.badgeTag {
+  margin-left: var(--space-2);
+  border: 1px dashed var(--text-faint);
+  border-radius: var(--radius-sm);
+  padding: 0 6px;
+  font-size: var(--text-xs);
+}
+
+.badges {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: var(--space-3);
+}
+
+.badges li {
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+}
+
+.earned {
+  border-color: var(--border-strong) !important;
+  background: var(--correct-bg);
+}
+
+.unearned {
+  border-style: dashed !important;
+}
+
+.badgeIcon {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.earned .badgeIcon {
+  color: var(--correct);
+}
+
+.unearned .badgeIcon {
+  color: var(--text-faint);
+}
+
+.badgeProgress {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.progressTrack {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.progressTrack span {
+  display: block;
+  height: 100%;
+  background: var(--chart-1);
+}

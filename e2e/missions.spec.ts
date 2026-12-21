@@ -6,7 +6,8 @@ const DAY = 86_400_000;
 const read = <T>(name: string) => JSON.parse(readFileSync(`public/data/${name}.json`, 'utf8')) as T;
 const missions =
   read<{ id: string; title: string; wordIds: string[]; dialogue: unknown[] }[]>('missions');
-const passages = read<{ id: string; title: string; wordIds: string[] }[]>('passages');
+const passages =
+  read<{ id: string; title: string; wordIds: string[]; questions: unknown[] }[]>('passages');
 
 function trackErrors(page: Page) {
   const errors: string[] = [];
@@ -78,6 +79,9 @@ test('missions: phrases, listen, role-play and final run, then it is saved', asy
   await expect(page.getByText(/^Final run/)).toBeVisible();
   await playLines(page, m.dialogue.length);
   await expect(page.getByText('Mission complete')).toBeVisible();
+  // The first mission earns an achievement; check accessibility once its toast has settled.
+  await expect(page.getByText('Achievement: First conversation')).toBeVisible();
+  await page.waitForTimeout(600);
   await expectNoA11yViolations(page);
   await page.goto('/#/missions');
   await expect(page.getByText('Done ✓ 100%')).toBeVisible();
@@ -101,6 +105,7 @@ test('reading: tap a word, answer the questions, and it is saved', async ({ page
   await expect(
     page.getByText(p.title === 'A new friend' ? 'I have a new friend.' : /./).first(),
   ).toBeVisible();
+  await expect(page.locator('fieldset')).toHaveCount(p.questions.length);
   for (const group of await page.locator('fieldset').all())
     await group.getByRole('button').first().click();
   await expectNoA11yViolations(page);

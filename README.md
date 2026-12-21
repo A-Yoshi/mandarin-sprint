@@ -6,11 +6,12 @@ a week-long pinyin and tones bootcamp, then ~33 new words a day taught inside
 short, useful sentences, with spaced repetition (FSRS), listening and
 shadowing, speaking practice, missions and reading.
 
-> Status: **phase 8**: daily sessions (new words in sentences, FSRS reviews,
+> Status: **phase 9**: daily sessions (new words in sentences, FSRS reviews,
 > listening cards, shadowing, tone drills), the 7-day pinyin & tones bootcamp,
 > a tone trainer with a live pitch contour, a pinyin chart, listening,
 > shadowing and speaking practice, character breakdowns with stroke order,
-> role-play missions and graded reading passages.
+> role-play missions, graded reading passages, a 30-day journey map,
+> achievements and a stats page.
 > See `CHANGELOG.md`.
 > Try the component playground at `/#/lab`.
 

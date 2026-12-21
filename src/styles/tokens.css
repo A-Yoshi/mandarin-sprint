@@ -34,6 +34,10 @@
   --accent-fill: #ffc83d;
   --on-accent-fill: #1b1a17;
   --info: #22558f;
+  /* Charts: one data color (validated vs the surface), recessive grid and reference lines. */
+  --chart-1: #22558f;
+  --chart-1-wash: rgb(34 85 143 / 0.1);
+  --chart-grid: #e4dccb;
 
   /* Feedback */
   --correct: #6e5100;
@@ -79,6 +83,9 @@
   --accent-fill: #e3b341;
   --on-accent-fill: #241f12;
   --info: #8db8ef;
+  --chart-1: #5b9be8;
+  --chart-1-wash: rgb(91 155 232 / 0.12);
+  --chart-grid: #2e2c27;
 
   --correct: #e3b341;
   --correct-bg: rgb(227 179 65 / 0.14);

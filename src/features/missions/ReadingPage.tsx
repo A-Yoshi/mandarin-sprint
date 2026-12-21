@@ -15,7 +15,7 @@ import { IconSpeaker } from '../../ui/icons';
 import { Pinyin } from '../../ui/Pinyin';
 import { SpeakButton } from '../../ui/SpeakButton';
 import studyStyles from '../study/study.module.css';
-import { contentStatus, shuffled, spokenLine, type ContentStatus } from './content';
+import { contentStatus, runMs, shuffled, spokenLine, type ContentStatus } from './content';
 import { LineCredit, LineView, UnreviewedMark } from './LineView';
 import { ContentTile } from './MissionsPage';
 import styles from './missions.module.css';
@@ -246,7 +246,12 @@ function PassageReader({
         </div>
       </Card>
 
-      <Questions key={passage.id} passage={passage} firstTime={status.best === null} />
+      <Questions
+        key={passage.id}
+        passage={passage}
+        firstTime={status.best === null}
+        openedAt={openedAt}
+      />
     </div>
   );
 }
@@ -268,7 +273,15 @@ function WordPanel({ word, learned }: { word: Word; learned: boolean }) {
   );
 }
 
-function Questions({ passage, firstTime }: { passage: Passage; firstTime: boolean }) {
+function Questions({
+  passage,
+  firstTime,
+  openedAt,
+}: {
+  passage: Passage;
+  firstTime: boolean;
+  openedAt: number;
+}) {
   const record = useProgress((s) => s.record);
   // Options shuffled once per visit; the first in the data is the right one.
   const [order] = useState(() =>
@@ -292,7 +305,13 @@ function Questions({ passage, firstTime }: { passage: Passage; firstTime: boolea
     if (saving.current) return;
     saving.current = true;
     const score = correct / passage.questions.length;
-    const e = await record({ type: 'activity', kind: 'reading', ref: passage.id, score });
+    const e = await record({
+      type: 'activity',
+      kind: 'reading',
+      ref: passage.id,
+      score,
+      ms: runMs(openedAt),
+    });
     setResult({ score, xp: eventXp(e) });
     sfx.play('complete');
     if (firstTime) void celebrate();

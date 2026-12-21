@@ -23,7 +23,14 @@ import { Pinyin } from '../../ui/Pinyin';
 import { SpeakButton } from '../../ui/SpeakButton';
 import { compareSyllables } from '../speaking/compare';
 import studyStyles from '../study/study.module.css';
-import { contentStatus, hasSlot, lineSyllables, spokenLine, type ContentStatus } from './content';
+import {
+  contentStatus,
+  hasSlot,
+  lineSyllables,
+  runMs,
+  spokenLine,
+  type ContentStatus,
+} from './content';
 import { LineCredit, LineView, UnreviewedMark } from './LineView';
 import styles from './missions.module.css';
 import { useCourse } from './useCourse';
@@ -177,6 +184,7 @@ function MissionRunner({
 }) {
   const record = useProgress((s) => s.record);
   const [step, setStep] = useState(0);
+  const [startedAt, setStartedAt] = useState(() => Date.now());
   const [result, setResult] = useState<{ score: number; xp: number } | null>(null);
   const wasDone = useRef(status.best !== null);
   const words = mission.wordIds.map((w) => wordsById.get(w)).filter((w): w is Word => !!w);
@@ -184,7 +192,13 @@ function MissionRunner({
   useEffect(() => () => tts.cancel(), []);
 
   const finish = async (score: number) => {
-    const e = await record({ type: 'activity', kind: 'mission', ref: mission.id, score });
+    const e = await record({
+      type: 'activity',
+      kind: 'mission',
+      ref: mission.id,
+      score,
+      ms: runMs(startedAt),
+    });
     setResult({ score, xp: eventXp(e) });
     sfx.play('complete');
     if (!wasDone.current) void celebrate();
@@ -239,6 +253,7 @@ function MissionRunner({
             <Button
               onClick={() => {
                 setResult(null);
+                setStartedAt(Date.now());
                 setStep(3);
               }}
             >

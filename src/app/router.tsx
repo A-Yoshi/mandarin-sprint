@@ -26,11 +26,7 @@ export const routes = [
       {
         path: 'journey',
         lazy: () =>
-          import('../features/placeholder/ComingSoon').then((m) => ({
-            Component: () => (
-              <m.ComingSoon title="Journey" phase={9} what="Your 30-day map, missions and stars." />
-            ),
-          })),
+          import('../features/journey/JourneyPage').then((m) => ({ Component: m.JourneyPage })),
       },
       {
         path: 'practice',
@@ -118,16 +114,7 @@ export const routes = [
       },
       {
         path: 'stats',
-        lazy: () =>
-          import('../features/placeholder/ComingSoon').then((m) => ({
-            Component: () => (
-              <m.ComingSoon
-                title="Stats"
-                phase={9}
-                what="Words learned, retention, weakest tones, time studied."
-              />
-            ),
-          })),
+        lazy: () => import('../features/stats/StatsPage').then((m) => ({ Component: m.StatsPage })),
       },
       {
         path: 'settings',

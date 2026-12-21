@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, NavLink, Outlet } from 'react-router-dom';
+import { RewardWatcher } from './RewardWatcher';
 import { StorageBanner } from './StorageBanner';
 import { UpdateBanner } from './UpdateBanner';
 import { MotionConfig } from 'motion/react';
@@ -96,6 +97,7 @@ export function Layout() {
         </main>
       </div>
       <ShortcutSheet open={showKeys} onClose={() => setShowKeys(false)} />
+      <RewardWatcher />
       <ToastRegion />
     </MotionConfig>
   );

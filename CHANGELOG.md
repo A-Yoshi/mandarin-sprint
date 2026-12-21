@@ -4,6 +4,26 @@
 
 ### Added
 
+- **Phase 9: journey, achievements and stats.**
+  - **Journey** (bottom nav): the 30 days as a winding path through five
+    regions (Sound Garden, Market Street, Campus, Tea House, Night Train).
+    Each day earns up to three stars: ★ you studied, ★★ you met the daily
+    goal, ★★★ you also learned that day's new words (in week 1: passed that
+    day's test). Missions and reading passages sit along the path where they
+    open, with how many of their words you know. Tap a day for its XP and
+    words.
+  - **Stats** (bottom nav): words learned against the plan, minutes studied
+    per day, how much you remember by card type, accuracy per tone and your
+    weakest tone pairs, the words you forget most, the next 14 days of cards,
+    characters known, missions and passages done. Charts work with hover,
+    touch and the arrow keys, and each has a table view.
+  - **17 achievements** (first word, bootcamp, all 20 tone pairs, 100 / 250 /
+    500 / 850 / 1,000 words, 100 and 500 characters, missions, reading,
+    7- and 30-day streaks, level 10), shown on the Stats page.
+  - **Celebrations:** a toast when you earn an achievement and a "Level up!"
+    moment when you reach a new level (a toast instead during a session, so
+    it never interrupts a card). An import updates everything quietly.
+  - Missions and reading passages now save how long the run took.
 - **Phase 8: missions and reading.**
   - **Missions** (Practice → Missions, and on Today when one is ready): 11
     everyday conversations, from introducing yourself to ordering food,

@@ -1,0 +1,188 @@
+.figure {
+  margin: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.caption {
+  font-weight: 600;
+}
+
+.plot {
+  position: relative;
+  width: 100%;
+  border-radius: var(--radius-sm);
+}
+
+.plot:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 4px;
+}
+
+.plot svg {
+  display: block;
+  overflow: visible;
+  touch-action: pan-y;
+}
+
+.grid {
+  stroke: var(--chart-grid);
+  stroke-width: 1;
+}
+
+.tick {
+  fill: var(--text-faint);
+  font-size: 11px;
+  font-family: var(--font-ui);
+}
+
+.endLabel {
+  fill: var(--text-dim);
+  font-size: 12px;
+  font-family: var(--font-ui);
+}
+
+.bar {
+  fill: var(--chart-1);
+}
+
+.barActive {
+  fill: var(--text);
+}
+
+.line {
+  fill: none;
+  stroke: var(--chart-1);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.wash {
+  fill: var(--chart-1-wash);
+}
+
+.dot {
+  fill: var(--chart-1);
+  stroke: var(--surface);
+  stroke-width: 2;
+}
+
+.ref {
+  fill: none;
+  stroke: var(--text-dim);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 4;
+}
+
+.crosshair {
+  stroke: var(--text-faint);
+  stroke-width: 1;
+}
+
+.tooltip {
+  position: absolute;
+  top: 0;
+  transform: translate(-50%, -100%);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 4px 8px;
+  font-size: var(--text-sm);
+  white-space: nowrap;
+  pointer-events: none;
+  display: grid;
+  gap: 2px;
+  z-index: 2;
+}
+
+.ttHead {
+  color: var(--text-dim);
+}
+
+.ttRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.keyLine,
+.keyDash {
+  display: inline-block;
+  width: 14px;
+  height: 0;
+  border-top: 2px solid var(--chart-1);
+}
+
+.keyDash {
+  border-top: 2px dashed var(--text-dim);
+}
+
+.table summary {
+  cursor: pointer;
+  color: var(--text-dim);
+  font-size: var(--text-sm);
+}
+
+.table table {
+  border-collapse: collapse;
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.table th,
+.table td {
+  text-align: left;
+  padding: 2px 12px 2px 0;
+  border-bottom: 1px solid var(--border);
+  font-weight: normal;
+}
+
+.table thead th {
+  color: var(--text-dim);
+}
+
+.barList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.barList li {
+  display: grid;
+  grid-template-columns: minmax(5.5rem, auto) 1fr auto;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.barLabel {
+  font-size: var(--text-sm);
+}
+
+.barTrack {
+  height: 10px;
+  background: var(--surface-2);
+  border-radius: 0 4px 4px 0;
+  overflow: hidden;
+}
+
+.barFill {
+  display: block;
+  height: 100%;
+  background: var(--chart-1);
+  border-radius: 0 4px 4px 0;
+}
+
+.barValue {
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-sm);
+  min-width: 3.5rem;
+  text-align: right;
+}
+
+.barNote {
+  color: var(--text-faint);
+}
