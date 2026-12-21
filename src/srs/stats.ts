@@ -40,15 +40,21 @@ export interface Retention {
  * card's previous review (so not first sightings or same-day relearning),
  * the share not rated Again.
  */
-export function retentionByType(state: Pick<DerivedState, 'cards' | 'dayOf'>): Retention[] {
+export function retentionByType(
+  state: Pick<DerivedState, 'cards' | 'dayOf' | 'learned'>,
+): Retention[] {
   const by = new Map<CardType, Retention>();
   for (const card of state.cards.values()) {
-    const h = card.history;
-    for (let i = 1; i < h.length; i++) {
-      if (state.dayOf(h[i]!.at) <= state.dayOf(h[i - 1]!.at)) continue;
+    // The first review is compared with the day the word was learned.
+    let prevDay = state.learned.get(card.spec.wordId)?.learnedDay ?? Infinity;
+    for (const { at, rating } of card.history) {
+      const day = state.dayOf(at);
+      const later = day > prevDay;
+      prevDay = day;
+      if (!later) continue;
       const r = by.get(card.spec.type) ?? { type: card.spec.type, passed: 0, total: 0 };
       r.total++;
-      if (h[i]!.rating > 1) r.passed++;
+      if (rating > 1) r.passed++;
       by.set(card.spec.type, r);
     }
   }
@@ -58,18 +64,26 @@ export function retentionByType(state: Pick<DerivedState, 'cards' | 'dayOf'>): R
 
 /**
  * Words that have stuck, not just been met: one of the word's cards was
- * recalled (not Again) on a later study day than its previous review, and the
+ * recalled (not Again) on a later study day than its previous review (or,
+ * for its first review, than the day the word was learned), and the
  * word's most recent review wasn't Again. A lapse takes the word out until it
  * is recalled again.
  */
-export function rememberedWords(state: Pick<DerivedState, 'cards' | 'dayOf'>): Set<string> {
+export function rememberedWords(
+  state: Pick<DerivedState, 'cards' | 'dayOf' | 'learned'>,
+): Set<string> {
   const recalled = new Set<string>();
   const last = new Map<string, { at: number; rating: number }>();
   for (const card of state.cards.values()) {
     const h = card.history;
     const id = card.spec.wordId;
-    for (let i = 1; i < h.length; i++)
-      if (h[i]!.rating > 1 && state.dayOf(h[i]!.at) > state.dayOf(h[i - 1]!.at)) recalled.add(id);
+    // The first review is compared with the day the word was learned.
+    let prevDay = state.learned.get(id)?.learnedDay ?? Infinity;
+    for (const r of h) {
+      const day = state.dayOf(r.at);
+      if (r.rating > 1 && day > prevDay) recalled.add(id);
+      prevDay = day;
+    }
     const end = h[h.length - 1];
     if (end && (last.get(id)?.at ?? -Infinity) <= end.at)
       last.set(id, { at: end.at, rating: end.rating });

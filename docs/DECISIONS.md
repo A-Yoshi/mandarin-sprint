@@ -415,7 +415,7 @@ once (an import, first load) is recorded without celebrating.
   _Changed in phase 10, see "XP follows study time" below._ Days
   follow the learner's own start day, not the calendar.
 - **True retention** per card type: reviews at least one study day after the
-  card's previous review, not rated Again. First sightings and same-day
+  card's previous review (the first review: after the day the word was learned), not rated Again. First sightings and same-day
   relearning are excluded, as FSRS's "true retention" does.
 - **Time studied:** reviews record their time (capped at a minute per card),
   and missions and reading runs now record theirs (capped at 20 minutes).

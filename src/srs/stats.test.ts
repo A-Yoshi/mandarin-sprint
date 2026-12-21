@@ -70,6 +70,16 @@ describe('retentionByType', () => {
     );
     expect(retentionByType(s)).toEqual([{ type: 'recognition', passed: 1, total: 2 }]);
   });
+
+  it('counts a first review on a later day than learning', () => {
+    const s = state(
+      log([
+        [{ type: 'learned', wordId: 'w0002' }, at(1)],
+        [{ type: 'review', cardId: 'recognition:w0002', rating: 3 }, at(2)],
+      ]),
+    );
+    expect(retentionByType(s)).toEqual([{ type: 'recognition', passed: 1, total: 1 }]);
+  });
 });
 
 describe('rememberedWords', () => {
@@ -108,6 +118,13 @@ describe('rememberedWords', () => {
       ]),
     );
     expect([...rememberedWords(s)]).toEqual(['w0003']);
+  });
+
+  it('counts a first review on a later day than learning', () => {
+    const s = state(
+      log([learn('w0001'), rev('w0001', 3, 2), learn('w0002'), rev('w0002', 3, 1, 5)]),
+    );
+    expect([...rememberedWords(s)]).toEqual(['w0001']);
   });
 });
 

@@ -2,20 +2,29 @@
 
 A game-like web app for learning to **speak and read Mandarin Chinese from
 zero**, built around the most common words. Designed for a 30-day push:
-a week-long pinyin and tones bootcamp, then ~33 new words a day taught inside
-short, useful sentences, with spaced repetition (FSRS), listening and
-shadowing, speaking practice, missions and reading.
+a week-long pinyin and tones bootcamp, then up to 33 new words a day (about
+10 in a 30-minute session) taught inside short, useful sentences, with spaced
+repetition (FSRS), listening and shadowing, speaking practice, missions and
+reading.
 
-> Status: **phase 9**: daily sessions (new words in sentences, FSRS reviews,
-> listening cards, shadowing, tone drills), the 7-day pinyin & tones bootcamp,
+> Status: **phase 10** (polish): daily sessions (new words in sentences, FSRS
+> reviews, listening cards, shadowing, tone drills), the 7-day pinyin & tones bootcamp,
 > a tone trainer with a live pitch contour, a pinyin chart, listening,
 > shadowing and speaking practice, character breakdowns with stroke order,
 > role-play missions, graded reading passages, a 30-day journey map,
-> achievements and a stats page.
+> achievements and a stats page. Works offline once opened.
 > See `CHANGELOG.md`.
 > Try the component playground at `/#/lab`.
 
-_Screenshots coming soon._
+<p>
+  <img src="docs/screenshots/today.png" width="200" alt="Today: the day's session with cards due, new words left and a session-length choice." />
+  <img src="docs/screenshots/review.png" width="200" alt="A review card showing 的 with its pinyin, asking what it means." />
+  <img src="docs/screenshots/mission-night.png" width="200" alt="A mission in the night theme: key phrases for introducing yourself, with tone-coloured pinyin." />
+  <img src="docs/screenshots/journey-night.png" width="200" alt="The journey map in the night theme: numbered days with stars along a winding path, and missions beside them." />
+  <img src="docs/screenshots/stats.png" width="200" alt="Stats: words learned and remembered, characters, level, streak and time studied." />
+</p>
+
+_Phone-size screenshots with sample progress._
 
 ## Run it locally
 
