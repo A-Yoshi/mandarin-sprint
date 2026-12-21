@@ -1,4 +1,4 @@
-import { DEFAULT_SETTINGS, useSettings } from './settings';
+import { DEFAULT_SETTINGS, legacyPinyinMode, migrateSettings, useSettings } from './settings';
 
 describe('settings store', () => {
   beforeEach(() => {
@@ -23,5 +23,23 @@ describe('settings store', () => {
     expect(useSettings.getState().muted).toBe(true);
     useSettings.getState().reset();
     expect(useSettings.getState()).toMatchObject(DEFAULT_SETTINGS);
+  });
+});
+
+describe('pinyin settings from version 1', () => {
+  it('moves saved settings to "after you answer" and drops the old switches', () => {
+    expect(migrateSettings({ showPinyin: true, pinyinOnFront: true, theme: 'dark' }, 1)).toEqual({
+      pinyinMode: 'answer',
+      theme: 'dark',
+    });
+    expect(migrateSettings({ showPinyin: false }, 1)).toEqual({ pinyinMode: 'answer' });
+    expect(migrateSettings({ pinyinMode: 'never' }, 2)).toEqual({ pinyinMode: 'never' });
+  });
+
+  it('keeps a backup file’s old choice exactly', () => {
+    expect(legacyPinyinMode({ showPinyin: true, pinyinOnFront: true })).toBe('always');
+    expect(legacyPinyinMode({ showPinyin: true, pinyinOnFront: false })).toBe('answer');
+    expect(legacyPinyinMode({ showPinyin: false })).toBe('never');
+    expect(legacyPinyinMode({})).toBeNull();
   });
 });

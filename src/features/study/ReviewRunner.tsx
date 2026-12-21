@@ -93,6 +93,8 @@ export function ReviewRunner({ deck, filter = 'all', limit, onDone }: ReviewRunn
   const { item, exercise } = current;
   const [exerciseXp, setExerciseXp] = useState(0);
   const [revealed, setRevealed] = useState(false);
+  /** Peeked at the pinyin before revealing: Easy is off for this card. */
+  const [peeked, setPeeked] = useState(false);
   const [intervals, setIntervals] = useState<Record<Rating, number> | null>(null);
   const [shownAt, setShownAt] = useState(() => Date.now());
   const [busy, setBusy] = useState(false);
@@ -113,6 +115,7 @@ export function ReviewRunner({ deck, filter = 'all', limit, onDone }: ReviewRunn
     setCurrent(withExercise(next, canListen.current));
     setExerciseXp(0);
     setRevealed(false);
+    setPeeked(false);
     setIntervals(null);
     setShownAt(Date.now());
   };
@@ -128,6 +131,7 @@ export function ReviewRunner({ deck, filter = 'all', limit, onDone }: ReviewRunn
 
   const rate = async (rating: Rating) => {
     if (!item || !revealed || busy) return;
+    if (rating === 4 && peeked) return;
     if (await save(rating)) advance();
   };
 
@@ -170,7 +174,8 @@ export function ReviewRunner({ deck, filter = 'all', limit, onDone }: ReviewRunn
 
   const answerExercise = (r: ExerciseResult) => {
     if (!exercise) return;
-    void save(ratingFor(r.outcome, exercise.type));
+    // Right, but with a pinyin hint: Hard.
+    void save(r.outcome === 'correct' && r.hinted ? 2 : ratingFor(r.outcome, exercise.type));
   };
 
   const undoLast = async () => {
@@ -191,6 +196,7 @@ export function ReviewRunner({ deck, filter = 'all', limit, onDone }: ReviewRunn
       // Back to the same card, as a flashcard.
       setCurrent({ item: { card, kind: 'review', due: Date.now() }, exercise: null });
       setRevealed(false);
+      setPeeked(false);
       setIntervals(null);
       setShownAt(Date.now());
     }
@@ -243,7 +249,13 @@ export function ReviewRunner({ deck, filter = 'all', limit, onDone }: ReviewRunn
         </Card>
       ) : (
         <Card raised>
-          <CardView key={item.card.spec.id} card={item.card} deck={deck} revealed={revealed} />
+          <CardView
+            key={`${item.card.spec.id}:${shownAt}`}
+            card={item.card}
+            deck={deck}
+            revealed={revealed}
+            onPeek={() => setPeeked(true)}
+          />
         </Card>
       )}
       <div className={styles.actions} hidden={!!exercise}>
@@ -258,7 +270,7 @@ export function ReviewRunner({ deck, filter = 'all', limit, onDone }: ReviewRunn
                 key={r.rating}
                 variant={r.variant}
                 className={styles.rate}
-                disabled={busy}
+                disabled={busy || (r.rating === 4 && peeked)}
                 onClick={() => void rate(r.rating)}
                 aria-label={`${r.label}${intervals ? `, next in ${formatInterval(intervals[r.rating])}` : ''} (${r.rating})`}
               >
@@ -286,6 +298,9 @@ export function ReviewRunner({ deck, filter = 'all', limit, onDone }: ReviewRunn
         <Button variant="ghost" size="sm" onClick={() => void setAside('suspend')} disabled={busy}>
           Suspend
         </Button>
+        {peeked && revealed && !exercise && (
+          <span className={styles.note}>You peeked at the pinyin, so Easy is off.</span>
+        )}
         {combo >= 3 && (
           <span className={styles.note} role="status">
             {combo} in a row

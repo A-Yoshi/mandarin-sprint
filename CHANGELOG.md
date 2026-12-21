@@ -22,11 +22,18 @@
   right words in the wrong order or the right sounds with wrong tones is
   Hard or Again (see docs/DECISIONS.md).
 - Each exercise is worth 3 XP (about 20 seconds of study).
+- **Pinyin after you answer** (now the default; Settings → Appearance →
+  Pinyin: Always / After you answer / Never). Pinyin is hidden while you
+  think and shows with the answer. Tap "Show pinyin", or a word in a
+  sentence, to peek. A peek counts as a hint: Easy is off for that card,
+  and a right exercise answer counts as Hard. This replaces "Show pinyin"
+  and "Pinyin on the front of cards"; saved settings move to the new
+  default.
 
 ### Fixed
 
-- Importing a backup now restores the "Pinyin on the front of cards",
-  "Pause writing cards" and speech-recognition settings; they were dropped
+- Importing a backup now restores the "Pause writing cards" and
+  speech-recognition settings, and the pinyin choice; they were dropped
   before.
 - Punctuation in sentences no longer wraps onto a line by itself.
 

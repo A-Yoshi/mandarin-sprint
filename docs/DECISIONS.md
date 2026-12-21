@@ -352,8 +352,9 @@ microphone, so it is never left on between sentences.
 ## Characters are recognised first, written later
 
 Speaking and reading are the goals; handwriting is the costliest skill and the
-least needed early on (typing uses pinyin). So by default cards show pinyin on
-the front and writing cards are paused. Both are settings, not deletions:
+least needed early on (typing uses pinyin). So writing cards are paused by
+default. (Pinyin on the front of cards was the default until phase 11; see
+"Pinyin after you answer".) Both are settings, not deletions:
 paused cards are only filtered out of the queue and forecast, so turning the
 setting off brings them back with their history intact.
 
@@ -560,6 +561,35 @@ show new or unreviewed Chinese.
 - **XP:** 3 per exercise (about 20 seconds), in line with ~10 XP a minute.
 - **Not copied:** no hearts or lives, no mascot, and nothing taken from
   another app's look or wording. The combo counter is only encouragement.
+
+## Pinyin after you answer (phase 11)
+
+Learning without pinyin turned out to work better for the learner. With
+pinyin on screen, the eye reads the Latin letters and skips the character.
+The letters also pull toward the sounds they have in other languages
+(x, q, c, zh, the e in de). Hiding it makes you link character and sound
+yourself, from the audio, which is harder and remembered better.
+
+- One setting, **Pinyin: Always / After you answer / Never**, replaces "Show
+  pinyin" and "Pinyin on the front of cards". The default and the migration
+  for saved settings are both **After you answer**, which is the point of the
+  change. A backup file from before keeps its exact old choice (front →
+  Always, back only → After you answer, off → Never).
+- **After you answer**: new words, card fronts, sentence fronts and exercise
+  tiles and options hide pinyin.
+  - "Show pinyin" peeks at a word; each word of a sentence can be tapped
+    for its own pinyin.
+  - Pinyin shows with the answer: the card's back, the quick check after
+    you pick, and the exercise's solution.
+- **A peek is a hint.** On a flashcard it turns Easy off, since you needed
+  help. In an exercise, a right answer after a peek is rated Hard and scores
+  half. Peeking at a new word while it's being taught costs nothing.
+- Not affected: the bootcamp, the tone trainer and the pinyin chart (they
+  teach pinyin itself); type-the-pinyin and pick-the-tones (pinyin is the
+  answer); and listening, missions and reading, which keep their own staged
+  reveal and pinyin switches.
+- New-word characters keep their tone colours, so tones stay visible
+  without letters.
 
 ## 2026-12-21: HSK bonus words (planned, after phase 11)
 

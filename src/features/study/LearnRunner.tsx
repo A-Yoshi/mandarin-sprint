@@ -18,6 +18,8 @@ import { SpeakButton } from '../../ui/SpeakButton';
 import { posName } from './cardText';
 import { CharacterHooks } from '../characters/CharacterBreakdown';
 import { Glosses } from './Glosses';
+import { PeekPinyin } from './PeekPinyin';
+import { canPeek, pinyinShown } from './pinyinMode';
 import { meaningOptions } from './learnCheck';
 import { SentenceCredit, SentenceView, UnreviewedBadge } from './SentenceView';
 import styles from './study.module.css';
@@ -83,7 +85,7 @@ function LearnWord({
   onNext: (xp: number, learned: boolean) => void;
 }) {
   const record = useProgress((s) => s.record);
-  const showPinyin = useSettings((s) => s.showPinyin);
+  const pinyinMode = useSettings((s) => s.pinyinMode);
   const slowRate = useSettings((s) => s.slowRate);
   const sentence = deck.teachingSentence.get(word.id) ?? null;
   const [stage, setStage] = useState<Stage>('word');
@@ -134,7 +136,7 @@ function LearnWord({
               <p className={styles.eyebrow}>New word</p>
               <div className={styles.face}>
                 <Hanzi text={word.simplified} size="lg" tones={word.tones} />
-                {showPinyin && <Pinyin text={word.pinyin} className={styles.bigPinyin} />}
+                <PeekPinyin text={word.pinyin} answered={false} className={styles.bigPinyin} />
                 <Glosses glosses={word.glosses} />
                 <p className={styles.meta}>
                   {[
@@ -160,7 +162,8 @@ function LearnWord({
                 <SentenceView
                   sentence={sentence}
                   highlight={[word.simplified]}
-                  showPinyin={showPinyin}
+                  showPinyin={pinyinShown(pinyinMode, false)}
+                  {...(canPeek(pinyinMode, false) ? { onPeek: () => {} } : {})}
                 />
                 <p className={styles.english}>{sentence.english}</p>
                 <SpeakButton text={sentence.hanzi} />
@@ -204,6 +207,11 @@ function LearnWord({
                     );
                   })}
                 </div>
+                {picked !== null && pinyinShown(pinyinMode, true) && (
+                  <p className={styles.prompt} lang="zh-Hans">
+                    {word.simplified} <Pinyin text={word.pinyin} />
+                  </p>
+                )}
                 {picked !== null && (
                   <AnswerFeedback
                     result={options[picked]!.correct ? 'correct' : 'wrong'}

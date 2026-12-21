@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { Sentence } from '../../data/schema';
 import { syllables } from '../../lib/pinyin';
 import styles from './study.module.css';
@@ -9,48 +10,85 @@ export interface SentenceViewProps {
   /** Simplified forms to underline (the word being taught). */
   highlight?: readonly string[];
   showPinyin?: boolean;
+  /**
+   * With pinyin hidden: each word is a button that shows its own pinyin
+   * (a peek before answering). Called on each peek.
+   */
+  onPeek?: () => void;
   /** Font size of the hanzi, e.g. "28px". */
   size?: string;
 }
+
+const NONE: ReadonlySet<number> = new Set();
 
 /** A sentence word by word, with tone-colored pinyin over each word. */
 export function SentenceView({
   sentence,
   highlight = [],
   showPinyin = true,
+  onPeek,
   size,
 }: SentenceViewProps) {
   const pinyin = sentence.pinyin.split(' | ');
+  // Peeked words, for this sentence only.
+  const [peeked, setPeeked] = useState<{ id: string; words: ReadonlySet<number> }>({
+    id: sentence.id,
+    words: NONE,
+  });
+  const shown = peeked.id === sentence.id ? peeked.words : NONE;
+  const peekable = !showPinyin && !!onPeek;
+
+  const pinyinOf = (i: number) => (
+    <span className={styles.tokenPinyin}>
+      {(showPinyin || shown.has(i)) &&
+        syllables(pinyin[i] ?? '').map((s, j) => (
+          <span key={j} style={{ color: `var(--tone-${s.tone})` }}>
+            {j > 0 ? ' ' : ''}
+            {s.marked}
+          </span>
+        ))}
+    </span>
+  );
+
   return (
     <p
       className={styles.sentence}
       lang="zh-Hans"
       style={size ? ({ '--sentence-size': size } as React.CSSProperties) : undefined}
     >
-      <span className="visually-hidden">{sentence.hanzi}</span>
+      {!peekable && <span className="visually-hidden">{sentence.hanzi}</span>}
       {groups(sentence.tokens).map((group) => (
         // Punctuation stays on the line of the word before it.
-        <span key={group[0]} aria-hidden="true" className={styles.tokenGroup}>
+        <span
+          key={group[0]}
+          aria-hidden={peekable ? undefined : true}
+          className={styles.tokenGroup}
+        >
           {group.map((i) => {
             const tok = sentence.tokens[i]!;
-            const py = pinyin[i] ?? '';
             const punct = PUNCT.test(tok);
+            const cls = `${styles.token} ${highlight.includes(tok) ? styles.highlight : ''}`;
+            if (peekable && !punct && !shown.has(i)) {
+              return (
+                <button
+                  key={i}
+                  type="button"
+                  className={`${cls} ${styles.tokenButton}`}
+                  aria-label={`${tok}: show pinyin`}
+                  onClick={() => {
+                    setPeeked({ id: sentence.id, words: new Set(shown).add(i) });
+                    onPeek?.();
+                  }}
+                >
+                  {pinyinOf(i)}
+                  <span className={styles.tokenHanzi}>{tok}</span>
+                </button>
+              );
+            }
             return (
-              <span
-                key={i}
-                className={`${styles.token} ${highlight.includes(tok) ? styles.highlight : ''}`}
-              >
-                {showPinyin && (
-                  <span className={styles.tokenPinyin}>
-                    {!punct &&
-                      syllables(py).map((s, j) => (
-                        <span key={j} style={{ color: `var(--tone-${s.tone})` }}>
-                          {j > 0 ? ' ' : ''}
-                          {s.marked}
-                        </span>
-                      ))}
-                  </span>
-                )}
+              <span key={i} className={cls}>
+                {(showPinyin || peekable) && !punct && pinyinOf(i)}
+                {(showPinyin || peekable) && punct && <span className={styles.tokenPinyin} />}
                 <span className={styles.tokenHanzi}>{tok}</span>
               </span>
             );

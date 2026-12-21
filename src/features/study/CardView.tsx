@@ -10,6 +10,8 @@ import { SpeakButton } from '../../ui/SpeakButton';
 import { CharacterAssembly, CharacterHooks } from '../characters/CharacterBreakdown';
 import { StrokeWriter, type StrokeWriterHandle } from '../characters/StrokeWriter';
 import { Glosses } from './Glosses';
+import { PeekPinyin } from './PeekPinyin';
+import { canPeek, pinyinShown } from './pinyinMode';
 import { SentenceCredit, SentenceView, UnreviewedBadge } from './SentenceView';
 import styles from './study.module.css';
 import { audioFirst, CARD_PROMPTS, cardAudio, posName } from './cardText';
@@ -18,12 +20,14 @@ export interface CardViewProps {
   card: CardRecord;
   deck: StudyDeck;
   revealed: boolean;
+  /** Called when the learner peeks at the pinyin before revealing. */
+  onPeek?: () => void;
 }
 
 /** One SRS card: the front, and the answer once revealed. Plays audio on its own where it helps. */
-export function CardView({ card, deck, revealed }: CardViewProps) {
-  const showPinyin = useSettings((s) => s.showPinyin);
-  const pinyinOnFront = useSettings((s) => s.pinyinOnFront) && showPinyin;
+export function CardView({ card, deck, revealed, onPeek }: CardViewProps) {
+  const mode = useSettings((s) => s.pinyinMode);
+  const pinyinOnFront = mode === 'always';
   const text = cardAudio(card, deck);
   const autoplay = revealed ? !audioFirst(card) && card.spec.type !== 'writing' : audioFirst(card);
 
@@ -35,7 +39,9 @@ export function CardView({ card, deck, revealed }: CardViewProps) {
   if (type === 'sentence') {
     const s = deck.sentencesById.get(ref);
     if (!s) return <Missing />;
-    return <SentenceCard sentence={s} deck={deck} revealed={revealed} />;
+    return (
+      <SentenceCard sentence={s} deck={deck} revealed={revealed} {...(onPeek ? { onPeek } : {})} />
+    );
   }
   if (type === 'writing') return <WritingCard char={ref} deck={deck} revealed={revealed} />;
   const w = deck.wordsById.get(ref);
@@ -44,7 +50,7 @@ export function CardView({ card, deck, revealed }: CardViewProps) {
   const answer = (
     <div className={styles.answer}>
       {type !== 'recognition' && <Hanzi text={w.simplified} size="lg" />}
-      {showPinyin && !(type === 'recognition' && pinyinOnFront) && (
+      {type !== 'recognition' && pinyinShown(mode, true) && (
         <Pinyin text={w.pinyin} className={styles.bigPinyin} />
       )}
       {type !== 'production' && <Glosses glosses={w.glosses} />}
@@ -66,8 +72,13 @@ export function CardView({ card, deck, revealed }: CardViewProps) {
       </p>
       <div className={styles.face}>
         {type === 'recognition' && <Hanzi text={w.simplified} size="lg" />}
-        {type === 'recognition' && pinyinOnFront && (
-          <Pinyin text={w.pinyin} className={styles.bigPinyin} />
+        {type === 'recognition' && (
+          <PeekPinyin
+            text={w.pinyin}
+            answered={revealed}
+            className={styles.bigPinyin}
+            {...(onPeek ? { onPeek } : {})}
+          />
         )}
         {type === 'listening' && <SpeakButton text={w.simplified} />}
         {type === 'production' && (
@@ -102,13 +113,14 @@ function SentenceCard({
   sentence,
   deck,
   revealed,
+  onPeek,
 }: {
   sentence: Sentence;
   deck: StudyDeck;
   revealed: boolean;
+  onPeek?: () => void;
 }) {
-  const showPinyin = useSettings((s) => s.showPinyin);
-  const pinyinOnFront = useSettings((s) => s.pinyinOnFront);
+  const mode = useSettings((s) => s.pinyinMode);
   const forWords = (deck.sentenceFor.get(sentence.id) ?? [])
     .map((id) => deck.wordsById.get(id)?.simplified)
     .filter((s): s is string => !!s);
@@ -118,7 +130,8 @@ function SentenceCard({
       <div className={styles.face}>
         <SentenceView
           sentence={sentence}
-          showPinyin={(revealed || pinyinOnFront) && showPinyin}
+          showPinyin={pinyinShown(mode, revealed)}
+          {...(canPeek(mode, revealed) ? { onPeek: onPeek ?? (() => {}) } : {})}
           highlight={revealed ? forWords : []}
         />
         <SpeakButton text={sentence.hanzi} />

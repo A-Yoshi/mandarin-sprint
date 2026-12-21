@@ -128,11 +128,35 @@ export function SettingsPage() {
             ))}
           </div>
         </div>
-        <Toggle
-          label="Show pinyin"
-          checked={s.showPinyin}
-          onChange={(v) => update({ showPinyin: v })}
-        />
+        <div className={`${styles.row} ${styles.rowStack}`}>
+          <span id="pinyin-mode-label" className={styles.label}>
+            <span>Pinyin</span>
+            <span className={styles.hint}>
+              In new words, reviews and exercises. “After you answer” hides it while you think: tap
+              “Show pinyin” or a word to peek (a peek counts as a hint).
+            </span>
+          </span>
+          <div className={styles.segmented} role="radiogroup" aria-labelledby="pinyin-mode-label">
+            {(
+              [
+                ['always', 'Always'],
+                ['answer', 'After you answer'],
+                ['never', 'Never'],
+              ] as const
+            ).map(([v, label]) => (
+              <button
+                key={v}
+                type="button"
+                role="radio"
+                aria-checked={s.pinyinMode === v}
+                className={styles.segment}
+                onClick={() => update({ pinyinMode: v })}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        </div>
         <Toggle
           label="Show tone numbers"
           hint="Adds 1–4 next to each syllable, so tones never rely on color alone."
@@ -251,12 +275,6 @@ export function SettingsPage() {
           onChange={(v) => update({ targetRetention: v })}
         />
         <Toggle
-          label="Pinyin on the front of cards"
-          hint="Shows pinyin under characters before you reveal the answer, so cards test meaning and sound while characters become familiar."
-          checked={s.pinyinOnFront}
-          onChange={(v) => update({ pinyinOnFront: v })}
-        />
-        <Toggle
           label="Pause writing cards"
           hint="Holds back character-writing cards. Nothing is deleted: turn this off and they come back where they left off."
           checked={s.pauseWriting}
@@ -268,7 +286,7 @@ export function SettingsPage() {
           checked={s.lessons}
           onChange={(v) => update({ lessons: v })}
         />
-        <div className={styles.row}>
+        <div className={`${styles.row} ${styles.rowStack}`}>
           <span id="exercise-reviews-label" className={styles.label}>
             <span>Exercises in reviews</span>
             <span className={styles.hint}>

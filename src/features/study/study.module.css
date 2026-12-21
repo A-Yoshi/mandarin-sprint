@@ -354,3 +354,46 @@ button .key {
     bottom: var(--space-3);
   }
 }
+
+/* "Show pinyin" before answering, with "after you answer" pinyin. */
+.peek {
+  min-height: 32px;
+  padding: 0 var(--space-3);
+  border: 1px dashed var(--border);
+  border-radius: 999px;
+  background: none;
+  color: var(--text-dim);
+  font: inherit;
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.peek:hover {
+  color: var(--text);
+}
+
+@media (pointer: coarse) {
+  .peek {
+    min-height: var(--touch-min);
+  }
+}
+
+/* A word in a sentence that shows its pinyin when tapped. */
+.tokenButton {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+}
+
+.tokenButton .tokenHanzi {
+  text-decoration: underline dotted var(--text-dim);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+}
+
+.tokenButton:hover {
+  background: var(--surface-2);
+}

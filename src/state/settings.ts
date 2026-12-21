@@ -3,6 +3,12 @@ import { createJSONStorage, persist } from 'zustand/middleware';
 
 export type Theme = 'dark' | 'light';
 
+/**
+ * When pinyin shows in study (new words, reviews, exercises):
+ * always; only after you answer, with a tap to peek before; or never.
+ */
+export type PinyinMode = 'always' | 'answer' | 'never';
+
 export interface Settings {
   theme: Theme;
   /** 0..1 */
@@ -14,7 +20,7 @@ export interface Settings {
   voiceURI: string | null;
   /** speechSynthesis rate used for "slow" playback. */
   slowRate: number;
-  showPinyin: boolean;
+  pinyinMode: PinyinMode;
   showToneNumbers: boolean;
   /** New words per day after the bootcamp (plan option b). */
   newWordsPerDay: number;
@@ -29,8 +35,6 @@ export interface Settings {
   sessionMinutes: 15 | 30 | 45;
   /** Check speaking with the browser's speech recognition (sends audio to Apple/Google). */
   useRecognition: boolean;
-  /** Show pinyin on the front of word and sentence cards (training wheels for characters). */
-  pinyinOnFront: boolean;
   /** Hold back character-writing cards until turned off. Nothing is deleted. */
   pauseWriting: boolean;
   /** After each batch of new words, a short lesson of exercises instead of flashcards. */
@@ -47,7 +51,7 @@ export const DEFAULT_SETTINGS: Settings = {
   muted: false,
   voiceURI: null,
   slowRate: 0.65,
-  showPinyin: true,
+  pinyinMode: 'answer',
   showToneNumbers: false,
   newWordsPerDay: 33,
   targetRetention: 0.9,
@@ -56,7 +60,6 @@ export const DEFAULT_SETTINGS: Settings = {
   knownLanguages: [],
   sessionMinutes: 30,
   useRecognition: false,
-  pinyinOnFront: true,
   pauseWriting: true,
   lessons: true,
   exerciseReviews: 'some',
@@ -83,8 +86,9 @@ export const useSettings = create<SettingsStore>()(
     }),
     {
       name: 'mandarin-sprint.settings',
-      version: 1,
+      version: 2,
       storage: createJSONStorage(() => localStorage),
+      migrate: (stored, version) => migrateSettings(stored, version) as unknown as SettingsStore,
       partialize: (s): Settings => ({
         theme: s.theme,
         masterVolume: s.masterVolume,
@@ -93,7 +97,7 @@ export const useSettings = create<SettingsStore>()(
         muted: s.muted,
         voiceURI: s.voiceURI,
         slowRate: s.slowRate,
-        showPinyin: s.showPinyin,
+        pinyinMode: s.pinyinMode,
         showToneNumbers: s.showToneNumbers,
         newWordsPerDay: s.newWordsPerDay,
         targetRetention: s.targetRetention,
@@ -102,7 +106,6 @@ export const useSettings = create<SettingsStore>()(
         knownLanguages: s.knownLanguages,
         sessionMinutes: s.sessionMinutes,
         useRecognition: s.useRecognition,
-        pinyinOnFront: s.pinyinOnFront,
         pauseWriting: s.pauseWriting,
         lessons: s.lessons,
         exerciseReviews: s.exerciseReviews,
@@ -110,3 +113,30 @@ export const useSettings = create<SettingsStore>()(
     },
   ),
 );
+
+/**
+ * Version 1 had two switches, "Show pinyin" and "Pinyin on the front of
+ * cards". Version 2 replaces them with pinyinMode. Saved settings all move
+ * to "after you answer" (hidden while you think, a tap to peek, shown with
+ * the answer): that's the point of the change, and "Never" is one tap away.
+ */
+export function migrateSettings(stored: unknown, version: number): Record<string, unknown> {
+  const s = { ...((stored ?? {}) as Record<string, unknown>) };
+  if (version < 2) {
+    s.pinyinMode = 'answer';
+    delete s.showPinyin;
+    delete s.pinyinOnFront;
+  }
+  return s;
+}
+
+/**
+ * The same for a backup file's settings, which keep the old choice exactly:
+ * pinyin on the front of cards was "always", pinyin on the back only was
+ * "after you answer".
+ */
+export function legacyPinyinMode(s: Record<string, unknown>): PinyinMode | null {
+  if (typeof s.showPinyin !== 'boolean') return null;
+  if (!s.showPinyin) return 'never';
+  return s.pinyinOnFront === false ? 'answer' : 'always';
+}

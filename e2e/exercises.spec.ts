@@ -191,3 +191,45 @@ test('reviews: with exercises on "All", due sentence cards become exercises', as
   await page.getByRole('button', { name: /^Continue/ }).click();
   expect(errors).toEqual([]);
 });
+
+test('pinyin after you answer: hidden while thinking, a peek turns Easy off', async ({ page }) => {
+  const errors = trackErrors(page);
+  await importLearned(page, 40);
+  await page.goto('/#/settings');
+  await expect(page.getByRole('radio', { name: 'After you answer' })).toHaveAttribute(
+    'aria-checked',
+    'true',
+  );
+  await page.getByRole('radio', { name: 'Off', exact: true }).click();
+  await page.goto('/#/session?mode=reviews');
+  const peek = page.getByRole('button', { name: 'Show pinyin', exact: true });
+  const flip = page.getByRole('button', { name: /Show answer/ });
+  // Due cards come in a mixed order: rate until a word card (with a peek) shows.
+  for (let i = 0; i < 40 && !(await peek.isVisible()); i++) {
+    await flip.click();
+    await page.getByRole('button', { name: /^Good, next in/ }).click();
+    await expect(flip).toBeVisible();
+  }
+  await expectNoA11yViolations(page);
+  await peek.click();
+  await expect(peek).toBeHidden();
+  await flip.click();
+  await expect(page.getByRole('button', { name: /^Easy/ })).toBeDisabled();
+  await expect(page.getByText('You peeked at the pinyin, so Easy is off.')).toBeVisible();
+  await page.getByRole('button', { name: /^Good, next in/ }).click();
+  expect(errors).toEqual([]);
+});
+
+test('pinyin after you answer: sentence words show their pinyin when tapped', async ({ page }) => {
+  await page.goto('/#/session');
+  await expect(page.getByText('New word 1 of')).toBeVisible();
+  await page.getByRole('button', { name: 'Show pinyin', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Show pinyin', exact: true })).toBeHidden();
+  const toSentence = page.getByRole('button', { name: /^See it in a sentence/ });
+  if (await toSentence.isVisible()) {
+    await toSentence.click();
+    const word = page.getByRole('button', { name: /: show pinyin$/ }).first();
+    await word.click();
+    await expectNoA11yViolations(page);
+  }
+});

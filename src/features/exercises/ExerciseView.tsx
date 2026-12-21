@@ -20,6 +20,7 @@ import { Hanzi } from '../../ui/Hanzi';
 import { Kbd } from '../../ui/Kbd';
 import { Pinyin } from '../../ui/Pinyin';
 import { SpeakButton } from '../../ui/SpeakButton';
+import { canPeek, pinyinShown } from '../study/pinyinMode';
 import { SentenceCredit, SentenceView } from '../study/SentenceView';
 import studyStyles from '../study/study.module.css';
 import styles from './exercises.module.css';
@@ -29,6 +30,8 @@ export interface ExerciseResult {
   /** Words the learner got wrong (all of the exercise's words unless it says otherwise). */
   missed: string[];
   ms: number;
+  /** Peeked at the pinyin before answering. */
+  hinted: boolean;
 }
 
 export interface ExerciseViewProps {
@@ -59,6 +62,8 @@ export function ExerciseView({ exercise, known, onAnswer, onContinue, xp }: Exer
   useEffect(() => {
     start.current = Date.now();
   }, []);
+  const [hinted, setHinted] = useState(false);
+  const hint = () => setHinted(true);
 
   const answer = (outcome: Outcome, opts: { missed?: string[]; note?: string } = {}) => {
     if (result) return;
@@ -68,6 +73,7 @@ export function ExerciseView({ exercise, known, onAnswer, onContinue, xp }: Exer
       outcome,
       missed: opts.missed ?? (outcome === 'correct' ? [] : wordsIn(exercise)),
       ms: Date.now() - start.current,
+      hinted,
     });
   };
 
@@ -84,14 +90,14 @@ export function ExerciseView({ exercise, known, onAnswer, onContinue, xp }: Exer
     <div className={styles.exercise}>
       <p className={studyStyles.eyebrow}>{TITLES[ex.type]}</p>
       {(ex.type === 'build' || ex.type === 'listen-build') && (
-        <BuildExercise exercise={ex} done={result !== null} onAnswer={answer} />
+        <BuildExercise exercise={ex} done={result !== null} onAnswer={answer} onHint={hint} />
       )}
       {ex.type === 'type-pinyin' && (
         <TypePinyin exercise={ex} known={known} done={result !== null} onAnswer={answer} />
       )}
       {ex.type === 'match' && <MatchPairs exercise={ex} onAnswer={answer} />}
       {(ex.type === 'cloze' || ex.type === 'tone-pick') && (
-        <ChoiceExercise exercise={ex} done={result !== null} onAnswer={answer} />
+        <ChoiceExercise exercise={ex} done={result !== null} onAnswer={answer} onHint={hint} />
       )}
       {result && (
         <div className={styles.result}>
@@ -103,6 +109,9 @@ export function ExerciseView({ exercise, known, onAnswer, onContinue, xp }: Exer
           />
           {result.outcome === 'correct' && result.note && (
             <p className={styles.hint}>{result.note}</p>
+          )}
+          {result.outcome === 'correct' && hinted && (
+            <p className={styles.hint}>With a pinyin hint, so it counts as Hard.</p>
           )}
           <Solution exercise={ex} />
           <div ref={continueRef} className={styles.continue} style={{ width: '100%' }}>
@@ -118,7 +127,7 @@ export function ExerciseView({ exercise, known, onAnswer, onContinue, xp }: Exer
 
 /** The right answer, shown after checking. */
 function Solution({ exercise: ex }: { exercise: Exercise }) {
-  const showPinyin = useSettings((s) => s.showPinyin);
+  const showPinyin = useSettings((s) => pinyinShown(s.pinyinMode, true));
   switch (ex.type) {
     case 'build':
     case 'listen-build':
@@ -178,6 +187,17 @@ function useAutoPlay(text: string | null) {
   }, [text]);
 }
 
+/** A peek at the pinyin before answering: the answer then counts as Hard. */
+function PinyinHint({ onClick }: { onClick: () => void }) {
+  return (
+    <div className={styles.listen}>
+      <button type="button" className={studyStyles.peek} onClick={onClick}>
+        Show pinyin
+      </button>
+    </div>
+  );
+}
+
 function ListenButtons({ text }: { text: string }) {
   return (
     <div className={styles.listen}>
@@ -190,12 +210,16 @@ function BuildExercise({
   exercise: ex,
   done,
   onAnswer,
+  onHint,
 }: {
   exercise: Extract<Exercise, { type: 'build' | 'listen-build' }>;
   done: boolean;
   onAnswer: Answer;
+  onHint: () => void;
 }) {
-  const showPinyin = useSettings((s) => s.showPinyin);
+  const mode = useSettings((s) => s.pinyinMode);
+  const [peek, setPeek] = useState(false);
+  const showPinyin = pinyinShown(mode, done) || (peek && !done && mode === 'answer');
   const [chosen, setChosen] = useState<string[]>([]);
   const toZh = ex.type === 'listen-build' || ex.to === 'zh';
   const byKey = new Map(ex.tiles.map((t) => [t.key, t]));
@@ -240,7 +264,11 @@ function BuildExercise({
         <p className={styles.english}>{ex.sentence.english}</p>
       ) : (
         <div className={styles.result}>
-          <SentenceView sentence={ex.sentence} showPinyin={showPinyin} />
+          <SentenceView
+            sentence={ex.sentence}
+            showPinyin={pinyinShown(mode, done)}
+            {...(canPeek(mode, done) ? { onPeek: onHint } : {})}
+          />
           <SpeakButton text={ex.sentence.hanzi} size="sm" />
         </div>
       )}
@@ -280,6 +308,14 @@ function BuildExercise({
           );
         })}
       </ul>
+      {toZh && canPeek(mode, done) && !peek && (
+        <PinyinHint
+          onClick={() => {
+            setPeek(true);
+            onHint();
+          }}
+        />
+      )}
       {!done && (
         <div className={styles.continue}>
           <Button size="lg" block onClick={check} disabled={!chosen.length}>
@@ -484,13 +520,18 @@ function ChoiceExercise({
   exercise: ex,
   done,
   onAnswer,
+  onHint,
 }: {
   exercise: Extract<Exercise, { type: 'cloze' | 'tone-pick' }>;
   done: boolean;
   onAnswer: Answer;
+  onHint: () => void;
 }) {
-  const showPinyin = useSettings((s) => s.showPinyin);
+  const mode = useSettings((s) => s.pinyinMode);
+  const [peek, setPeek] = useState(false);
   const [picked, setPicked] = useState<number | null>(null);
+  const answered = done || picked !== null;
+  const showPinyin = pinyinShown(mode, answered) || (peek && mode === 'answer');
   useAutoPlay(ex.type === 'tone-pick' ? ex.word.simplified : null);
 
   const choose = (i: number) => {
@@ -567,6 +608,14 @@ function ChoiceExercise({
           );
         })}
       </div>
+      {ex.type === 'cloze' && canPeek(mode, answered) && !peek && (
+        <PinyinHint
+          onClick={() => {
+            setPeek(true);
+            onHint();
+          }}
+        />
+      )}
     </>
   );
 }

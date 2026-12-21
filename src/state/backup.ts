@@ -6,7 +6,7 @@
 import { z } from 'zod';
 import { EVENT_SCHEMA_VERSION, type ProgressEvent } from '../srs/events';
 import { migrateEvents } from './migrations';
-import { DEFAULT_SETTINGS, type Settings } from './settings';
+import { DEFAULT_SETTINGS, legacyPinyinMode, type Settings } from './settings';
 
 export const EXPORT_APP = 'mandarin-sprint';
 /** Version of the export file wrapper (separate from the event format). */
@@ -61,7 +61,7 @@ const SettingsSchema = z
     muted: z.boolean(),
     voiceURI: z.string().nullable(),
     slowRate: z.number().min(0.3).max(1),
-    showPinyin: z.boolean(),
+    pinyinMode: z.enum(['always', 'answer', 'never']),
     showToneNumbers: z.boolean(),
     newWordsPerDay: z.number().int().min(5).max(60),
     targetRetention: z.number().min(0.7).max(0.97),
@@ -70,7 +70,6 @@ const SettingsSchema = z
     knownLanguages: z.array(z.string().max(8)).max(20),
     sessionMinutes: z.union([z.literal(15), z.literal(30), z.literal(45)]),
     useRecognition: z.boolean(),
-    pinyinOnFront: z.boolean(),
     pauseWriting: z.boolean(),
     lessons: z.boolean(),
     exerciseReviews: z.enum(['off', 'some', 'all']),
@@ -197,9 +196,12 @@ export function parseImport(text: string): ImportResult {
   let settings: Partial<Settings> | null = null;
   if (w.settings) {
     // Keep only known, valid settings; drop anything else.
-    const known = Object.fromEntries(
+    const known: Record<string, unknown> = Object.fromEntries(
       Object.entries(w.settings).filter(([k]) => k in DEFAULT_SETTINGS),
     );
+    // Files from before pinyinMode had two pinyin switches.
+    const legacy = legacyPinyinMode(w.settings);
+    if (legacy && !('pinyinMode' in known)) known.pinyinMode = legacy;
     const s = SettingsSchema.safeParse(known);
     if (s.success) settings = s.data as Partial<Settings>;
     else warnings.push('Settings in the file were invalid and will be ignored.');

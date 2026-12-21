@@ -14,10 +14,16 @@
 
 .row {
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: var(--space-3);
   min-height: var(--touch-min);
+}
+
+/* A wide choice goes under its label. */
+.rowStack {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
 }
 
 .label {

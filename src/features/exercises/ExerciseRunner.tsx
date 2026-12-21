@@ -65,7 +65,7 @@ export function ExerciseRunner({ exercises, known, lessonWords, onDone }: Exerci
   const ex = exercises[index]!;
   const answered = async (r: ExerciseResult) => {
     r.missed.forEach((id) => missed.current.add(id));
-    const score = r.outcome === 'correct' ? 1 : r.outcome === 'close' ? 0.5 : 0;
+    const score = r.outcome === 'correct' ? (r.hinted ? 0.5 : 1) : r.outcome === 'close' ? 0.5 : 0;
     const e = await record({
       type: 'activity',
       kind: 'exercise',
