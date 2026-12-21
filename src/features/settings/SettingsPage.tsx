@@ -262,6 +262,45 @@ export function SettingsPage() {
           checked={s.pauseWriting}
           onChange={(v) => update({ pauseWriting: v })}
         />
+        <Toggle
+          label="Lesson after new words"
+          hint="After each batch of new words, a few exercises on them (match, type the pinyin, build their sentences) instead of flashcards."
+          checked={s.lessons}
+          onChange={(v) => update({ lessons: v })}
+        />
+        <div className={styles.row}>
+          <span id="exercise-reviews-label" className={styles.label}>
+            <span>Exercises in reviews</span>
+            <span className={styles.hint}>
+              Sentence cards become building or fill-the-gap exercises, and meaning cards become
+              “type the pinyin”. They rate themselves from your answer.
+            </span>
+          </span>
+          <div
+            className={styles.segmented}
+            role="radiogroup"
+            aria-labelledby="exercise-reviews-label"
+          >
+            {(
+              [
+                ['off', 'Off'],
+                ['some', 'Some'],
+                ['all', 'All'],
+              ] as const
+            ).map(([v, label]) => (
+              <button
+                key={v}
+                type="button"
+                role="radio"
+                aria-checked={s.exerciseReviews === v}
+                className={styles.segment}
+                onClick={() => update({ exerciseReviews: v })}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        </div>
       </Card>
 
       <SpeakingSection />

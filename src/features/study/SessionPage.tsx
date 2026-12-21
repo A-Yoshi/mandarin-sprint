@@ -19,6 +19,11 @@ import { usePracticeSentences } from '../listening/usePracticeSentences';
 import { Round } from '../practice/ToneTrainer';
 import { LearnRunner, type LearnResult } from './LearnRunner';
 import { ReviewRunner, type ReviewResult } from './ReviewRunner';
+import { useMandarinVoices } from '../../audio/useVoices';
+import { cardId } from '../../srs/cards';
+import { lessonFor } from '../../srs/exercises';
+import { ExerciseRunner, type RunnerResult } from '../exercises/ExerciseRunner';
+import { exercisePool } from '../exercises/pool';
 import styles from './study.module.css';
 
 const MODES: readonly SessionMode[] = ['today', 'reviews', 'listening'];
@@ -58,6 +63,8 @@ function stepTitle(s: Step): string {
       return `${s.label}: ${s.count} card${s.count === 1 ? '' : 's'}`;
     case 'learn':
       return `New words: ${s.count}`;
+    case 'lesson':
+      return 'Practise the new words';
     case 'tones':
       return 'Tone drill';
     case 'shadow':
@@ -70,6 +77,8 @@ function stepTitle(s: Step): string {
 function Session({ deck, mode }: { deck: StudyDeck; mode: SessionMode }) {
   const minutes = useSettings((s) => s.sessionMinutes);
   const perDay = useSettings((s) => s.newWordsPerDay);
+  const lessons = useSettings((s) => s.lessons);
+  const [startedAt] = useState(() => Date.now());
   const [plan] = useState(() => {
     const t = todayNumbers(latestState(deck), Date.now(), perDay);
     return {
@@ -81,6 +90,7 @@ function Session({ deck, mode }: { deck: StudyDeck; mode: SessionMode }) {
         newRemaining: t.newWords.remaining,
         bootcampDay: t.bootcampDay,
         shadowSentences: t.practiceSentences,
+        lessons,
       }),
       goalMetAtStart: t.summary.todayXp >= dailyGoalXp(minutes),
     };
@@ -102,6 +112,15 @@ function Session({ deck, mode }: { deck: StudyDeck; mode: SessionMode }) {
   };
   const onShadow = (r: ShadowResult) => {
     setTotals((t) => ({ ...t, xp: t.xp + r.xp }));
+    next();
+  };
+  const onLesson = (r: RunnerResult) => {
+    setTotals((t) => ({
+      ...t,
+      reviewed: t.reviewed + r.done,
+      correct: t.correct + r.correct,
+      xp: t.xp + r.xp,
+    }));
     next();
   };
   const onLearn = (r: LearnResult) => {
@@ -165,6 +184,8 @@ function Session({ deck, mode }: { deck: StudyDeck; mode: SessionMode }) {
         deck={deck}
         onReviews={onReviews}
         onLearn={onLearn}
+        onLesson={onLesson}
+        startedAt={startedAt}
         onShadow={onShadow}
         onNext={next}
       />
@@ -177,6 +198,8 @@ function StepView({
   deck,
   onReviews,
   onLearn,
+  onLesson,
+  startedAt,
   onShadow,
   onNext,
 }: {
@@ -184,6 +207,8 @@ function StepView({
   deck: StudyDeck;
   onReviews: (r: ReviewResult) => void;
   onLearn: (r: LearnResult) => void;
+  onLesson: (r: RunnerResult) => void;
+  startedAt: number;
   onShadow: (r: ShadowResult) => void;
   onNext: () => void;
 }) {
@@ -194,6 +219,8 @@ function StepView({
       );
     case 'learn':
       return <LearnStep deck={deck} count={step.count} onDone={onLearn} />;
+    case 'lesson':
+      return <LessonStep deck={deck} since={startedAt} count={step.count} onDone={onLesson} />;
     case 'tones':
       return <ToneStep onDone={onNext} />;
     case 'shadow':
@@ -219,6 +246,77 @@ function StepView({
       );
     }
   }
+}
+
+/**
+ * Exercises on the words learned in this session that haven't had their
+ * first review yet (so skipping part of the new words still works).
+ */
+function LessonStep({
+  deck,
+  since,
+  count,
+  onDone,
+}: {
+  deck: StudyDeck;
+  since: number;
+  count: number;
+  onDone: (r: RunnerResult) => void;
+}) {
+  const voices = useMandarinVoices();
+  if (voices.loading) return <p className={styles.note}>Getting the exercises ready…</p>;
+  return (
+    <Lesson
+      deck={deck}
+      since={since}
+      count={count}
+      canListen={voices.voices.length > 0}
+      onDone={onDone}
+    />
+  );
+}
+
+function Lesson({
+  deck,
+  since,
+  count,
+  canListen,
+  onDone,
+}: {
+  deck: StudyDeck;
+  since: number;
+  count: number;
+  canListen: boolean;
+  onDone: (r: RunnerResult) => void;
+}) {
+  const [lesson] = useState(() => {
+    const state = latestState(deck);
+    const words = [...state.learned.values()]
+      .filter(
+        (l) =>
+          l.learnedAt >= since &&
+          !(state.cards.get(cardId('recognition', l.wordId))?.history.length ?? 0),
+      )
+      .sort((a, b) => b.learnedAt - a.learnedAt)
+      .slice(0, count)
+      .map((l) => deck.wordsById.get(l.wordId))
+      .filter((w): w is Word => !!w)
+      .reverse();
+    const pool = exercisePool(deck, state, canListen);
+    return {
+      words,
+      exercises: words.length ? lessonFor(words, deck.teachingSentence, pool, Math.random) : [],
+      known: pool.known,
+    };
+  });
+  return (
+    <ExerciseRunner
+      exercises={lesson.exercises}
+      known={lesson.known}
+      lessonWords={lesson.words.map((w) => w.id)}
+      onDone={onDone}
+    />
+  );
 }
 
 function LearnStep({

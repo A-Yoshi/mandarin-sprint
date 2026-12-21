@@ -41,6 +41,7 @@ export const EventSchema = z.discriminatedUnion('type', [
       'speaking',
       'mission',
       'reading',
+      'exercise',
     ]),
     ref: z.string().max(80).optional(),
     score: z.number().min(0).max(1).optional(),
@@ -68,6 +69,11 @@ const SettingsSchema = z
     pitchHighHz: z.number().min(40).max(1000).nullable(),
     knownLanguages: z.array(z.string().max(8)).max(20),
     sessionMinutes: z.union([z.literal(15), z.literal(30), z.literal(45)]),
+    useRecognition: z.boolean(),
+    pinyinOnFront: z.boolean(),
+    pauseWriting: z.boolean(),
+    lessons: z.boolean(),
+    exerciseReviews: z.enum(['off', 'some', 'all']),
   })
   .partial();
 

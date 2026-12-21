@@ -515,7 +515,53 @@ Accessibility and best practices are 100.
   grid; still above the 24px WCAG 2.2 AA minimum) and Settings checkboxes,
   whose whole label row is the tap target.
 
-## 2026-12-21: HSK bonus words (planned, after phase 10)
+## Exercises: what they check and how they rate (phase 11)
+
+Six exercise kinds, built in the app's own style. They only use checked
+Tatoeba sentences and words the learner has already learned, so they never
+show new or unreviewed Chinese.
+
+- **Build a sentence** (tiles → Chinese, or Chinese → English tiles), plus 2
+  decoy tiles. Decoys are known words of one or two characters that aren't
+  in the sentence; 一 and 不 are never decoys. Only the original word order is
+  accepted. The right words in another order count as "Almost" (Hard), since
+  Chinese word order is often fixed, and some other orders are valid. Only
+  sentences of 3–9 words with short English are used.
+- **Type the pinyin:** tone numbers or marks, spaces optional, `v` or `u:` for
+  ü, and the neutral tone with or without 5. Right sounds with wrong tones
+  count as "Almost" but are rated **Again**: tones are the point.
+  - For words with 一 or 不, the spoken tone change is accepted as well as the
+    dictionary tone. Third-tone sandhi isn't: the dictionary form is expected.
+  - When the cue is only the meaning, another learned word with the same
+    meaning is accepted (e.g. 能 for 会, "can") with a note.
+- **Match pairs:** five words. No two share a sense, a label or characters,
+  so each pair has only one answer. Any wrong try makes the result Hard.
+- **Fill the gap:** the English translation is always shown, so the gap has
+  one answer.
+  - The gap is a learned content word (noun, verb, adjective, adverb or
+    number), never a particle.
+  - The three wrong options are the same kind of word where possible. They
+    don't share a sense with the answer, aren't in the sentence, and don't
+    sound like the answer without tones, so 他/她 and 他们/她们 never appear
+    together.
+- **Pick the tones:** words of one or two syllables, without 一, 不, 儿 or two
+  third tones, so the dictionary tones are what you hear.
+- **Rating** (in reviews and lessons): right → Good, "Almost" → Hard for
+  building (word order) and Again otherwise, wrong → Again. Easy is never
+  given automatically.
+- **Lesson after new words:** it replaces the first flashcard review of that
+  batch. The recognition card gets one review (Good, or Again if the word was
+  missed) with 0 ms, because the time is already counted on each exercise's
+  activity. Practice rounds change no cards.
+- **Exercises in reviews:** "Some" turns about half of the due sentence and
+  production cards into exercises. The choice for a card is a hash of
+  the card and the day, so it doesn't change on reload. Undo brings the card
+  back as a flashcard.
+- **XP:** 3 per exercise (about 20 seconds), in line with ~10 XP a minute.
+- **Not copied:** no hearts or lives, no mascot, and nothing taken from
+  another app's look or wording. The combo counter is only encouragement.
+
+## 2026-12-21: HSK bonus words (planned, after phase 11)
 
 The 1,000-word list is frequency-based, so it covers about 85% of HSK 3.0
 level 1 and 65% of levels 1–2 (95% / 90% of HSK 2.0 levels 1 / 1–2). A later

@@ -21,6 +21,9 @@ async function learnOneWord(page: Page) {
 
 test('daily session: learn a word, review it, undo, and it is all saved', async ({ page }) => {
   const errors = trackErrors(page);
+  // Flashcards for the first review (the lesson is tested in exercises.spec).
+  await page.goto('/#/settings');
+  await page.getByRole('checkbox', { name: /Lesson after new words/ }).uncheck();
   await page.goto('/#/');
   await expect(page.getByRole('heading', { name: 'Today’s session' })).toBeVisible();
   await page.getByRole('link', { name: 'Start today' }).click();

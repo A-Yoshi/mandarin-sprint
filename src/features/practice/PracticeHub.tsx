@@ -5,6 +5,11 @@ import styles from './practice.module.css';
 
 const ITEMS = [
   {
+    to: '/practice/exercises',
+    title: 'Exercises',
+    text: 'Build sentences, type pinyin, match pairs, fill gaps and pick tones.',
+  },
+  {
     to: '/missions',
     title: 'Missions',
     text: 'Real-life conversations: hear them, then play your part out loud.',

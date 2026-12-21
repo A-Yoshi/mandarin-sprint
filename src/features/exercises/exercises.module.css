@@ -1,0 +1,253 @@
+.exercise {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+.prompt {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  line-height: 1.25;
+  margin: 0;
+}
+
+.english {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-style: italic;
+  margin: 0;
+}
+
+.hint {
+  color: var(--text-dim);
+  font-size: var(--text-sm);
+  margin: 0;
+}
+
+.listen {
+  display: flex;
+  gap: var(--space-2);
+  justify-content: center;
+}
+
+/* Sentence building: the answer line and the tile bank. */
+.answerLine {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  min-height: 64px;
+  padding: var(--space-2) 0;
+  border-bottom: 1.5px solid var(--border-strong);
+  list-style: none;
+  margin: 0;
+}
+
+.answerLine:empty::before {
+  content: 'Tap the tiles in order';
+  color: var(--text-faint);
+  align-self: center;
+  font-size: var(--text-sm);
+}
+
+.bank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  justify-content: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tile {
+  display: inline-grid;
+  justify-items: center;
+  align-content: center;
+  min-height: 48px;
+  min-width: 48px;
+  padding: var(--space-1) var(--space-3);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 3px 0 var(--ledge);
+  margin-bottom: 3px;
+  font-size: var(--text-lg);
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.tile:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: none;
+}
+
+.tileZh {
+  font-family: var(--font-han);
+  font-size: var(--text-xl);
+  line-height: 1.2;
+}
+
+.tilePinyin {
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  color: var(--text-dim);
+}
+
+/* A bank tile already placed keeps its spot, empty, so nothing jumps. */
+.tileUsed {
+  border-style: dashed;
+  border-color: var(--border);
+  box-shadow: none;
+  background: transparent;
+  color: transparent;
+  cursor: default;
+}
+
+.tileUsed .tilePinyin {
+  color: transparent;
+}
+
+.result {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: center;
+  text-align: center;
+}
+
+.solution {
+  font-family: var(--font-han);
+  font-size: var(--text-xl);
+  margin: 0;
+}
+
+/* Fill the gap. */
+.gap {
+  display: inline-block;
+  min-width: 2.5em;
+  border-bottom: 2px solid var(--brand);
+  margin: 0 0.15em;
+  text-align: center;
+}
+
+.sentence {
+  font-family: var(--font-han);
+  font-size: var(--text-2xl);
+  line-height: 1.6;
+  margin: 0;
+  text-align: center;
+}
+
+/* Typing pinyin. */
+.typeRow {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  min-height: var(--touch-min);
+  padding: 0 var(--space-3);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font-size: var(--text-lg);
+}
+
+/* Match pairs. */
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2) var(--space-3);
+}
+
+.column {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pairButton {
+  width: 100%;
+  min-height: 52px;
+  padding: var(--space-1) var(--space-2);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 3px 0 var(--ledge);
+  margin-bottom: 3px;
+  cursor: pointer;
+  font-size: var(--text-md);
+}
+
+.pairZh {
+  font-family: var(--font-han);
+  font-size: var(--text-xl);
+}
+
+.pairButton[aria-pressed='true'] {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.pairMatched {
+  border-style: dashed;
+  border-color: var(--border);
+  box-shadow: none;
+  background: var(--correct-bg);
+  color: var(--text-dim);
+  cursor: default;
+}
+
+.pairMissed {
+  animation: global(shake) 320ms ease-in-out;
+}
+
+.timer {
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-sm);
+}
+
+.optionPinyin {
+  display: block;
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  color: var(--text-dim);
+}
+
+.continue {
+  display: grid;
+  scroll-margin-bottom: calc(var(--nav-height) + var(--space-4));
+}
+
+.toneWord {
+  font-family: var(--font-han);
+  font-size: 56px;
+  line-height: 1.1;
+  margin: 0;
+  text-align: center;
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--space-3);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.choices > li > * {
+  height: 100%;
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+}

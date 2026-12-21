@@ -18,6 +18,8 @@ export const SECONDS = {
   practice: 150,
   /** One sentence shadowed: hear, repeat, compare. */
   shadow: 30,
+  /** Per word in the lesson after new words (about 1.3 exercises a word). */
+  lesson: 25,
 } as const;
 
 /** Target share of a session's time for each activity. */
@@ -46,6 +48,8 @@ export const matchesFilter = (card: CardRecord, filter: CardFilter) =>
 export type Step =
   | { kind: 'review'; count: number; filter: CardFilter; label: string }
   | { kind: 'learn'; count: number }
+  /** Exercises on the words just learned (replaces their first flashcard review). */
+  | { kind: 'lesson'; count: number }
   | { kind: 'tones' }
   | { kind: 'shadow'; count: number }
   | { kind: 'bootcamp'; day: number };
@@ -59,6 +63,8 @@ export function stepSeconds(s: Step): number {
       return s.count * (s.filter === 'listening' ? SECONDS.listening : SECONDS.review);
     case 'learn':
       return s.count * SECONDS.learn;
+    case 'lesson':
+      return s.count * SECONDS.lesson;
     case 'shadow':
       return s.count * SECONDS.shadow;
     default:
@@ -79,6 +85,8 @@ export interface PlanInput {
   bootcampDay: number | null;
   /** Learned sentences available for shadowing. */
   shadowSentences?: number;
+  /** Follow each batch of new words with a lesson of exercises (else a flashcard review). */
+  lessons?: boolean;
 }
 
 const LEARN_CHUNK = 5;
@@ -116,7 +124,7 @@ export function planSession(p: PlanInput): Step[] {
   const used =
     reviews * SECONDS.review + listening * SECONDS.listening + practiceRounds * SECONDS.practice;
   // Each new word also brings its first review right after it is taught.
-  const perWord = SECONDS.learn + SECONDS.review;
+  const perWord = SECONDS.learn + (p.lessons ? SECONDS.lesson : SECONDS.review);
   const learn = Math.max(0, Math.min(p.newRemaining, Math.floor((budget - used) / perWord)));
 
   const reviewQ = chunks(reviews, REVIEW_CHUNK).map((count): Step => ({
@@ -149,7 +157,11 @@ export function planSession(p: PlanInput): Step[] {
     const n = learnQ.shift();
     if (n) {
       steps.push({ kind: 'learn', count: n });
-      steps.push({ kind: 'review', count: n, filter: 'all', label: 'First review' });
+      steps.push(
+        p.lessons
+          ? { kind: 'lesson', count: n }
+          : { kind: 'review', count: n, filter: 'all', label: 'First review' },
+      );
     }
     if (listenQ.length) steps.push(listenQ.shift()!);
     if (practiceQ.length) steps.push(practiceQ.shift()!);

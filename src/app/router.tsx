@@ -34,6 +34,13 @@ export const routes = [
           import('../features/practice/PracticeHub').then((m) => ({ Component: m.PracticeHub })),
       },
       {
+        path: 'practice/exercises',
+        lazy: () =>
+          import('../features/exercises/ExercisesPage').then((m) => ({
+            Component: m.ExercisesPage,
+          })),
+      },
+      {
         path: 'practice/tones',
         lazy: () =>
           import('../features/practice/ToneTrainer').then((m) => ({ Component: m.ToneTrainer })),

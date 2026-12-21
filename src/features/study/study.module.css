@@ -151,6 +151,11 @@
   margin: 0;
 }
 
+.tokenGroup {
+  display: inline-flex;
+  align-items: flex-end;
+}
+
 .token {
   display: inline-grid;
   justify-items: center;

@@ -33,6 +33,10 @@ export interface Settings {
   pinyinOnFront: boolean;
   /** Hold back character-writing cards until turned off. Nothing is deleted. */
   pauseWriting: boolean;
+  /** After each batch of new words, a short lesson of exercises instead of flashcards. */
+  lessons: boolean;
+  /** How many sentence and production reviews show as exercises. */
+  exerciseReviews: 'off' | 'some' | 'all';
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -54,6 +58,8 @@ export const DEFAULT_SETTINGS: Settings = {
   useRecognition: false,
   pinyinOnFront: true,
   pauseWriting: true,
+  lessons: true,
+  exerciseReviews: 'some',
 };
 
 interface SettingsStore extends Settings {
@@ -98,6 +104,8 @@ export const useSettings = create<SettingsStore>()(
         useRecognition: s.useRecognition,
         pinyinOnFront: s.pinyinOnFront,
         pauseWriting: s.pauseWriting,
+        lessons: s.lessons,
+        exerciseReviews: s.exerciseReviews,
       }),
     },
   ),

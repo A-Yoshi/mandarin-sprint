@@ -7,8 +7,10 @@ a week-long pinyin and tones bootcamp, then up to 33 new words a day (about
 repetition (FSRS), listening and shadowing, speaking practice, missions and
 reading.
 
-> Status: **phase 10** (polish): daily sessions (new words in sentences, FSRS
-> reviews, listening cards, shadowing, tone drills), the 7-day pinyin & tones bootcamp,
+> Status: **phase 11** (exercises): daily sessions (new words in sentences, a
+> lesson of exercises on them, FSRS reviews, listening cards, shadowing, tone
+> drills), sentence building, type-the-pinyin, match pairs, fill-the-gap and
+> tone exercises, the 7-day pinyin & tones bootcamp,
 > a tone trainer with a live pitch contour, a pinyin chart, listening,
 > shadowing and speaking practice, character breakdowns with stroke order,
 > role-play missions, graded reading passages, a 30-day journey map,
@@ -82,7 +84,12 @@ mixes about 45% reviews, 25% new words, 15% listening cards and 15% speaking
 reviews** and **Just listening** are quick modes.
 
 - New words: the word and its characters, a real sentence that uses it, then a
-  quick meaning check. Its cards start after that.
+  quick meaning check. A short **lesson** of exercises on the batch follows
+  (Settings: "Lesson after new words"). Its cards start after that.
+- Practice → **Exercises**: rounds of ten with learned words and sentences:
+  build a sentence from tiles, listen and build, type the pinyin, match
+  pairs, fill the gap, pick the tones. Settings → "Exercises in reviews"
+  turns some due cards into these too; they rate themselves.
 - Cards: recognition (hanzi → meaning), listening (audio → meaning),
   production (meaning → say it), sentences, and writing for the top 300
   characters. Harder card types arrive a few days after you learn a word.

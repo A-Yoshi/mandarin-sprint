@@ -44,7 +44,16 @@ export interface SuspendEvent extends Base {
 /** Non-card practice: drills, listening, shadowing, missions, reading. */
 export interface ActivityEvent extends Base {
   type: 'activity';
-  kind: 'bootcamp' | 'tone-drill' | 'listening' | 'shadowing' | 'speaking' | 'mission' | 'reading';
+  kind:
+    | 'bootcamp'
+    | 'tone-drill'
+    | 'listening'
+    | 'shadowing'
+    | 'speaking'
+    | 'mission'
+    | 'reading'
+    /** One exercise in a lesson or practice round; ref is its type. */
+    | 'exercise';
   /** What was practised (e.g. a mission id or tone pair). */
   ref?: string;
   /** 0..1 where it makes sense. */

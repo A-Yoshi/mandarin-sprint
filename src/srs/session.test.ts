@@ -25,6 +25,19 @@ const secondsOf = (steps: Step[], pred: (s: Step) => boolean) =>
   steps.filter(pred).reduce((t, s) => t + stepSeconds(s), 0);
 
 describe('planSession', () => {
+  it('follows each batch of new words with a lesson when lessons are on', () => {
+    const steps = planSession({ ...base, lessons: true });
+    const i = steps.findIndex((s) => s.kind === 'learn');
+    expect(i).toBeGreaterThanOrEqual(0);
+    const learn = steps[i]!;
+    expect(steps[i + 1]).toEqual({
+      kind: 'lesson',
+      count: learn.kind === 'learn' ? learn.count : 0,
+    });
+    expect(steps.some((s) => s.kind === 'review' && s.label === 'First review')).toBe(false);
+    expect(total(steps)).toBeLessThanOrEqual(30 * 60 * 1.05);
+  });
+
   it('splits a busy day roughly 45/25/15/15 and fits the time', () => {
     const steps = planSession(base);
     const t = total(steps);

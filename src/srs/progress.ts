@@ -28,6 +28,8 @@ export const XP = {
     // Per mission (~5 min) or passage (~4 min).
     mission: 50,
     reading: 40,
+    // Per exercise (~20 s).
+    exercise: 3,
   },
 } as const;
 

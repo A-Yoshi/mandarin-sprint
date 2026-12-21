@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useHotkey } from '../../app/useHotkey';
 import { sfx } from '../../audio/sfx';
 import { tts } from '../../audio/tts';
@@ -15,6 +15,11 @@ import { Card } from '../../ui/Card';
 import { Kbd } from '../../ui/Kbd';
 import { toast } from '../../ui/toast';
 import { CardView } from './CardView';
+import { useMandarinVoices } from '../../audio/useVoices';
+import type { Word } from '../../data/schema';
+import { exerciseForCard, ratingFor, type Exercise } from '../../srs/exercises';
+import { ExerciseView, type ExerciseResult } from '../exercises/ExerciseView';
+import { exercisePool } from '../exercises/pool';
 import { cardAudio } from './cardText';
 import styles from './study.module.css';
 
@@ -57,7 +62,36 @@ export function ReviewRunner({ deck, filter = 'all', limit, onDone }: ReviewRunn
   const record = useProgress((s) => s.record);
   const undo = useProgress((s) => s.undo);
   const slowRate = useSettings((s) => s.slowRate);
-  const [item, setItem] = useState<QueueItem | null>(() => nextItem(deck, filter, null));
+  const exerciseMode = useSettings((s) => s.exerciseReviews);
+  const voices = useMandarinVoices();
+  const canListen = useRef(false);
+  useEffect(() => {
+    canListen.current = voices.voices.length > 0;
+  }, [voices.voices.length]);
+  /** Sentence and production cards can show as an exercise (see exerciseForCard). */
+  const withExercise = (next: QueueItem | null, listen: boolean) => {
+    if (!next) return { item: null, exercise: null };
+    const state = latestState(deck);
+    const spec = next.card.spec;
+    const sentence = spec.type === 'sentence' ? deck.sentencesById.get(spec.ref) : undefined;
+    const word = spec.type === 'production' ? deck.wordsById.get(spec.ref) : undefined;
+    const pool = exercisePool(deck, state, listen);
+    const exercise = exerciseForCard(
+      spec,
+      exerciseMode,
+      state.dayOf(Date.now()),
+      { ...(sentence ? { sentence } : {}), ...(word ? { word } : {}), pool },
+      Math.random,
+    );
+    return { item: next, exercise, known: pool.known };
+  };
+  const [current, setCurrent] = useState<{
+    item: QueueItem | null;
+    exercise: Exercise | null;
+    known?: readonly Word[];
+  }>(() => withExercise(nextItem(deck, filter, null), voices.voices.length > 0));
+  const { item, exercise } = current;
+  const [exerciseXp, setExerciseXp] = useState(0);
   const [revealed, setRevealed] = useState(false);
   const [intervals, setIntervals] = useState<Record<Rating, number> | null>(null);
   const [shownAt, setShownAt] = useState(() => Date.now());
@@ -76,7 +110,8 @@ export function ReviewRunner({ deck, filter = 'all', limit, onDone }: ReviewRunn
 
   const show = (next: QueueItem | null) => {
     if (!next) return finish();
-    setItem(next);
+    setCurrent(withExercise(next, canListen.current));
+    setExerciseXp(0);
     setRevealed(false);
     setIntervals(null);
     setShownAt(Date.now());
@@ -93,6 +128,12 @@ export function ReviewRunner({ deck, filter = 'all', limit, onDone }: ReviewRunn
 
   const rate = async (rating: Rating) => {
     if (!item || !revealed || busy) return;
+    if (await save(rating)) advance();
+  };
+
+  /** Records a rating. Returns false if nothing was saved. */
+  const save = async (rating: Rating): Promise<boolean> => {
+    if (!item || busy) return false;
     setBusy(true);
     const cardId = item.card.spec.id;
     const ms = Math.min(Date.now() - shownAt, MAX_CARD_MS);
@@ -117,8 +158,19 @@ export function ReviewRunner({ deck, filter = 'all', limit, onDone }: ReviewRunn
       );
     }
     setBusy(false);
-    if (t.reviewed >= limit) return finish();
-    show(nextItem(deck, filter, cardId));
+    if (exercise) setExerciseXp(xp);
+    return true;
+  };
+
+  const advance = () => {
+    if (!item) return;
+    if (tally.current.reviewed >= limit) return finish();
+    show(nextItem(deck, filter, item.card.spec.id));
+  };
+
+  const answerExercise = (r: ExerciseResult) => {
+    if (!exercise) return;
+    void save(ratingFor(r.outcome, exercise.type));
   };
 
   const undoLast = async () => {
@@ -135,7 +187,13 @@ export function ReviewRunner({ deck, filter = 'all', limit, onDone }: ReviewRunn
     setCombo(0);
     const card = latestState(deck).cards.get(last.cardId);
     setBusy(false);
-    if (card) show({ card, kind: 'review', due: Date.now() });
+    if (card) {
+      // Back to the same card, as a flashcard.
+      setCurrent({ item: { card, kind: 'review', due: Date.now() }, exercise: null });
+      setRevealed(false);
+      setIntervals(null);
+      setShownAt(Date.now());
+    }
     toast('Undid the last rating.');
   };
 
@@ -153,11 +211,12 @@ export function ReviewRunner({ deck, filter = 'all', limit, onDone }: ReviewRunn
 
   useHotkey(' ', () => play());
   useHotkey(' ', () => play(slowRate), { shift: true });
-  useHotkey('Enter', reveal, { enabled: !revealed });
-  useHotkey('1', () => void rate(1), { enabled: revealed });
-  useHotkey('2', () => void rate(2), { enabled: revealed });
-  useHotkey('3', () => void rate(3), { enabled: revealed });
-  useHotkey('4', () => void rate(4), { enabled: revealed });
+  const flash = !exercise;
+  useHotkey('Enter', reveal, { enabled: flash && !revealed });
+  useHotkey('1', () => void rate(1), { enabled: flash && revealed });
+  useHotkey('2', () => void rate(2), { enabled: flash && revealed });
+  useHotkey('3', () => void rate(3), { enabled: flash && revealed });
+  useHotkey('4', () => void rate(4), { enabled: flash && revealed });
   useHotkey('z', () => void undoLast());
 
   if (!item) {
@@ -171,10 +230,23 @@ export function ReviewRunner({ deck, filter = 'all', limit, onDone }: ReviewRunn
 
   return (
     <div className={styles.stack}>
-      <Card raised>
-        <CardView key={item.card.spec.id} card={item.card} deck={deck} revealed={revealed} />
-      </Card>
-      <div className={styles.actions}>
+      {exercise ? (
+        <Card raised>
+          <ExerciseView
+            key={`${item.card.spec.id}:${shownAt}`}
+            exercise={exercise}
+            known={current.known ?? []}
+            xp={exerciseXp}
+            onAnswer={answerExercise}
+            onContinue={advance}
+          />
+        </Card>
+      ) : (
+        <Card raised>
+          <CardView key={item.card.spec.id} card={item.card} deck={deck} revealed={revealed} />
+        </Card>
+      )}
+      <div className={styles.actions} hidden={!!exercise}>
         {!revealed ? (
           <Button size="lg" block onClick={reveal}>
             Show answer <Kbd>Enter</Kbd>

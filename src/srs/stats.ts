@@ -103,6 +103,7 @@ export const ESTIMATED_SECONDS: Record<'review' | 'learned' | ActivityEvent['kin
   speaking: 15,
   mission: 300,
   reading: 240,
+  exercise: 20,
 };
 
 /** Seconds spent on one event: its own time if recorded, else an estimate. */

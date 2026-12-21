@@ -2,6 +2,34 @@
 
 ## Unreleased
 
+### Added (phase 11: exercises)
+
+- **Exercises**, six kinds, all built from sentences and words you've already
+  learned (no new Chinese): build a sentence from tiles (Chinese or
+  English), listen and build, type the pinyin (from the meaning, the sound
+  or the characters), match pairs, fill the gap, and pick the tones. A combo
+  counter shows answers in a row; there are no lives to lose.
+- **Practice → Exercises:** rounds of ten, mixed or one kind. Extra practice:
+  your review schedule doesn't change.
+- **Lesson after new words** (Settings, on by default): after each batch of
+  new words the session runs a short lesson on them (a match, then one
+  exercise per word and their sentences) instead of the first flashcard
+  review. A word you miss in the lesson is rated Again, so it comes back
+  sooner.
+- **Exercises in reviews** (Settings: Off / Some / All, default Some): some
+  due sentence cards become building or fill-the-gap exercises, and meaning
+  cards become "type the pinyin". They rate themselves: right is Good, the
+  right words in the wrong order or the right sounds with wrong tones is
+  Hard or Again (see docs/DECISIONS.md).
+- Each exercise is worth 3 XP (about 20 seconds of study).
+
+### Fixed
+
+- Importing a backup now restores the "Pinyin on the front of cards",
+  "Pause writing cards" and speech-recognition settings; they were dropped
+  before.
+- Punctuation in sentences no longer wraps onto a line by itself.
+
 ### Changed
 
 - **Faster first load and no jumping:** Today keeps its layout while loading,
