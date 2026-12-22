@@ -106,4 +106,12 @@ export const MISSIONS: MissionConfig[] = [
     unlockDay: 28,
     words: ['手机', '号码', '微信', '加', '发', '打电话', '等', '一下', '回'],
   },
+  {
+    // Phase 12: fillers and quick reactions. Every word is already taught by
+    // day 30, so nothing is pulled forward and the teaching order is unchanged.
+    id: 'm12-sound-natural',
+    title: 'Sound natural',
+    unlockDay: 30,
+    words: ['那个', '就是', '然后', '真的', '假', '还', '行', '对', '不好意思', '慢', '没关系'],
+  },
 ];

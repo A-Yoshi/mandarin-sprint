@@ -53,7 +53,8 @@ export interface ActivityEvent extends Base {
     | 'mission'
     | 'reading'
     /** One exercise in a lesson or practice round; ref is its type. */
-    | 'exercise';
+    | 'exercise'
+    | 'conversation';
   /** What was practised (e.g. a mission id or tone pair). */
   ref?: string;
   /** 0..1 where it makes sense. */

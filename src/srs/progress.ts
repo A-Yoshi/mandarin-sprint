@@ -30,6 +30,8 @@ export const XP = {
     reading: 40,
     // Per exercise (~20 s).
     exercise: 3,
+    // Per conversation: listen, three questions, read along (~2 min).
+    conversation: 20,
   },
 } as const;
 

@@ -10,6 +10,11 @@ const ITEMS = [
     text: 'Build sentences, type pinyin, match pairs, fill gaps and pick tones.',
   },
   {
+    to: '/practice/conversations',
+    title: 'Conversations',
+    text: 'Hear whole conversations with the text hidden, check what you caught, then read along.',
+  },
+  {
     to: '/missions',
     title: 'Missions',
     text: 'Real-life conversations: hear them, then play your part out loud.',

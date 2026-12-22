@@ -591,6 +591,28 @@ yourself, from the audio, which is harder and remembered better.
 - New-word characters keep their tone colours, so tones stay visible
   without letters.
 
+## Conversations and the "Sound natural" mission (phase 12)
+
+- Listening to conversations reuses the mission dialogues instead of new
+  text, so nothing unchecked is added for it. The quiz asks which of the
+  dialogue's own English lines was just played, skipping the name-slot
+  line and repeated English.
+- Listening comes first with no text at all, then the quiz, then reading
+  along. Hearing before reading trains the ear rather than the eye.
+- XP 20 per conversation (about two minutes), scaled by the quiz score as
+  other activities are.
+- "Sound natural" (m12) teaches fillers and reactions that make speech sound
+  natural. Every word it needs is already taught by day 30, its unlock day,
+  so the build pulls nothing forward. A rebuild was compared with the
+  previous data: words.json and sentences.json are unchanged except the
+  new mission tag on its 11 words. 13 of its 15 lines are generated and
+  listed in docs/REVIEW_GENERATED.md.
+- Real recordings (Tatoeba audio) and links to outside listening weren't
+  added. Each recording has its own license, which needs checking first, and
+  outside links can't be checked from here.
+- The phone's built-in voices stop when an iPhone locks its screen, so the
+  page says to keep the screen on.
+
 ## 2026-12-21: HSK bonus words (planned, after phase 11)
 
 The 1,000-word list is frequency-based, so it covers about 85% of HSK 3.0

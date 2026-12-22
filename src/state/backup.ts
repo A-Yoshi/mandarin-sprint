@@ -42,6 +42,7 @@ export const EventSchema = z.discriminatedUnion('type', [
       'mission',
       'reading',
       'exercise',
+      'conversation',
     ]),
     ref: z.string().max(80).optional(),
     score: z.number().min(0).max(1).optional(),

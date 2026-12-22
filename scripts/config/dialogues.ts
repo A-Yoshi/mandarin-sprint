@@ -198,6 +198,32 @@ export const DIALOGUES: DialogueConfig[] = [
       B('再见！', 'Bye!'),
     ],
   },
+  {
+    // Fillers (那个, 就是), reactions (是吗, 真的假的, 还行吧, 对对对) and the
+    // "slow down, please" line.
+    missionId: 'm12-sound-natural',
+    partner: 'a friend',
+    lines: [
+      A('你昨天去哪儿了？', 'Where did you go yesterday?'),
+      B('那个……我去看一个朋友了。', 'Um… I went to see a friend.'),
+      A('是吗？你们做什么了？', 'Oh really? What did you do?'),
+      B('我们去喝咖啡，然后看了一个电影。', 'We got coffee, and then watched a movie.'),
+      A('那个电影我看了三次！', 'I’ve seen that movie three times!'),
+      B('真的假的？', 'Seriously?'),
+      A('真的！你觉得怎么样？', 'Really! What did you think?'),
+      B('还行吧，就是有点长。', 'It was OK, just a bit long.'),
+      A('对对对，是有点长。', 'Right, right, it is a bit long.'),
+      B('你明天有事吗？', 'Are you busy tomorrow?'),
+      A('明天下午我要上课，晚上没事。', 'Tomorrow afternoon I have class; the evening is free.'),
+      B(
+        '不好意思，你说得太快了。能说慢一点吗？',
+        'Sorry, you’re talking too fast. Could you say it more slowly?',
+      ),
+      A('没关系。明天晚上我没事。', 'No problem. Tomorrow evening I’m free.'),
+      B('太好了！我们一起吃饭吧。', 'Great! Let’s have dinner together.'),
+      A('好啊，明天见！', 'Sure, see you tomorrow!'),
+    ],
+  },
 ];
 
 export interface QuestionConfig {

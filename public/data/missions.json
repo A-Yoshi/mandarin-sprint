@@ -2595,5 +2595,448 @@
         }
       }
     ]
+  },
+  {
+    "id": "m12-sound-natural",
+    "title": "Sound natural",
+    "unlockDay": 30,
+    "wordIds": [
+      "w0419",
+      "w0383",
+      "w0231",
+      "w0318",
+      "w0693",
+      "w0037",
+      "w0121",
+      "w0035",
+      "w0578",
+      "w0432",
+      "w0316"
+    ],
+    "partner": "a friend",
+    "dialogue": [
+      {
+        "who": "A",
+        "hanzi": "你昨天去哪儿了？",
+        "tokens": [
+          "你",
+          "昨天",
+          "去",
+          "哪儿",
+          "了",
+          "？"
+        ],
+        "pinyin": "nǐ | zuó tiān | qù | nǎ r | le | ？",
+        "english": "Where did you go yesterday?",
+        "wordIds": [
+          "w0002",
+          "w0335",
+          "w0030",
+          "w0183",
+          "w0004"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "B",
+        "hanzi": "那个……我去看一个朋友了。",
+        "tokens": [
+          "那个",
+          "…",
+          "…",
+          "我",
+          "去",
+          "看",
+          "一个",
+          "朋友",
+          "了",
+          "。"
+        ],
+        "pinyin": "nà ge | … | … | wǒ | qù | kàn | yī ge | péng you | le | 。",
+        "english": "Um… I went to see a friend.",
+        "wordIds": [
+          "w0419",
+          "w0001",
+          "w0030",
+          "w0044",
+          "w0659",
+          "w0122",
+          "w0004"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "A",
+        "hanzi": "是吗？你们做什么了？",
+        "tokens": [
+          "是",
+          "吗",
+          "？",
+          "你们",
+          "做",
+          "什么",
+          "了",
+          "？"
+        ],
+        "pinyin": "shì | ma | ？ | nǐ men | zuò | shén me | le | ？",
+        "english": "Oh really? What did you do?",
+        "wordIds": [
+          "w0003",
+          "w0014",
+          "w0041",
+          "w0038",
+          "w0016",
+          "w0004"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "B",
+        "hanzi": "我们去喝咖啡，然后看了一个电影。",
+        "tokens": [
+          "我们",
+          "去",
+          "喝",
+          "咖啡",
+          "，",
+          "然后",
+          "看",
+          "了",
+          "一个",
+          "电影",
+          "。"
+        ],
+        "pinyin": "wǒ men | qù | hē | kā fēi | ， | rán hòu | kàn | le | yī ge | diàn yǐng | 。",
+        "english": "We got coffee, and then watched a movie.",
+        "wordIds": [
+          "w0008",
+          "w0030",
+          "w0188",
+          "w0285",
+          "w0231",
+          "w0044",
+          "w0004",
+          "w0659",
+          "w0262"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "A",
+        "hanzi": "那个电影我看了三次！",
+        "tokens": [
+          "那个",
+          "电影",
+          "我",
+          "看",
+          "了",
+          "三",
+          "次",
+          "！"
+        ],
+        "pinyin": "nà ge | diàn yǐng | wǒ | kàn | le | sān | cì | ！",
+        "english": "I’ve seen that movie three times!",
+        "wordIds": [
+          "w0419",
+          "w0262",
+          "w0001",
+          "w0044",
+          "w0004",
+          "w0168",
+          "w0076"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "B",
+        "hanzi": "真的假的？",
+        "tokens": [
+          "真的",
+          "假",
+          "的",
+          "？"
+        ],
+        "pinyin": "zhēn de | jiǎ | de | ？",
+        "english": "Seriously?",
+        "wordIds": [
+          "w0318",
+          "w0693",
+          "w0000"
+        ],
+        "source": "tatoeba",
+        "reviewed": true,
+        "tatoeba": {
+          "id": 13539048,
+          "author": "LeviHighway"
+        }
+      },
+      {
+        "who": "A",
+        "hanzi": "真的！你觉得怎么样？",
+        "tokens": [
+          "真的",
+          "！",
+          "你",
+          "觉得",
+          "怎么样",
+          "？"
+        ],
+        "pinyin": "zhēn de | ！ | nǐ | jué de | zěn me yàng | ？",
+        "english": "Really! What did you think?",
+        "wordIds": [
+          "w0318",
+          "w0002",
+          "w0068",
+          "w0277"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "B",
+        "hanzi": "还行吧，就是有点长。",
+        "tokens": [
+          "还",
+          "行",
+          "吧",
+          "，",
+          "就是",
+          "有",
+          "点",
+          "长",
+          "。"
+        ],
+        "pinyin": "hái | xíng | ba | ， | jiù shì | yǒu | diǎn | cháng | 。",
+        "english": "It was OK, just a bit long.",
+        "wordIds": [
+          "w0037",
+          "w0121",
+          "w0024",
+          "w0383",
+          "w0010",
+          "w0050",
+          "w0364"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "A",
+        "hanzi": "对对对，是有点长。",
+        "tokens": [
+          "对",
+          "对",
+          "对",
+          "，",
+          "是",
+          "有",
+          "点",
+          "长",
+          "。"
+        ],
+        "pinyin": "duì | duì | duì | ， | shì | yǒu | diǎn | cháng | 。",
+        "english": "Right, right, it is a bit long.",
+        "wordIds": [
+          "w0035",
+          "w0003",
+          "w0010",
+          "w0050",
+          "w0364"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "B",
+        "hanzi": "你明天有事吗？",
+        "tokens": [
+          "你",
+          "明天",
+          "有",
+          "事",
+          "吗",
+          "？"
+        ],
+        "pinyin": "nǐ | míng tiān | yǒu | shì | ma | ？",
+        "english": "Are you busy tomorrow?",
+        "wordIds": [
+          "w0002",
+          "w0149",
+          "w0010",
+          "w0047",
+          "w0014"
+        ],
+        "source": "tatoeba",
+        "reviewed": true,
+        "tatoeba": {
+          "id": 7771924,
+          "author": "jiangche"
+        }
+      },
+      {
+        "who": "A",
+        "hanzi": "明天下午我要上课，晚上没事。",
+        "tokens": [
+          "明天",
+          "下午",
+          "我",
+          "要",
+          "上课",
+          "，",
+          "晚上",
+          "没",
+          "事",
+          "。"
+        ],
+        "pinyin": "míng tiān | xià wǔ | wǒ | yào | shàng kè | ， | wǎn shang | méi | shì | 。",
+        "english": "Tomorrow afternoon I have class; the evening is free.",
+        "wordIds": [
+          "w0149",
+          "w0427",
+          "w0001",
+          "w0015",
+          "w0785",
+          "w0229",
+          "w0031",
+          "w0047"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "B",
+        "hanzi": "不好意思，你说得太快了。能说慢一点吗？",
+        "tokens": [
+          "不好意思",
+          "，",
+          "你",
+          "说",
+          "得",
+          "太",
+          "快",
+          "了",
+          "。",
+          "能",
+          "说",
+          "慢",
+          "一",
+          "点",
+          "吗",
+          "？"
+        ],
+        "pinyin": "bù hǎo yì si | ， | nǐ | shuō | de | tài | kuài | le | 。 | néng | shuō | màn | yī | diǎn | ma | ？",
+        "english": "Sorry, you’re talking too fast. Could you say it more slowly?",
+        "wordIds": [
+          "w0578",
+          "w0002",
+          "w0017",
+          "w0101",
+          "w0054",
+          "w0061",
+          "w0004",
+          "w0029",
+          "w0432",
+          "w0020",
+          "w0050",
+          "w0014"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "A",
+        "hanzi": "没关系。明天晚上我没事。",
+        "tokens": [
+          "没关系",
+          "。",
+          "明天",
+          "晚上",
+          "我",
+          "没",
+          "事",
+          "。"
+        ],
+        "pinyin": "méi guān xi | 。 | míng tiān | wǎn shang | wǒ | méi | shì | 。",
+        "english": "No problem. Tomorrow evening I’m free.",
+        "wordIds": [
+          "w0316",
+          "w0149",
+          "w0229",
+          "w0001",
+          "w0031",
+          "w0047"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "B",
+        "hanzi": "太好了！我们一起吃饭吧。",
+        "tokens": [
+          "太",
+          "好",
+          "了",
+          "！",
+          "我们",
+          "一起",
+          "吃饭",
+          "吧",
+          "。"
+        ],
+        "pinyin": "tài | hǎo | le | ！ | wǒ men | yī qǐ | chī fàn | ba | 。",
+        "english": "Great! Let’s have dinner together.",
+        "wordIds": [
+          "w0054",
+          "w0009",
+          "w0004",
+          "w0008",
+          "w0102",
+          "w0499",
+          "w0024"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      },
+      {
+        "who": "A",
+        "hanzi": "好啊，明天见！",
+        "tokens": [
+          "好",
+          "啊",
+          "，",
+          "明天",
+          "见",
+          "！"
+        ],
+        "pinyin": "hǎo | a | ， | míng tiān | jiàn | ！",
+        "english": "Sure, see you tomorrow!",
+        "wordIds": [
+          "w0009",
+          "w0079",
+          "w0149",
+          "w0112"
+        ],
+        "source": "generated",
+        "reviewed": false,
+        "tatoeba": null
+      }
+    ]
   }
 ]

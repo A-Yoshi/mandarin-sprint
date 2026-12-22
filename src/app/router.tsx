@@ -41,6 +41,20 @@ export const routes = [
           })),
       },
       {
+        path: 'practice/conversations',
+        lazy: () =>
+          import('../features/conversations/ConversationsPage').then((m) => ({
+            Component: m.ConversationsPage,
+          })),
+      },
+      {
+        path: 'practice/conversations/:id',
+        lazy: () =>
+          import('../features/conversations/ConversationsPage').then((m) => ({
+            Component: m.ConversationPage,
+          })),
+      },
+      {
         path: 'practice/tones',
         lazy: () =>
           import('../features/practice/ToneTrainer').then((m) => ({ Component: m.ToneTrainer })),

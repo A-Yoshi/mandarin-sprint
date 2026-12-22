@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "builtAt": "2026-12-19T20:54:07.766Z",
+  "builtAt": "2026-12-22T15:36:22.209Z",
   "counts": {
     "words": 1000,
     "characters": 669,
     "components": 285,
-    "sentences": 1561,
-    "wordsWithSentence": 857,
-    "missions": 11,
+    "sentences": 1558,
+    "wordsWithSentence": 856,
+    "missions": 12,
     "passages": 8,
-    "generatedLines": 132,
+    "generatedLines": 145,
     "syllables": 422
   },
   "sources": [

@@ -7,7 +7,7 @@ a week-long pinyin and tones bootcamp, then up to 33 new words a day (about
 repetition (FSRS), listening and shadowing, speaking practice, missions and
 reading.
 
-> Status: **phase 11** (exercises): daily sessions (new words in sentences, a
+> Status: **phase 12** (conversations): daily sessions (new words in sentences, a
 > lesson of exercises on them, FSRS reviews, listening cards, shadowing, tone
 > drills), sentence building, type-the-pinyin, match pairs, fill-the-gap and
 > tone exercises, the 7-day pinyin & tones bootcamp,
@@ -93,6 +93,8 @@ reviews** and **Just listening** are quick modes.
 - Cards: recognition (hanzi → meaning), listening (audio → meaning),
   production (meaning → say it), sentences, and writing for the top 300
   characters. Harder card types arrive a few days after you learn a word.
+- Practice → **Conversations**: a mission dialogue with the text hidden,
+  three questions on what you heard, then read along layer by layer.
 - Practice → **Listening**: learned sentences with the text hidden; reveal
   pinyin, then characters, then English, and say whether you understood. If
   the sentence's card is due, that answer is its review. **Hands-free** plays

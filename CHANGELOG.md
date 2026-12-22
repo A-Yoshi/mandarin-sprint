@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+### Added (phase 12: conversations)
+
+- **Practice → Conversations:** listen to a whole mission dialogue with the
+  text hidden (normal or slow, or one line at a time). Then three "what does
+  this line mean?" questions, then read along, revealing pinyin, characters
+  and English one layer at a time. About 20 XP each. Each conversation opens
+  once you've learned its words, like the missions.
+- **New mission, "Sound natural":** a casual chat with a friend using
+  fillers (那个 "um", 就是 "I mean", 然后 "and then"), quick reactions (是吗？,
+  真的假的？, 还行吧, 对对对) and "能说慢一点吗？" for when someone talks too
+  fast. It uses only words already in the course and opens around day 30.
+  Two lines are real Tatoeba sentences; the rest are marked unreviewed.
+
 ### Added (phase 11: exercises)
 
 - **Exercises**, six kinds, all built from sentences and words you've already
