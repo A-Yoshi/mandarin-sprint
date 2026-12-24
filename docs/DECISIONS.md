@@ -660,10 +660,27 @@ learned.
   lessons already do.
 - No new Chinese: examples come from Tatoeba sentences already in the course.
 
+## 2026-12-24: "How do I say…?" (planned)
+
+Words stick better when you went looking for them. A search box (Practice,
+and a button on Today) for something you want to say, in English:
+
+- It searches the course offline: word meanings and the English of every
+  Tatoeba sentence. It shows the closest words and real sentences, with
+  pinyin, audio and what each word means.
+- "Learn this next" puts those words at the front of your new words. Saved as
+  an event like everything else, so it's in backups and can be undone. The
+  word list, its ids and its order stay as they are; only what you learn next
+  changes.
+- If nothing in the course fits, it says so plainly instead of making up
+  Chinese. A sentence written by the app would be marked unreviewed like all
+  generated lines, and only if the learner chooses to see one.
+- Searches stay on the device.
+- Same checks as other features: unit tests for the search ranking,
+  end-to-end and accessibility tests, phone screenshots.
+
 ## Other ideas waiting for a decision
 
-- "How do I say…?": find the closest course words and sentences for
-  something the learner wants to say, and queue them to learn.
 - Teaching new words inside a small scene, as missions do.
 - A memory hook for each word (sound + meaning image), marked as unchecked.
 - Tatoeba's native-speaker recordings, after checking each recording's
