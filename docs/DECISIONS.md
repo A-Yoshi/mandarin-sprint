@@ -613,7 +613,7 @@ yourself, from the audio, which is harder and remembered better.
 - The phone's built-in voices stop when an iPhone locks its screen, so the
   page says to keep the screen on.
 
-## 2026-12-21: HSK bonus words (planned, after phase 11)
+## 2026-12-21: HSK bonus words (planned)
 
 The 1,000-word list is frequency-based, so it covers about 85% of HSK 3.0
 level 1 and 65% of levels 1–2 (95% / 90% of HSK 2.0 levels 1 / 1–2). A later
@@ -638,3 +638,33 @@ phase adds a "Toward HSK" set:
     ids, order and saved progress are unchanged.
   - Then unit tests, end-to-end and accessibility tests, and phone-size
     screenshots.
+
+## 2026-12-24: Grammar notes (planned)
+
+Short grammar pages, added when the learner asks for them. Each pattern is
+shown with a real sentence from the course (with audio) once its key word is
+learned.
+
+- The sentence skeleton first: who/what → when → adverbs (也, 都, 不, 很) →
+  where → verb + 了/着/过 → object → sentence-end particles (吧, 吗, 呢, 了).
+- Patterns:
+  - 也 and 都 go after the subject.
+  - 很 links adjectives, since 是 isn't used with them.
+  - 吧 suggests or guesses; 吗 and 呢 ask.
+  - 那 versus 哪, with measure words.
+  - 了 has two slots: after the verb (done) and at the end (change, "now").
+  - 的, 得 and 地 all sound like "de"; each has its own slot.
+  - 着 marks a state; 在 marks an action in progress; 过 marks experience.
+  - 把 puts the object before the verb.
+- Optional comparisons with the languages chosen in Settings, as the sound
+  lessons already do.
+- No new Chinese: examples come from Tatoeba sentences already in the course.
+
+## Other ideas waiting for a decision
+
+- "How do I say…?": find the closest course words and sentences for
+  something the learner wants to say, and queue them to learn.
+- Teaching new words inside a small scene, as missions do.
+- A memory hook for each word (sound + meaning image), marked as unchecked.
+- Tatoeba's native-speaker recordings, after checking each recording's
+  license.
